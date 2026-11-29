@@ -5,7 +5,7 @@ slug: "about"
 toc: false
 menu:
     main:
-        weight: 4
+        weight: 5
         params: 
             icon: user
 ---

@@ -1,0 +1,122 @@
+{{/*
+    模型评测专用布局 —— 交互式「能力 × 成本」看板
+
+    独立页本体是数据看板，不带长文的目录/字数/阅读时长/CC/上一篇下一篇，
+    因此不复用 single.html 的文章骨架，直接输出双栏应用。
+    样式与脚本各自独立成文件，避免污染全站 custom.scss / custom.ts：
+      static/css/model-evaluation.css
+      assets/ts/model-evaluation.ts
+*/}}
+{{ define "body-class" }}article-page page-standalone model-page{{ end }}
+
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/model-evaluation.css" | relURL }}">
+<article class="main-article model-article">
+  <div class="model-app">
+
+    <header class="me-top">
+      <div>
+        <div class="me-kicker">MODEL REVIEW · 数据快照</div>
+        <h1 class="me-title">模型评测</h1>
+        <p class="me-sub">各家前沿模型的「能力 × 每任务美元成本」分布 · AA 与 Arena 双榜前十全覆盖</p>
+        <p class="me-fresh"><i></i>数据刷新 <b>{{ default "2026-11-29 21:20" .Params.dataUpdated }}</b> 北京时间 · AA 指数 v5.0.2（11/28 快照）· Arena 文本榜（11/22 快照）</p>
+      </div>
+      <div class="me-stats">
+        <div class="me-stat"><b id="me-count-models">—</b><span>收录模型</span></div>
+        <div class="me-stat"><b id="me-count-aa">—</b><span>有 AA 分</span></div>
+        <div class="me-stat"><b id="me-count-arena">—</b><span>有 Arena 分</span></div>
+        <div class="me-stat"><b id="me-count-cost">—</b><span>单任务成本</span></div>
+      </div>
+    </header>
+
+    <div class="me-main">
+      <section class="me-card">
+        <div class="me-card-head">
+          <h2>能力 × 成本</h2>
+          <div class="me-seg" role="tablist" aria-label="切换纵轴">
+            <button class="on" data-mode="aa" role="tab">AA 指数</button>
+            <button data-mode="arena" role="tab">Arena 指数</button>
+          </div>
+          <span class="me-hint">横轴为对数刻度 · 越靠左上越划算</span>
+        </div>
+
+        <div class="me-recs" id="me-recs" aria-label="模型推荐"></div>
+
+        <div class="me-plot" id="me-plot">
+          <svg id="me-scatter" viewBox="0 0 900 540" preserveAspectRatio="xMidYMid meet" role="img"
+               aria-label="模型单任务成本与能力指数散点图"></svg>
+          <div class="me-tip" id="me-tip"></div>
+        </div>
+
+        <div class="me-legend" id="me-legend"></div>
+        <div class="me-info" id="me-info"></div>
+      </section>
+
+      <section class="me-card">
+        <div class="me-card-head">
+          <h2>模型列表</h2>
+          <span class="me-hint" id="me-count"></span>
+          <div class="me-note">
+            <button type="button" class="me-note-btn" id="me-note-btn" aria-expanded="false" aria-controls="me-note-pop">
+              <svg viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4M8 4.9v.9" stroke-linecap="round"/></svg>
+              数据口径
+            </button>
+            <div class="me-note-pop" id="me-note-pop" hidden>
+              <p><b>收录范围</b>AA 前十 10/10、Arena 前十 10/10 全部在册。唯一例外是 Claude Opus 4.6——它守住 Arena 第 9，
+                但 AA 自 v5 起不再给这个型号综合分与任务成本，两个坐标都缺，只能进列表、进不了散点图，没有用旧尺子给它补一个位置。</p>
+              <p><b>已发布 · 尚未入榜</b>GLM-5.4（11/23，Z.ai）、Claude Mythos 5.2（受限开放）、MAI Code 2（11/17，Microsoft）、
+                Ayb 0.5（11/20，Metric AI）、SenseNova-Loop-9B（11/17，商汤）。这些型号已上线但第三方尚无独立评分，
+                暂不进散点图——用厂商自报值凑数，等于把两把不同的尺子画在同一根轴上。</p>
+              <p><b>分数来源</b>AA = <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis Intelligence Index v5.0.2</a>（11/28 快照，逐个对照 AA 模型页核对）；
+                Arena = <a href="https://lmarena.ai/leaderboard/text" target="_blank" rel="noopener">LMArena 文本榜</a>（11/22 快照，302 个型号，Bradley-Terry 评分、style control；站内文章用的是 11/19 快照，名次与分数会有一两分漂移）。
+                表中留空的是 Qwen4 Max、Muse Ember、腾讯 Hy4、ERNIE 5.5 Flash——这份快照里票数不足未进榜，不当 0 分处理，缺榜不等于表现差。</p>
+              <p><b>成本与特点</b>$/任务取各模型最高推理档的同口径测量；10/27 指数重设后重测的型号（如 Gemini 3.8 Flash 发布时报 59、现测 31）与旧口径不可比，详见站内<a href="{{ "/p/模型评测/" | relLangURL }}">《模型评测》</a>。
+                特点标签只取三处依据：厂商发布说明里明示的能力项、站内评测里可核对的基准（Terminal-Bench / CursorBench / FrontierCode / AA-Briefcase），以及型号档位本身（Flash → 低延迟、开放权重）。
+                不按「分数高就什么都标」往上推，标不出来就留空；筛选为多选「同时满足」，例如长上下文 + 代码工程。点模型名跳转厂商官网的定价或购买页。</p>
+              <p><b>名次</b>鼠标停在表格里的厂商名上，可以看该型号在 AA / Arena 的名次。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="me-toolbar">
+          <div class="me-search">
+            <svg viewBox="0 0 16 16" fill="none" stroke-width="1.6"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
+            <input type="search" id="me-q" placeholder="搜索模型 / 厂商">
+          </div>
+          <select id="me-sort" aria-label="排序">
+            <option value="costAsc">价格 ↑</option>
+            <option value="costDesc">价格 ↓</option>
+            <option value="aaDesc">AA ↓</option>
+            <option value="arenaDesc">Arena ↓</option>
+            <option value="nameAsc">名称 A→Z</option>
+          </select>
+          <label class="me-chk"><input type="checkbox" id="me-only" title="只显示在 Arena 榜上有评分的型号">有 Arena</label>
+        </div>
+
+        <div class="me-chips" id="me-chips"></div>
+        <div class="me-traits" id="me-traits" aria-label="按能力特点筛选"></div>
+
+        <div class="me-tbl-wrap"><div class="me-tbl">
+          <table>
+            <thead><tr>
+              <th>模型</th><th class="c" style="width:64px">$/任务</th>
+              <th class="c" style="width:46px">AA</th><th class="c" style="width:58px">Arena</th>
+              <th style="width:104px">特点</th>
+              <th style="width:58px">官网</th>
+            </tr></thead>
+            <tbody id="me-tbody"></tbody>
+          </table>
+        </div></div>
+
+      </section>
+    </div>
+{{ partialCached "footer/footer" . }}
+{{ end }}
+
+{{ define "head" }}
+{{- with resources.Get "ts/model-evaluation.ts" -}}
+    {{- $opts := dict "minify" hugo.IsProduction -}}
+    {{- $s := . | js.Build $opts | fingerprint -}}
+    <script type="text/javascript" src="{{ $s.RelPermalink }}" defer></script>
+{{- end -}}
+{{ end }}

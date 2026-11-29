@@ -5,7 +5,7 @@ layout: "moments"
 menu:
     main:
         name: Moments
-        weight: 2
+        weight: 3
         params:
             icon: moments
 ---

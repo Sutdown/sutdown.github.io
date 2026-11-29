@@ -27,7 +27,7 @@ links:
     image: /img/avatars/qiankun.svg
 menu:
     main: 
-        weight: 5
+        weight: 6
         params:
             icon: link
 
