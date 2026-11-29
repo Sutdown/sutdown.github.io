@@ -322,7 +322,9 @@
 .model-page .me-toolbar select:focus { border-color: var(--me-rose); }
 .model-page .me-toolbar select option { background: var(--me-panel); color: var(--me-ink); }
 .model-page .me-chk { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--me-ink-2); white-space: nowrap; cursor: pointer; }
-.model-page .me-chk input { accent-color: var(--me-rose); width: 12px; height: 12px; cursor: pointer; }
+.model-page .me-chk input { accent-color: var(--me-rose); width: 12px; height: 12px; cursor: pointer; background: transparent; border: 1px solid var(--me-line); border-radius: 3px; -webkit-appearance: none; appearance: none; position: relative; flex: none; }
+.model-page .me-chk input:checked { background: var(--me-rose); border-color: var(--me-rose); }
+.model-page .me-chk input:checked::after { content: ''; position: absolute; left: 3px; top: 0px; width: 3px; height: 6px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 
 /* 换行而不是横向滚动：窄栏下滚动条是隐藏的，藏起来的选项等于不存在 */
 .model-page .me-chips { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 2px; margin-bottom: 5px; }
