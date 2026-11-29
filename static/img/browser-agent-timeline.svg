@@ -1,0 +1,61 @@
+<svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>浏览器 Agent 能力演进时间线</title>
+  <desc>从 2023 年 ChatGPT 浏览插件到 2026 年 Claude in Chrome 的浏览器能力演进时间线。</desc>
+
+  <text x="40" y="30" font-size="15" font-weight="500" fill="#2C2C2A">浏览器 Agent 能力时间线</text>
+
+  <line x1="40" y1="150" x2="640" y2="150" stroke="#B4B2A9" stroke-width="1"/>
+
+  <g>
+    <line x1="70" y1="150" x2="70" y2="120" stroke="#B4B2A9" stroke-width="0.5"/>
+    <circle cx="70" cy="150" r="5" fill="#185FA5"/>
+    <text x="70" y="100" text-anchor="middle" font-size="12" fill="#5F5E5A">2023.03</text>
+    <text x="70" y="82" text-anchor="middle" font-size="12" fill="#2C2C2A">ChatGPT 浏览插件</text>
+    <text x="70" y="64" text-anchor="middle" font-size="11" fill="#888780">首个大众化节点</text>
+  </g>
+
+  <g>
+    <line x1="178" y1="150" x2="178" y2="182" stroke="#B4B2A9" stroke-width="0.5"/>
+    <circle cx="178" cy="150" r="5" fill="#0F6E56"/>
+    <text x="178" y="204" text-anchor="middle" font-size="12" fill="#5F5E5A">2024.11</text>
+    <text x="178" y="224" text-anchor="middle" font-size="12" fill="#2C2C2A">browser-use 开源</text>
+  </g>
+
+  <g>
+    <line x1="286" y1="150" x2="286" y2="120" stroke="#B4B2A9" stroke-width="0.5"/>
+    <circle cx="286" cy="150" r="5" fill="#854F0B"/>
+    <text x="286" y="100" text-anchor="middle" font-size="12" fill="#5F5E5A">2025.01</text>
+    <text x="286" y="82" text-anchor="middle" font-size="12" fill="#2C2C2A">Operator</text>
+  </g>
+
+  <g>
+    <line x1="394" y1="150" x2="394" y2="182" stroke="#B4B2A9" stroke-width="0.5"/>
+    <circle cx="394" cy="150" r="5" fill="#185FA5"/>
+    <text x="394" y="204" text-anchor="middle" font-size="12" fill="#5F5E5A">2025.03</text>
+    <text x="394" y="224" text-anchor="middle" font-size="12" fill="#2C2C2A">Playwright MCP</text>
+  </g>
+
+  <g>
+    <line x1="502" y1="150" x2="502" y2="120" stroke="#B4B2A9" stroke-width="0.5"/>
+    <circle cx="502" cy="150" r="5" fill="#993556"/>
+    <text x="502" y="100" text-anchor="middle" font-size="12" fill="#5F5E5A">2025.08</text>
+    <text x="502" y="82" text-anchor="middle" font-size="12" fill="#2C2C2A">Claude for Chrome</text>
+  </g>
+
+  <g>
+    <line x1="592" y1="150" x2="592" y2="182" stroke="#B4B2A9" stroke-width="0.5"/>
+    <circle cx="592" cy="150" r="5" fill="#0F6E56"/>
+    <text x="592" y="204" text-anchor="middle" font-size="12" fill="#5F5E5A">2026.01</text>
+    <text x="592" y="224" text-anchor="middle" font-size="12" fill="#2C2C2A">Chrome 自动浏览</text>
+  </g>
+
+  <g>
+    <line x1="640" y1="150" x2="640" y2="120" stroke="#B4B2A9" stroke-width="0.5"/>
+    <circle cx="640" cy="150" r="5" fill="#993C1D"/>
+    <text x="640" y="100" text-anchor="middle" font-size="12" fill="#5F5E5A">2026.08</text>
+    <text x="640" y="82" text-anchor="middle" font-size="12" fill="#2C2C2A">Claude in Chrome</text>
+  </g>
+
+  <text x="40" y="258" font-size="12" fill="#5F5E5A">一条线：从「聊天里的插件」到「浏览器本身内置的自动化」。</text>
+  <text x="40" y="280" font-size="12" fill="#5F5E5A">独立产品 Operator、Atlas、Mariner 相继退役，能力并回各家主产品。</text>
+</svg>
