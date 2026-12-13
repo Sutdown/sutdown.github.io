@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 260" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>编码 Agent Harness 的分野</title>
+  <desc>Claude Code 封闭生态、OpenCode 模型无关、DeepSeek Harness 插件式框架的三条路线对比。</desc>
+
+  <text x="40" y="34" font-size="15" font-weight="500" fill="#2C2C2A">编码 Agent Harness 的三条路线</text>
+
+  <g>
+    <rect x="40" y="60" width="186" height="120" rx="12" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+    <text x="133" y="88" text-anchor="middle" font-size="14" font-weight="500" fill="#26215C">Claude Code</text>
+    <text x="133" y="110" text-anchor="middle" font-size="12" fill="#3C3489">封闭生态 · 只认 Claude</text>
+    <text x="133" y="132" text-anchor="middle" font-size="12" fill="#3C3489">扩展最全 · 能力最全</text>
+    <text x="133" y="154" text-anchor="middle" font-size="12" fill="#3C3489">source-available</text>
+  </g>
+
+  <g>
+    <rect x="247" y="60" width="186" height="120" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+    <text x="340" y="88" text-anchor="middle" font-size="14" font-weight="500" fill="#04342C">OpenCode</text>
+    <text x="340" y="110" text-anchor="middle" font-size="12" fill="#085041">模型无关 · 200+ 提供商</text>
+    <text x="340" y="132" text-anchor="middle" font-size="12" fill="#085041">开源 MIT · 多端可用</text>
+    <text x="340" y="154" text-anchor="middle" font-size="12" fill="#085041">默认无强沙箱</text>
+  </g>
+
+  <g>
+    <rect x="454" y="60" width="186" height="120" rx="12" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+    <text x="547" y="88" text-anchor="middle" font-size="14" font-weight="500" fill="#412402">DeepSeek Harness</text>
+    <text x="547" y="110" text-anchor="middle" font-size="12" fill="#633806">一切皆插件 · 框架</text>
+    <text x="547" y="132" text-anchor="middle" font-size="12" fill="#633806">MIT · 模型/工具可替换</text>
+    <text x="547" y="154" text-anchor="middle" font-size="12" fill="#633806">开发者预览版</text>
+  </g>
+
+  <text x="40" y="210" font-size="12" fill="#5F5E5A">同一道选择题：模型绑死还是模型无关，封闭生态还是开放插件，做厚还是做薄。</text>
+</svg>
