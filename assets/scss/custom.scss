@@ -1055,6 +1055,7 @@ body {
   padding: 0;
 
   article {
+    min-width: 0;
     background: var(--card-background);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
@@ -1107,6 +1108,7 @@ body {
 
     .article-time {
       display: flex;
+      flex-wrap: wrap;
       gap: 1.5rem;
       font-size: 1.3rem;
       color: var(--body-text-color);
@@ -1143,6 +1145,17 @@ body {
         font-size: 1.3rem;
       }
     }
+  }
+
+  /* 移动端压缩首屏头部，让文章列表更早进入视口 */
+  :root {
+    --main-top-padding: 18px;
+    --section-separation: 26px;
+  }
+
+  .left-sidebar {
+    --sidebar-avatar-size: 76px;
+    --sidebar-element-separation: 14px;
   }
 }
 
