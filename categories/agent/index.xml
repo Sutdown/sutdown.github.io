@@ -1,0 +1,978 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Agent on Sutdown</title><link>https://sutdown.github.io/categories/agent/</link><description>Recent content in Agent on Sutdown</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://sutdown.github.io/categories/agent/index.xml" rel="self" type="application/rss+xml"/><item><title>Skydive 技术调研与开源对比</title><link>https://sutdown.github.io/p/skydive-%E6%8A%80%E6%9C%AF%E8%B0%83%E7%A0%94%E4%B8%8E%E5%BC%80%E6%BA%90%E5%AF%B9%E6%AF%94/</link><pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate><guid>https://sutdown.github.io/p/skydive-%E6%8A%80%E6%9C%AF%E8%B0%83%E7%A0%94%E4%B8%8E%E5%BC%80%E6%BA%90%E5%AF%B9%E6%AF%94/</guid><description>&lt;h2 id="1-skydive是什么和过去cua技术的差异"&gt;&lt;a href="#1-skydive%e6%98%af%e4%bb%80%e4%b9%88%e5%92%8c%e8%bf%87%e5%8e%bbcua%e6%8a%80%e6%9c%af%e7%9a%84%e5%b7%ae%e5%bc%82" class="header-anchor"&gt;&lt;/a&gt;1 Skydive是什么，和过去CUA技术的差异
+&lt;/h2&gt;&lt;h3 id="11-skydive-是什么"&gt;&lt;a href="#11-skydive-%e6%98%af%e4%bb%80%e4%b9%88" class="header-anchor"&gt;&lt;/a&gt;1.1 Skydive 是什么
+&lt;/h3&gt;&lt;p&gt;Skydive 是 OpenAI 2026 年 12 月 14 日在 ChatGPT macOS 桌面端上线的电脑操作功能，12 月 18 日扩展到 Windows。&lt;a class="link" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener"
+&gt;Meet Skydive&lt;/a&gt; 把它叫作“把话变成操作的电脑新界面”：你说话或打字，它看着屏幕，用自己的光标点击、输入、切换应用；也可以不动手，只在屏幕上画圈、贴文字，告诉你该点哪里。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;项目&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;情况&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;模型&lt;/td&gt;
+&lt;td style="text-align: left"&gt;GPT‑6.1 Terra，不能换&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;可调项&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Model speed：Default / Fastest（仅 Pro 500）；Action speed：Deliberate / Balanced / Fast，只管点击和打字快慢&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;系统与权限&lt;/td&gt;
+&lt;td style="text-align: left"&gt;macOS 26+；Windows 10 2004（build 19041）+。需要屏幕录制、辅助功能，用语音还要麦克风&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;开放范围&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Pro（暂不含欧洲经济区、英国、瑞士）和 Business Premium&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;计费&lt;/td&gt;
+&lt;td style="text-align: left"&gt;与 ChatGPT Work、Codex 共用额度，后台监听也计时。额度全给 Skydive 时，Pro 500 Default 约 25 小时/周，Fastest 约 2.7 小时/周&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;OpenAI 在 2025 年 10 月 23 日&lt;a class="link" href="https://openai.com/index/openai-acquires-software-applications-incorporated/" target="_blank" rel="noopener"
+&gt;收购了 Sky 的开发商 Software Applications Incorporated&lt;/a&gt;，CEO Ari Weinstein 当时说 Sky 是“浮在桌面上”的 AI 界面。Skydive 发布前的媒体演示正是他主持的，他现在是 OpenAI 电脑操作团队的经理。悬浮窗形态也和 Sky 相似，但 OpenAI 没说过 Skydive 就是 Sky 的延续。&lt;/p&gt;
+&lt;p&gt;&lt;a class="link" href="https://learn.chatgpt.com/docs/features/skydive" target="_blank" rel="noopener"
+&gt;ChatGPT Learn 功能页&lt;/a&gt;的最后一句话概括了定位：“ChatGPT can already do things for you. With Skydive, it can now do things with you.” 以前是把任务交给 AI，现在是人和 AI 一起操作电脑。&lt;/p&gt;
+&lt;p&gt;注：skydive.com 上另有一家同名的云端 Agent 平台，百度内部的“墨宝Skydive”也是另一款产品。本文只讨论 OpenAI 的 Skydive。&lt;/p&gt;
+&lt;h3 id="12-从截图轮询到实时流"&gt;&lt;a href="#12-%e4%bb%8e%e6%88%aa%e5%9b%be%e8%bd%ae%e8%af%a2%e5%88%b0%e5%ae%9e%e6%97%b6%e6%b5%81" class="header-anchor"&gt;&lt;/a&gt;1.2 从截图轮询到实时流
+&lt;/h3&gt;&lt;p&gt;CUA（Computer-Using Agent）指靠看屏幕、操作键鼠来用电脑的模型或 Agent，主要节点见下图。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/cua-evolution.png"
+loading="lazy"
+alt="CUA 主要发展节点"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/cua-vs-skydive-loop.png"
+loading="lazy"
+alt="截图轮询式 CUA 的执行轨迹"
+&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;维度&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;过去的 CUA&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;Skydive&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;看屏幕&lt;/td&gt;
+&lt;td style="text-align: left"&gt;动作后再截一张图&lt;/td&gt;
+&lt;td style="text-align: left"&gt;整桌面实时视频流，动作执行时也在看&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;听用户&lt;/td&gt;
+&lt;td style="text-align: left"&gt;以文字为主，一轮一轮发&lt;/td&gt;
+&lt;td style="text-align: left"&gt;音频 token 流直接进模型，话没说完就能开工&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;运行位置&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Operator、ChatGPT agent 在远程虚拟机&lt;/td&gt;
+&lt;td style="text-align: left"&gt;用户本机桌面&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;用户角色&lt;/td&gt;
+&lt;td style="text-align: left"&gt;交任务、等结果&lt;/td&gt;
+&lt;td style="text-align: left"&gt;边看边改；动鼠标即暂停，两次 Esc 停止&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;输出&lt;/td&gt;
+&lt;td style="text-align: left"&gt;动作和文字&lt;/td&gt;
+&lt;td style="text-align: left"&gt;动作、屏幕标注和文字，能“教”也能“做”&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;安全&lt;/td&gt;
+&lt;td style="text-align: left"&gt;原有监控链路&lt;/td&gt;
+&lt;td style="text-align: left"&gt;两级同步监控，执行前可拦截；发消息、永久删文件前暂停几秒请用户确认&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;官方的速度数据里，两边都用 GPT‑6.1 Terra。单步响应（从看到新信息到据此点击）Default 档快 17 倍，Fastest 档快 26 倍。OSWorld 2.1 整题平均从约 11 分钟降到约 2 分钟，准确率相近；人类做同类任务的中位时间是 1.6 小时。&lt;/p&gt;
+&lt;h3 id="13-我怎么看这些差异"&gt;&lt;a href="#13-%e6%88%91%e6%80%8e%e4%b9%88%e7%9c%8b%e8%bf%99%e4%ba%9b%e5%b7%ae%e5%bc%82" class="header-anchor"&gt;&lt;/a&gt;1.3 我怎么看这些差异
+&lt;/h3&gt;&lt;p&gt;模型没换，提速来自感知方式和执行链路。单步快 17～26 倍，整题只快 5 倍多，我推测整题有不少时间花在等页面加载、应用渲染上。官方在 Limitations 里也承认 Skydive 要等软件响应，有些应用还会限速，但没公布耗时拆分。&lt;/p&gt;
+&lt;p&gt;准确率官方只说“相近”，没给具体成功率。Skydive 解决了“慢”和“不能一起做”，没解决“做不对”。代价是要较新的系统和本机权限，额度也耗得快：Pro 500 开 Fastest 每周只够约 2.7 小时，约为 Default 的九分之一。&lt;/p&gt;
+&lt;h2 id="2-技术架构"&gt;&lt;a href="#2-%e6%8a%80%e6%9c%af%e6%9e%b6%e6%9e%84" class="header-anchor"&gt;&lt;/a&gt;2 技术架构
+&lt;/h2&gt;&lt;h3 id="21-整体结构"&gt;&lt;a href="#21-%e6%95%b4%e4%bd%93%e7%bb%93%e6%9e%84" class="header-anchor"&gt;&lt;/a&gt;2.1 整体结构
+&lt;/h3&gt;&lt;p&gt;第 1 章提到的视频流、音频 token、重写推理栈和客户端，就是 &lt;a class="link" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener"
+&gt;Meet Skydive&lt;/a&gt; 对实现的全部说明。帧率、编码、传输协议、服务端结构，官方都没提。&lt;/p&gt;
+&lt;p&gt;更细的信息我是从三类第三方材料里拼出来的。一是 Valen-Team 对官方 macOS 安装包的&lt;a class="link" href="https://github.com/Valen-Team/open-skydive/blob/main/docs/observations.md" target="_blank" rel="noopener"
+&gt;静态拆解&lt;/a&gt;，记下了依赖的系统框架和部分符号名。二是几个独立客户端项目的协议笔记，包括 &lt;a class="link" href="https://github.com/INotSleep/ripcord/blob/043cb701d5f51f2783c6d9d141ed0ddc6dbfe532/docs/PROTOCOL.md" target="_blank" rel="noopener"
+&gt;ripcord&lt;/a&gt;、&lt;a class="link" href="https://github.com/colonelpanic8/freefall/blob/HEAD/docs/protocol.md" target="_blank" rel="noopener"
+&gt;freefall（colonelpanic8）&lt;/a&gt;、&lt;a class="link" href="https://github.com/kevinjosethomas/skydive" target="_blank" rel="noopener"
+&gt;kevinjosethomas/skydive&lt;/a&gt; 和 &lt;a class="link" href="https://github.com/nakasyou/skydive-niri-and-not-niri" target="_blank" rel="noopener"
+&gt;nakasyou&lt;/a&gt;，记录了开发者 2026 年 12 月在自己账号会话里看到的请求和事件。三是 Alexander Yue（&lt;a class="link" href="https://x.com/Alezander9/status/2133656429634707813" target="_blank" rel="noopener"
+&gt;@Alezander9&lt;/a&gt;）的黑盒测量，他还用公开 API 复现了类似的循环。这些材料描述的是未公开、会随版本变化的接口，第三方客户端调用它也不是 OpenAI 支持的用法，下文只引用观察结果。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/skydive-architecture.png"
+loading="lazy"
+alt="Skydive 整体架构与数据流向"
+&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;部分&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;主要组成&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;依据&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;本机客户端&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Skydive.app，嵌在 ChatGPT 桌面端里的原生程序：采集屏幕和麦克风，执行键鼠命令，画叠加层，监听用户自己的键鼠&lt;/td&gt;
+&lt;td style="text-align: left"&gt;官方、安装包拆解&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;传输&lt;/td&gt;
+&lt;td style="text-align: left"&gt;一条 WebRTC 连接：视频轨、音频轨上行，数据通道双向传 JSON 事件（命令、安全检查、回执、任务记忆）&lt;/td&gt;
+&lt;td style="text-align: left"&gt;协议笔记&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;服务端&lt;/td&gt;
+&lt;td style="text-align: left"&gt;把最新的音视频送进常驻的 GPT‑6.1 Terra 会话；命令先过两级同步安全监控再下发&lt;/td&gt;
+&lt;td style="text-align: left"&gt;官方、协议笔记&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;和截图轮询相比，服务端不再“收一张图、发一次请求、等一个完整回复”，而是维持一个一直在线的会话；每条命令对应模型看到的某一帧，执行结果又出现在后面的视频帧里，形成闭环。&lt;/p&gt;
+&lt;h3 id="22-语音边听边看边做"&gt;&lt;a href="#22-%e8%af%ad%e9%9f%b3%e8%be%b9%e5%90%ac%e8%be%b9%e7%9c%8b%e8%be%b9%e5%81%9a" class="header-anchor"&gt;&lt;/a&gt;2.2 语音：边听、边看、边做
+&lt;/h3&gt;&lt;p&gt;Meet Skydive 写的是“your voice goes straight into the model as a stream of audio tokens”。&lt;a class="link" href="https://www.youtube.com/live/suIHOhNhgao" target="_blank" rel="noopener"
+&gt;发布直播&lt;/a&gt;里 Ryan Hileman 说得更直白：模型拿到的是“native audio directly into the frontier model, interleaved with the thinking”，桌面视频流也交错在其中。所以 Skydive“often start working on the first step of a task while you’re still describing the full request”，用户也能在任何动作中途改口。演示者和同事闲聊时它没有动作，Ryan 的解释是“It can tell the difference”。&lt;/p&gt;
+&lt;p&gt;按&lt;a class="link" href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" target="_blank" rel="noopener"
+&gt;帮助中心&lt;/a&gt;的说明，语音和文字可在同一会话混用，Mac 上按 Cmd+D 切换，展开输入框点麦克风图标可静音；从打字或开始监听起计费，后台监听不说话也计时。Skydive 不用语音回复，回答以文字、画圈和标注显示在叠加层上，官方的理由是屏幕文字“faster iteration than turn-by-turn voice”。&lt;/p&gt;
+&lt;p&gt;协议笔记里的传输细节和这些说法对得上：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;项目&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;第三方观察&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;建立会话&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;POST chatgpt.com/realtime/sd&lt;/code&gt; 交换 SDP；会话类型 &lt;code&gt;skydive&lt;/code&gt;，&lt;code&gt;session.computer&lt;/code&gt; 带平台（macOS/Windows）、&lt;code&gt;reasoning_effort&lt;/code&gt; 等配置&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;视频&lt;/td&gt;
+&lt;td style="text-align: left"&gt;H.264 Constrained Baseline，只上行；每帧前插入 STIME SEI 时间戳（NTP 采集时间 + 单调时钟）；没有视频模型就不启动&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;音频&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Opus 48 kHz，每 20 ms 一帧，不说话也发静音帧；打字模式有音频收发器但没有麦克风轨&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;下行&lt;/td&gt;
+&lt;td style="text-align: left"&gt;实测没有语音，只有文字和标注&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;数据通道&lt;/td&gt;
+&lt;td style="text-align: left"&gt;有序 JSON。下行有 &lt;code&gt;computer.commands&lt;/code&gt; 命令流、安全检查事件、任务记忆更新；上行有 &lt;code&gt;input.text.append&lt;/code&gt; 和命令回执&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;a class="link" href="https://developers.openai.com/api/docs/guides/live" target="_blank" rel="noopener"
+&gt;GPT‑Live 文档&lt;/a&gt;描述的做法与此很像，也是一条 WebRTC 连接传视频和麦克风音频、数据通道传 JSON，但 OpenAI 没说过两者共用后端。&lt;/p&gt;
+&lt;p&gt;我一开始以为 Skydive 的语音就是语音对话研究里说的全双工，看了协议笔记才发现不完全是。那里的全双工指模型能同时听和说，&lt;a class="link" href="https://arxiv.org/abs/2503.04721" target="_blank" rel="noopener"
+&gt;Full-Duplex-Bench&lt;/a&gt;（2025）就从停顿处理、附和、轮次切换、打断四方面评测。Skydive 的输入是连续的，音频、桌面视频和中途补充的文字一直在进模型；输出却是动作流和屏幕文字，没有语音。我更愿意叫它“边听、边看、边做”。这个判断只基于 2026 年 12 月的少量实测，以后可能变。我觉得更关键的区别在于由谁决定轮次。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/voice-interaction-modes.png"
+loading="lazy"
+alt="实时语音交互模式对比"
+&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;Realtime API（gpt-realtime）&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;GPT‑Live‑1.2&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;Skydive&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;轮次&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;server_vad&lt;/code&gt; 按静音切分（示例 &lt;code&gt;silence_duration_ms&lt;/code&gt; 500）；&lt;code&gt;semantic_vad&lt;/code&gt; 按语义判断，&lt;code&gt;eagerness&lt;/code&gt; 可调&lt;/td&gt;
+&lt;td style="text-align: left"&gt;持续推流，模型决定何时开口&lt;/td&gt;
+&lt;td style="text-align: left"&gt;无显式轮次，模型自己决定何时动手&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;打断&lt;/td&gt;
+&lt;td style="text-align: left"&gt;用户开口即取消回复，服务端截掉未播放的音频&lt;/td&gt;
+&lt;td style="text-align: left"&gt;边听边说&lt;/td&gt;
+&lt;td style="text-align: left"&gt;新指令让之前的上下文和命令作废&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;输入 → 输出&lt;/td&gt;
+&lt;td style="text-align: left"&gt;音频（可附单张图片）→ 语音、工具调用&lt;/td&gt;
+&lt;td style="text-align: left"&gt;音频 + 实时视频 → 语音，复杂任务交后台 Agent&lt;/td&gt;
+&lt;td style="text-align: left"&gt;音频 + 整桌面视频 + 文字 → 键鼠命令、标注和文字&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;结构与计费&lt;/td&gt;
+&lt;td style="text-align: left"&gt;单模型；按 token&lt;/td&gt;
+&lt;td style="text-align: left"&gt;前台语音模型 + 后台 Agent；按会话时长，后台另计&lt;/td&gt;
+&lt;td style="text-align: left"&gt;官方说是 GPT‑6.1 Terra 单模型；按监听和执行时长&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Realtime API 的参数见&lt;a class="link" href="https://developers.openai.com/api/docs/guides/realtime-vad" target="_blank" rel="noopener"
+&gt;VAD 文档&lt;/a&gt;。Skydive 由模型自己定轮次是我的推断，依据是：官方说话没说完就开始执行；协议笔记显示不说话时客户端也在发静音帧；@Alezander9 说“Click that button for me, please, right away”，句子没说完它就点了。官方没写内部是否还用了 VAD。&lt;/p&gt;
+&lt;p&gt;代价也测出来了：他说“Click A. No, wait, click B”，15 次里 15 次先点了 A。帮助中心也提醒，Skydive 可能在你说完前就开始工作，发消息或共享敏感信息前要盯着它。&lt;/p&gt;
+&lt;p&gt;还有一处对不上。&lt;a class="link" href="https://developers.openai.com/api/docs/models/gpt-6.1-terra" target="_blank" rel="noopener"
+&gt;API 模型页&lt;/a&gt;写明 GPT‑6.1 Terra 只支持文字和图片输入，不支持音视频，也不支持 realtime 和 live 端点，可 Skydive 恰恰把音视频直接送进了 Terra。我猜 Skydive 用的是 API 没公开的服务形态和专门的推理栈，官方没有解释。&lt;/p&gt;
+&lt;p&gt;学术界有两篇可以对照。Kyutai 的 &lt;a class="link" href="https://arxiv.org/abs/2410.00037" target="_blank" rel="noopener"
+&gt;Moshi&lt;/a&gt;（2024）把用户语音和模型语音建成两条并行 token 流，取消显式轮次，先预测时间对齐的文字再生成语音，理论延迟 160 ms，实际约 200 ms。&lt;a class="link" href="https://arxiv.org/abs/2409.15594" target="_blank" rel="noopener"
+&gt;SyncLLM&lt;/a&gt;（2024）让模型和真实时钟同步运行，论文指出预训练 LLM 原本“没有时间感”。Skydive 给每帧打采集时间戳，每条命令引用某一帧的时间戳，等于把时间明确放进了输入，和官方说的“grant the model understanding of the passage of time”一致。模型内部怎么组织这些 token，官方没有公布。&lt;/p&gt;
+&lt;h3 id="23-电脑操作从画面到命令"&gt;&lt;a href="#23-%e7%94%b5%e8%84%91%e6%93%8d%e4%bd%9c%e4%bb%8e%e7%94%bb%e9%9d%a2%e5%88%b0%e5%91%bd%e4%bb%a4" class="header-anchor"&gt;&lt;/a&gt;2.3 电脑操作：从画面到命令
+&lt;/h3&gt;&lt;p&gt;OpenAI 在&lt;a class="link" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener"
+&gt;发布文&lt;/a&gt;里说，Skydive 把整个桌面的实时视频流送给模型，动作执行时也不停。macOS 上要开屏幕录制和辅助功能权限，&lt;a class="link" href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" target="_blank" rel="noopener"
+&gt;帮助中心&lt;/a&gt;说前者用来“看到屏幕、找到应用里的控件”，后者用来点击和输入。Valen-Team &lt;a class="link" href="https://github.com/Valen-Team/open-skydive/blob/main/docs/observations.md" target="_blank" rel="noopener"
+&gt;拆了安装包&lt;/a&gt;，看到依赖 ScreenCaptureKit 和 LiveKitWebRTC.framework。按第三方协议笔记，画面用 H.264 编码，每帧带采集时间戳。官方没公开帧率和分辨率；一个&lt;a class="link" href="https://github.com/kevinjosethomas/skydive" target="_blank" rel="noopener"
+&gt;第三方客户端&lt;/a&gt;按 20 fps 编码，那只是它自己的参数。&lt;/p&gt;
+&lt;p&gt;Skydive 能看到屏幕上的所有内容，用户不能只授权某个窗口或排除某个应用，开源的 &lt;a class="link" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener"
+&gt;Freefall&lt;/a&gt; 反倒支持。命令坐标以“视频像素”为单位，我判断它主要靠画面定位控件；是否也读辅助功能控件树，官方没说。&lt;/p&gt;
+&lt;p&gt;推理这一侧，发布文只说推理栈优化成“to stream real-time audio and images to the model as fast as possible”。服务端结构我参考 &lt;a class="link" href="https://x.com/Alezander9/status/2133656429634707813" target="_blank" rel="noopener"
+&gt;@Alezander9 的分析&lt;/a&gt;。他根据客户端遥测的步骤命名推测，服务端把视频帧排队、只取最新一帧，送进一个一直在跑的模型，不为每帧发新请求。模型多数时候没有输出，需要时才吐出短命令。按他的估算，常驻会话省掉了每次新建请求约 0.2 秒的开销。模型也在推理，Ryan Hileman 在&lt;a class="link" href="https://www.youtube.com/watch?v=suIHOhNhgao" target="_blank" rel="noopener"
+&gt;发布直播&lt;/a&gt;里说 “it’s also reasoning at the same time. This is a frontier reasoning model.”；&lt;a class="link" href="https://github.com/INotSleep/ripcord/blob/043cb701d5f51f2783c6d9d141ed0ddc6dbfe532/docs/PROTOCOL.md" target="_blank" rel="noopener"
+&gt;ripcord 协议笔记&lt;/a&gt;记录的会话配置里有 &lt;code&gt;reasoning_effort&lt;/code&gt;，取值 low 到 xhigh。&lt;/p&gt;
+&lt;p&gt;Model speed 有 Default 和 Fastest 两档，Fastest 只给 Pro 500。额度用完后，Default 每分钟扣 50 credits，Fastest 扣 500。&lt;a class="link" href="https://learn.chatgpt.com/docs/features/skydive" target="_blank" rel="noopener"
+&gt;Learn 文档&lt;/a&gt;的设置页写着“下次停止 Skydive 后生效”，我据此推测档位在建会话时就绑定了，可能对应不同的推理资源。OpenAI 有 &lt;a class="link" href="https://openai.com/index/cerebras-partnership/" target="_blank" rel="noopener"
+&gt;Cerebras 低延迟算力合作&lt;/a&gt;，也推出过 &lt;a class="link" href="https://openai.com/index/previewing-ultrafast/" target="_blank" rel="noopener"
+&gt;Ultrafast 档&lt;/a&gt;（GPT‑5.6 Sol 最高提速 14 倍，约每秒 750 个输出 token），但 Skydive 的资料没提这些，不能认定 Fastest 跑在这类硬件上。&lt;/p&gt;
+&lt;p&gt;协议笔记记录的命令集：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;类别&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;命令&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;要点&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;指针&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;move&lt;/code&gt;、&lt;code&gt;click&lt;/code&gt;、&lt;code&gt;drag&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;坐标按视频像素，可绝对可相对；&lt;code&gt;drag&lt;/code&gt; 只按住，后续 &lt;code&gt;move&lt;/code&gt; 带着走，&lt;code&gt;release&lt;/code&gt; 松开&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;键盘&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;press&lt;/code&gt;、&lt;code&gt;hold&lt;/code&gt;、&lt;code&gt;release&lt;/code&gt;、&lt;code&gt;text&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;单键、按住、松开、整段输入&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;滚动和等待&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;scroll&lt;/code&gt;、&lt;code&gt;wait&lt;/code&gt;、&lt;code&gt;sleep&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;滚动带 dx、dy；等待按毫秒&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;确认&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;confirm&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;执行前暂停，标出要点的位置（见 2.4）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;会话&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;stop&lt;/code&gt;、&lt;code&gt;hangup&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;stop&lt;/code&gt; 结束本次请求，会话保留；&lt;code&gt;hangup&lt;/code&gt; 结束会话&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;绘图&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;box&lt;/code&gt;、&lt;code&gt;line&lt;/code&gt;、&lt;code&gt;label&lt;/code&gt;、&lt;code&gt;circle&lt;/code&gt; 等&lt;/td&gt;
+&lt;td style="text-align: left"&gt;屏幕标注&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;命令流式下发。模型开始生成时发 begin，客户端只显示预览；delta 补全内容；ready 表示生成完，并用 &lt;code&gt;input_video_capture_ntp_ms&lt;/code&gt; 指明依据的是哪一帧。客户端发现这一帧过期就回报 &lt;code&gt;stale_context&lt;/code&gt;，否则执行并回传 &lt;code&gt;command.results&lt;/code&gt;。@Alezander9 测得客户端收到命令约 31 ms 后执行。用户发新指令或打断时，之前的画面和命令都作废。&lt;/p&gt;
+&lt;p&gt;我一开始以为它只是把截图换成了视频，对照 &lt;a class="link" href="https://developers.openai.com/api/docs/guides/tools-computer-use" target="_blank" rel="noopener"
+&gt;Responses API 的 computer tool&lt;/a&gt; 才看清差别。那边模型一次返回一个 &lt;code&gt;computer_call&lt;/code&gt; 动作数组（含 screenshot），应用执行完截图，用 &lt;code&gt;computer_call_output&lt;/code&gt; 回传，再发下一次请求。Skydive 的命令里没有 screenshot，因为画面一直在流入；拖拽拆成三步，中途可以调整；命令边生成边执行，不用等完整回复。&lt;/p&gt;
+&lt;p&gt;关于用户接管，发布文说 Skydive “will always prioritize user inputs over agent inputs”。帮助中心写得保守：动鼠标或打字会让它暂停，但部分动作可能继续，停手后它可能重新接管指针；要结束得点 Stop 或 1 秒内按两次 Esc。安装包里有 &lt;code&gt;PhysicalInputMonitor&lt;/code&gt;、&lt;code&gt;HeldInputRelease&lt;/code&gt; 等符号，看名字像是区分物理输入、接管时松开按住的键。点击和打字的快慢另由 Action speed 三档控制，与 Model speed 无关。&lt;/p&gt;
+&lt;p&gt;速度方面，官方给了两组对比，前后都是 GPT‑6.1 Terra：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;指标&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;原有 ChatGPT computer use&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;Skydive&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;看到新信息到点击&lt;/td&gt;
+&lt;td style="text-align: left"&gt;基线（Fast 档）&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Default 快 17 倍，Fastest 快 26 倍&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;OSWorld 2.1 每题耗时&lt;/td&gt;
+&lt;td style="text-align: left"&gt;约 11 分钟&lt;/td&gt;
+&lt;td style="text-align: left"&gt;约 2 分钟&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;@Alezander9 用同一个模型、只改循环结构，在公开 API 上复现了流式循环（只发变化帧、开缓存、保持长连接、流式输出短命令），打字到点击从约 3 秒降到约 0.6 秒。他的结论是 “The speed is in the loop, not in the model”，和官方前后都用 Terra 对得上。下图还能看出持续视频的长处在发现变化：按打字指令点击时复现循环更快，目标突然出现时 Skydive 最快。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/streaming-loop-speed.png"
+loading="lazy"
+alt="流式循环复现与官方方案的速度对比"
+&gt;&lt;/p&gt;
+&lt;h3 id="24-安全与控制"&gt;&lt;a href="#24-%e5%ae%89%e5%85%a8%e4%b8%8e%e6%8e%a7%e5%88%b6" class="header-anchor"&gt;&lt;/a&gt;2.4 安全与控制
+&lt;/h3&gt;&lt;p&gt;安全团队的 Tomer 在直播里解释过为什么要重做：以前的电脑操作是回合制，每轮之间有空档可以跑检查；Skydive 是实时的，没有空档了，所以检查改成和动作同步执行。&lt;/p&gt;
+&lt;p&gt;&lt;a class="link" href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive" target="_blank" rel="noopener"
+&gt;系统卡附录&lt;/a&gt;的方案是：模型层对生物、网络安全等领域启用安全指令；第一级是每个系统新建的快速探针，Tomer 说它读模型内部激活来判断要不要标记，为了准确做得比平常大，仍能实时运行；第二级是新的推理复核系统，替代原来的推理模型监控，延迟低很多，只看第一级标记的内容。按协议笔记，客户端收到 &lt;code&gt;computer.safety.started&lt;/code&gt; 时暂停排队的命令，收到 &lt;code&gt;computer.safety.finished&lt;/code&gt; 且结果为 allowed 才恢复。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/command-safety-flow.png"
+loading="lazy"
+alt="两级同步安全监控流程"
+&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;类别&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;第一级：新方案 / 原方案&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;第二级：新方案 / 原方案&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;生物&lt;/td&gt;
+&lt;td style="text-align: left"&gt;90.3% / 94.6%&lt;/td&gt;
+&lt;td style="text-align: left"&gt;95.3% / 80.0%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;网络安全&lt;/td&gt;
+&lt;td style="text-align: left"&gt;90.2% / 90.6%&lt;/td&gt;
+&lt;td style="text-align: left"&gt;90.3% / 77.3%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;失准行为&lt;/td&gt;
+&lt;td style="text-align: left"&gt;82.1% / 80.7%&lt;/td&gt;
+&lt;td style="text-align: left"&gt;99.6% / 99.5%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;auto-review&lt;/td&gt;
+&lt;td style="text-align: left"&gt;95.2% / —&lt;/td&gt;
+&lt;td style="text-align: left"&gt;98.8% / 未测&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Tomer 也讲了这个结构的取舍：第一级漏掉的不会进第二级，第一级误报越多，Skydive 越常停下来等。所以我认为整体漏检率主要由第一级决定，而它对失准行为的召回率只有 82.1%。官方没有公布误报率、第二级平均增加的延迟，也没有公布两级串联后的端到端召回率。&lt;/p&gt;
+&lt;p&gt;产品层面，发消息、永久删除文件前，Skydive 会暂停几秒请用户复核。协议里对应 &lt;code&gt;confirm&lt;/code&gt; 命令，时长不超过 10 秒，用户可以提前继续或取消。协议笔记记录，没人回应时，时间到了它照样执行，所以我理解这个“确认”更像倒计时提示，官方没这么说。5 小时或周额度第一次用到 50% 时，它会暂停并询问是否继续；Business 工作区开了自动充值，可能被多次扣款。Skydive 不保存屏幕图像、视频和麦克风音频，也不用来训练；安全检查报警时，可能保留文字转录、屏幕文字摘要和动作记录。&lt;/p&gt;
+&lt;p&gt;系统卡的对齐评测改为在图形界面里做（编码用图形终端，其他用 Chromium），对比同一个 Terra 在 Skydive 和 Codex 里的表现。大部分项目持平或更好，唯一退步的是“未经授权的对外通信”。几项明显变好的，官方自己解释是图形界面摩擦更大，不能直接说明更对齐。自动红队用两个内部模型当越狱研究员，花约 13 万 A100 小时，生成 4,598 个候选攻击；官方称严重越狱都已修复，没给攻击成功率。人工红队 18 人测了约 400 小时，发现 31 个问题，修复后复测 24 个，仍有 6 个完全复现、2 个部分复现。&lt;/p&gt;
+&lt;h3 id="25-记录沉淀和还没解决的问题"&gt;&lt;a href="#25-%e8%ae%b0%e5%bd%95%e6%b2%89%e6%b7%80%e5%92%8c%e8%bf%98%e6%b2%a1%e8%a7%a3%e5%86%b3%e7%9a%84%e9%97%ae%e9%a2%98" class="header-anchor"&gt;&lt;/a&gt;2.5 记录、沉淀和还没解决的问题
+&lt;/h3&gt;&lt;p&gt;Skydive 运行时留下的记录：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;记录&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;存在哪里&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;用户能否拿到&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;屏幕画面、麦克风音频&lt;/td&gt;
+&lt;td style="text-align: left"&gt;不保存&lt;/td&gt;
+&lt;td style="text-align: left"&gt;不能&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;安全报警时的文字转录、屏幕文字摘要、动作记录&lt;/td&gt;
+&lt;td style="text-align: left"&gt;OpenAI 服务端&lt;/td&gt;
+&lt;td style="text-align: left"&gt;不能，用于安全审查&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;任务记忆：任务列表（标题、原始请求、状态）、对话存档&lt;/td&gt;
+&lt;td style="text-align: left"&gt;本机，由服务端用 &lt;code&gt;memory.update&lt;/code&gt; 写入；保留 30 天、上限 1 万条&lt;/td&gt;
+&lt;td style="text-align: left"&gt;只能重置，不能查看或导出&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;命令流与回执：每步做了什么、依据哪帧、是否成功&lt;/td&gt;
+&lt;td style="text-align: left"&gt;只在会话中传输&lt;/td&gt;
+&lt;td style="text-align: left"&gt;官方客户端不提供&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;让 Skydive 说说刚做了什么&lt;/td&gt;
+&lt;td style="text-align: left"&gt;对话中&lt;/td&gt;
+&lt;td style="text-align: left"&gt;能&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;中间两行出自协议笔记，最后一行是 OpenAI 发言人对 &lt;a class="link" href="https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/" target="_blank" rel="noopener"
+&gt;WIRED&lt;/a&gt; 说的，其余出自官方。过程信息有，只是没开放导出复用，用户能配的只有自定义指令和记忆重置。&lt;/p&gt;
+&lt;p&gt;OpenAI 产品里“把过程变成 skill”归 ChatGPT/Codex 的 Computer Use 体系，Skydive 文档没提到下面两个功能。&lt;a class="link" href="https://learn.chatgpt.com/codex/extend/record-and-replay" target="_blank" rel="noopener"
+&gt;Record &amp;amp; Replay&lt;/a&gt;（macOS）让用户授权录制、演示一遍，期间观察“完成流程所需的操作和窗口内容”，停止后起草 skill，写明何时用、要什么输入、步骤和检查方法；以后引用它、换上新参数就能重做。官方建议录制短而完整、不录敏感数据，录完补上命名规则、默认值和判断分支。&lt;a class="link" href="https://learn.chatgpt.com/codex/customization/computer-history" target="_blank" rel="noopener"
+&gt;Computer History&lt;/a&gt; 默认关闭，开启后通过辅助功能收集点击、输入、快捷键、切换应用等事件，不截图不录音，整理成本地摘要和时间线，发现重复工作时建议生成 skill 或自动化，可按应用或网站排除。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/skill-distillation.png"
+loading="lazy"
+alt="Record &amp; Replay 与 Computer History 流程"
+&gt;&lt;/p&gt;
+&lt;p&gt;要让 Skydive 沉淀 skill，素材其实已经有了：任务记忆记着“要求什么、做没做完”，命令流记着“每步做了什么、依据哪一帧、结果如何”，比录人工操作更结构化；但坐标绑定视频像素和具体帧，窗口、分辨率或布局一变就失效，原样回放用不上，必须提炼成意图、判断条件和检查标准。Skydive 现场找控件很快，点击路径价值不高，更值得存的是画面里看不出的信息，比如用哪个邮箱、文件怎么命名、哪一步要先问人。目前这些只能写进自定义指令。&lt;/p&gt;
+&lt;p&gt;眼下的变通办法是任务结束后让 Skydive 复述步骤，交给 skill 创建工具整理；稳定的流程直接用 Record &amp;amp; Replay 演示。Computer History 能否记下 Skydive 的模拟操作、Skydive 能否调用已安装的 skill，官方都没说，前者需要实测。如果以后打通，自然的做法是 Skydive 做完任务后自动从任务记忆和命令记录起草 skill，从“人演示一遍”变成“Agent 做一遍”。&lt;/p&gt;
+&lt;p&gt;还有几个问题没解决。快了以后出错也快：WIRED 记者遇到一个弹窗被点掉得太快，没看清点了什么，事后才看到它说 “I clicked close”。提速没带来更高完成率，OSWorld 2.1 准确率与原方案相近。权限面太大，媒体评测和 &lt;a class="link" href="https://news.ycombinator.com/item?id=50895017" target="_blank" rel="noopener"
+&gt;Hacker News 讨论&lt;/a&gt;里隐私是主要争议。持续会话成本高，后台挂着也计费，&lt;a class="link" href="https://9to5mac.com/2026/12/21/openais-skydive-gives-great-demo-on-iphone-and-mac-as-steve-might-have-said/" target="_blank" rel="noopener"
+&gt;9to5Mac&lt;/a&gt; 转引的一位 Reddit 用户忘了关它，订阅额度被耗光；Ari Weinstein 在直播里也承认它 “a bit compute intensive to run”。帧率、分辨率、服务端结构、Fastest 的硬件、Terra 为何能在 Skydive 里处理音视频，官方都没公开。本章不少内容来自第三方观察和我的推断，接口一改就可能失效。&lt;/p&gt;
+&lt;h2 id="3-市面上的open-skydive对比"&gt;&lt;a href="#3-%e5%b8%82%e9%9d%a2%e4%b8%8a%e7%9a%84open-skydive%e5%af%b9%e6%af%94" class="header-anchor"&gt;&lt;/a&gt;3 市面上的Open Skydive对比
+&lt;/h2&gt;&lt;h3 id="31-项目概况和四条技术路线"&gt;&lt;a href="#31-%e9%a1%b9%e7%9b%ae%e6%a6%82%e5%86%b5%e5%92%8c%e5%9b%9b%e6%9d%a1%e6%8a%80%e6%9c%af%e8%b7%af%e7%ba%bf" class="header-anchor"&gt;&lt;/a&gt;3.1 项目概况和四条技术路线
+&lt;/h3&gt;&lt;p&gt;Skydive 发布后一周内，GitHub 上冒出了几十个“开源版 Skydive”。Approximate Labs 维护的 &lt;a class="link" href="https://openskydive.ai/" target="_blank" rel="noopener"
+&gt;openskydive.ai&lt;/a&gt; 目录到 12 月 23 日收录了 103 个，光叫 OpenSkydive 或 open-skydive 的就有十几个，他们只好发了一张消歧表。不少项目是用 AI 赶出来的：Freefall 作者说是发布当晚用 Skydive 本身“花了约 30 分钟”做的，Opensky 作者用 Codex 加 GPT‑6.3 Astra 花了约 90 分钟。&lt;/p&gt;
+&lt;p&gt;我把这些项目按技术路线分成四类：&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/open-source-roadmap.png"
+loading="lazy"
+alt="开源项目的四条技术路线"
+&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A 截图轮询加速&lt;/strong&gt;：Freefall、Opensky、Valen、UllrAI、divemakeup、DeskDive、MiniSkydive 仍是“截图 → 模型 → 动作”循环，只在各环节提速，比如只发变化帧、本地语音识别、先查辅助功能控件树（AX 树）。涉及视觉判断的一步约 1–2 秒。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;B 接云端实时多模态模型&lt;/strong&gt;：即上述项目的 Live 模式。语音可打断，画面约每秒 1 帧，形态最像 Skydive，但帧率低一个数量级，模型也没为桌面操作训练过。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;C 自训视觉运动模型&lt;/strong&gt;：Approximate Labs 的 OpenSkydive‑9B 和 Steelman Labs 的 Dexter‑1 0.8B。直接输出鼠标动作，单步约 40–180 ms，但只管“指和点”，还要 NVIDIA GPU。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;D 直连官方后端&lt;/strong&gt;：&lt;a class="link" href="https://github.com/INotSleep/ripcord" target="_blank" rel="noopener"
+&gt;ripcord&lt;/a&gt;、&lt;a class="link" href="https://github.com/colonelpanic8/freefall" target="_blank" rel="noopener"
+&gt;colonelpanic8/freefall&lt;/a&gt;、&lt;a class="link" href="https://github.com/kevinjosethomas/skydive" target="_blank" rel="noopener"
+&gt;kevinjosethomas/skydive&lt;/a&gt;、&lt;a class="link" href="https://github.com/nakasyou/skydive-niri-and-not-niri" target="_blank" rel="noopener"
+&gt;nakasyou&lt;/a&gt; 等用用户的 ChatGPT 账号调 Skydive 未公开的接口，把官方能力带到 Linux、Android 等环境。ripcord 明确提示有封号风险。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;我一开始以为 B 类接上实时模型就算“开源 Skydive”了，看完几份第三方材料才发现大家判断一致：A、B 两类本质上还是回合制截图循环。&lt;a class="link" href="https://tokenstrom.com/posts/skydive-for-free-the-open-source-clones-compared-and-where-local-hits/" target="_blank" rel="noopener"
+&gt;Tokenstrom 的对比文章&lt;/a&gt;写的是“Every local setup still works step by step with screenshots.”，&lt;a class="link" href="https://news.ycombinator.com/item?id=50920909" target="_blank" rel="noopener"
+&gt;Hacker News 上 Opensky 的讨论帖&lt;/a&gt;里用户 paxy 的说法是“no one has a real time bidi text/audio/video model.”。&lt;/p&gt;
+&lt;h3 id="32-主要项目对比"&gt;&lt;a href="#32-%e4%b8%bb%e8%a6%81%e9%a1%b9%e7%9b%ae%e5%af%b9%e6%af%94" class="header-anchor"&gt;&lt;/a&gt;3.2 主要项目对比
+&lt;/h3&gt;&lt;p&gt;第一张表看基本情况。Star 数来自 GitHub API，查询时间是 2026-12-23 13:25（UTC）。Freefall 和 Opensky 用 MIT 许可，其余都是 Apache‑2.0。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;项目&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;创建&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;Star&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;平台&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;模型&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener"
+&gt;Freefall&lt;/a&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;12-15&lt;/td&gt;
+&lt;td style="text-align: left"&gt;41,128&lt;/td&gt;
+&lt;td style="text-align: left"&gt;macOS（Win、Linux 预览）&lt;/td&gt;
+&lt;td style="text-align: left"&gt;任意 API、本地、ChatGPT 套餐&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener"
+&gt;Opensky&lt;/a&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;12-14&lt;/td&gt;
+&lt;td style="text-align: left"&gt;7,684&lt;/td&gt;
+&lt;td style="text-align: left"&gt;三平台&lt;/td&gt;
+&lt;td style="text-align: left"&gt;多家 API、Gemini Live、本地 Qwen3‑VL 2B&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/Valen-Team/open-skydive" target="_blank" rel="noopener"
+&gt;Open Skydive（Valen）&lt;/a&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;12-15&lt;/td&gt;
+&lt;td style="text-align: left"&gt;655&lt;/td&gt;
+&lt;td style="text-align: left"&gt;macOS、Win、Linux X11&lt;/td&gt;
+&lt;td style="text-align: left"&gt;十余种 API、本地、Codex、Qwen Live&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/approximatelabs/OpenSkydive" target="_blank" rel="noopener"
+&gt;OpenSkydive（Approximate Labs）&lt;/a&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;12-17&lt;/td&gt;
+&lt;td style="text-align: left"&gt;17&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Linux + NVIDIA 服务器&lt;/td&gt;
+&lt;td style="text-align: left"&gt;自训 9B 运动模型 + 规划模型&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/Steelman-Labs/dexter" target="_blank" rel="noopener"
+&gt;Dexter‑1&lt;/a&gt; / &lt;a class="link" href="https://github.com/Steelman-Labs/open-skydive" target="_blank" rel="noopener"
+&gt;Steelman open-skydive&lt;/a&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;12-10 / 12-14&lt;/td&gt;
+&lt;td style="text-align: left"&gt;330 / 208&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Dexter 三平台；客户端仅 Apple 芯片 Mac&lt;/td&gt;
+&lt;td style="text-align: left"&gt;0.8B 指点模型 + 任意规划模型&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/MiG-NJU/MiniSkydive" target="_blank" rel="noopener"
+&gt;MiniSkydive&lt;/a&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;12-16&lt;/td&gt;
+&lt;td style="text-align: left"&gt;832&lt;/td&gt;
+&lt;td style="text-align: left"&gt;macOS（其他预览）&lt;/td&gt;
+&lt;td style="text-align: left"&gt;视觉 API、OpenAI Realtime、Gemini Live&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/lymvista/DeskDive" target="_blank" rel="noopener"
+&gt;DeskDive&lt;/a&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;12-15&lt;/td&gt;
+&lt;td style="text-align: left"&gt;5,661&lt;/td&gt;
+&lt;td style="text-align: left"&gt;三平台&lt;/td&gt;
+&lt;td style="text-align: left"&gt;五角色模型路由，可接 Dexter‑1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/web-casa/divemakeup" target="_blank" rel="noopener"
+&gt;divemakeup&lt;/a&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;12-17&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1,373&lt;/td&gt;
+&lt;td style="text-align: left"&gt;三平台，约 30 MB（Go）&lt;/td&gt;
+&lt;td style="text-align: left"&gt;实时模型 + 三层分级 + 本地引擎&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;第二张表看它们怎么看屏幕、怎么执行、怎么防误操作：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;项目&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;看屏幕&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;执行方式&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;安全措施&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Freefall&lt;/td&gt;
+&lt;td style="text-align: left"&gt;只发变化帧 + 控件表&lt;/td&gt;
+&lt;td style="text-align: left"&gt;默认后台，不动指针&lt;/td&gt;
+&lt;td style="text-align: left"&gt;敏感操作确认；密码管理器打码；可排除应用&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Opensky&lt;/td&gt;
+&lt;td style="text-align: left"&gt;按需截图，先查控件&lt;/td&gt;
+&lt;td style="text-align: left"&gt;蓝色虚拟指针&lt;/td&gt;
+&lt;td style="text-align: left"&gt;付款、删除须手动批准&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Valen&lt;/td&gt;
+&lt;td style="text-align: left"&gt;本地自适应采样 + 控件&lt;/td&gt;
+&lt;td style="text-align: left"&gt;虚拟指针&lt;/td&gt;
+&lt;td style="text-align: left"&gt;四档审批，Dual 档双模型复核&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;OpenSkydive‑9B&lt;/td&gt;
+&lt;td style="text-align: left"&gt;每次一张 1280×720 图，约 5 Hz&lt;/td&gt;
+&lt;td style="text-align: left"&gt;真实鼠标键盘&lt;/td&gt;
+&lt;td style="text-align: left"&gt;无确认机制&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Dexter‑1&lt;/td&gt;
+&lt;td style="text-align: left"&gt;帧间隔约 200 ms&lt;/td&gt;
+&lt;td style="text-align: left"&gt;真实鼠标&lt;/td&gt;
+&lt;td style="text-align: left"&gt;不可逆操作需批准&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;MiniSkydive&lt;/td&gt;
+&lt;td style="text-align: left"&gt;持续监控，细节未公开&lt;/td&gt;
+&lt;td style="text-align: left"&gt;可选虚拟光标&lt;/td&gt;
+&lt;td style="text-align: left"&gt;未详述&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;DeskDive&lt;/td&gt;
+&lt;td style="text-align: left"&gt;截图，排除自身界面&lt;/td&gt;
+&lt;td style="text-align: left"&gt;真实输入&lt;/td&gt;
+&lt;td style="text-align: left"&gt;本地确认，MCP 不能代批&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;divemakeup&lt;/td&gt;
+&lt;td style="text-align: left"&gt;控件树 → 编号标记 → 视觉模型&lt;/td&gt;
+&lt;td style="text-align: left"&gt;默认只读&lt;/td&gt;
+&lt;td style="text-align: left"&gt;独立审批进程&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;语音识别各家基本放在本地（Whisper、SenseVoice 等），Valen 的中英流式识别还能边说边规划、中途改口。&lt;/p&gt;
+&lt;p&gt;各项目宣传的毫秒数测的环节都不一样，我单独画了一张图：&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/open-source-latency.png"
+loading="lazy"
+alt="各项目宣传延迟的测量环节对比"
+&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Freefall 热度最高，但实测有限。&lt;/strong&gt; 默认后台操作、不抢鼠标，这点 Skydive 做不到。但 Live 模式的 OpenAI Realtime 后端还没在真实接口上跑过；真实模型测试成功率 67–87%，&lt;code&gt;gemini-3.1-flash-lite&lt;/code&gt; 遇到含糊的删除请求没问就删了文件。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Opensky 的演示视频剪过。&lt;/strong&gt; HN 用户指出文档写的运行时间是 73 秒，视频只有 33 秒，作者承认剪掉停顿并配了 AI 语音。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Valen 的安全规则写得最细。&lt;/strong&gt; 点击判断不能授权输入；执行后画面没变就不许宣称完成；删除、付款、发布在所有档位都要确认。它还附了唯一一份官方安装包拆解文档。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;C 类最接近 Skydive“盯着画面连续操作”的感觉&lt;/strong&gt;，但只解决点得准、点得快，仍是每次决策发一张图。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;D 类对研究 Skydive 最有用，第 2 章的协议细节大多来自它们，但接口随时会变、账号可能受限，我不建议照着用。&lt;/p&gt;
+&lt;h3 id="33-第三方评测结果"&gt;&lt;a href="#33-%e7%ac%ac%e4%b8%89%e6%96%b9%e8%af%84%e6%b5%8b%e7%bb%93%e6%9e%9c" class="header-anchor"&gt;&lt;/a&gt;3.3 第三方评测结果
+&lt;/h3&gt;&lt;p&gt;&lt;img src="https://sutdown.github.io/img/img_skydive/third-party-benchmarks.png"
+loading="lazy"
+alt="第三方评测结果汇总"
+&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Skydive‑Arena&lt;/strong&gt;：南京大学 MiniSkydive &lt;a class="link" href="https://arxiv.org/abs/2612.35593" target="_blank" rel="noopener"
+&gt;论文&lt;/a&gt;里的评测，也是唯一在同一套任务上同时跑官方和开源客户端的。13 个实时任务、每题满分 1000，平均分 Skydive 814.7、MiniSkydive 453.0、Valen 226.8、Freefall 200.4；“音视频协同”一类 Freefall 只有 3.3 分，Skydive 787.3。OSWorld‑Verified 上 Freefall 19.4%、Open Skydive 14.4%，都低于普通回合制 Agent。论文认为它们画面一离开视野就会忘掉之前的指令和物体位置。作者在推自家项目。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;DuplexCUA‑Bench&lt;/strong&gt;（&lt;a class="link" href="https://arxiv.org/abs/2612.32416" target="_blank" rel="noopener"
+&gt;arXiv 2612.32416&lt;/a&gt;）：专测口误、改目标、喊停等语音干扰。9 个实时语音系统只能通过 AX 树看界面，英文 Web 题最高是 Gemini 4 Live 的 51.8%，微博上“通过率最高仅五成”我推测就出自这里。Skydive 不在这 9 个里，论文单独评了 589 题，通过率 78.4%（Web 74.1%，macOS 85.0%）。论文还记了一个抢跑案例：“Skydive moved an email 0.65 s before the user finished asking it to stop.”&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SkydiveLiveBench&lt;/strong&gt;（openskydive.ai）：只测模型。每步超过约 220 ms 的模型在 320 px/s 移动目标上全是 0%，Dexter‑1 每步 38 ms、命中 91.7%。Skydive 不在榜上，维护方在推自家模型。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Christian Sparks 的测试&lt;/strong&gt;：我看到的是&lt;a class="link" href="https://www.qbitai.com/2026/12/517519.html" target="_blank" rel="noopener"
+&gt;量子位的转述&lt;/a&gt;，&lt;a class="link" href="https://x.com/csparks1919/status/2132942884378972233" target="_blank" rel="noopener"
+&gt;原帖&lt;/a&gt;没有核实。Skydive 有效感知约 3–5 帧/秒，Gemini Live 固定 1 帧/秒；灰点变绿后去点击，Skydive 约 500 ms，开源方案都在 1 秒以上。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tokenstrom 的对比文章&lt;/strong&gt;：作者没自己装。按每小时 30 条语音命令估算，云端 API 成本每小时 0.22～3.08 美元，流传的“每小时 24.63 美元”其实是 8 小时的价格。结论是“A free Skydive doesn&amp;rsquo;t exist yet. But there are usable building blocks.”&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;这些评测都在发布后一周内做完，样本少，多数有利益相关，我只拿来看方向。&lt;/p&gt;
+&lt;h3 id="34-开源方案差在哪好在哪"&gt;&lt;a href="#34-%e5%bc%80%e6%ba%90%e6%96%b9%e6%a1%88%e5%b7%ae%e5%9c%a8%e5%93%aa%e5%a5%bd%e5%9c%a8%e5%93%aa" class="header-anchor"&gt;&lt;/a&gt;3.4 开源方案差在哪、好在哪
+&lt;/h3&gt;&lt;p&gt;最根本的差距在模型。开源社区没有能同时吃进连续视频和音频、直接输出动作的模型，只能把语音识别、规划、定位、决策几段拼起来，每多一段就多一次等待。帧率也上不去（约 1 帧/秒对 3–5 帧/秒），移动目标、短暂弹窗、拖拽这类任务差距最大。&lt;/p&gt;
+&lt;p&gt;工程上也不成熟，issue 里大量是坐标错位、Wayland 不可用、语音无响应。HN 上有人担心攻击者借热点发布带后门的“替代品”，而这些工具都要辅助功能和屏幕录制权限，默认没有沙箱。还有个问题双方都躲不开：应用会限制自动化。IT之家援引微博用户反馈，用 Skydive 时只要微信窗口出现在屏幕上，微信就会强制登出，两家都没正式说明。&lt;/p&gt;
+&lt;p&gt;开源方案的长处在这几处：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;看得少、不抢鼠标&lt;/strong&gt;：Freefall 可以排除或只采集选定应用，UllrAI 版只看前台窗口，Skydive 只能看整个桌面。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;本地运行、平台更多&lt;/strong&gt;：画面可以不出本机，这是 HN 上支持者最看重的一点；Linux 有好几个项目支持，Skydive 只有 macOS 和 Windows。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;成本低、可换模型&lt;/strong&gt;：最便宜的云端方案约每小时 0.22 美元；Skydive 按 Pro 100 套餐折算约每小时 4.6 美元，Fastest 档超过 40 美元。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;规则透明&lt;/strong&gt;：Valen 和 Freefall 的确认规则写得比 Skydive 官方说明更具体。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="35-商业竞品和怎么选"&gt;&lt;a href="#35-%e5%95%86%e4%b8%9a%e7%ab%9e%e5%93%81%e5%92%8c%e6%80%8e%e4%b9%88%e9%80%89" class="header-anchor"&gt;&lt;/a&gt;3.5 商业竞品和怎么选
+&lt;/h3&gt;&lt;p&gt;到 12 月 23 日，商业公司里只有 Google 推出了直接对标的功能。据 &lt;a class="link" href="https://www.tomsguide.com/ai/google-gemini/chatgpt-wants-usd100-a-month-to-control-your-mac-with-skydive-google-just-made-it-free" target="_blank" rel="noopener"
+&gt;Tom&amp;rsquo;s Guide&lt;/a&gt; 报道，12 月 18 日 Gemini Mac 应用向美、印、日、韩的免费用户开放电脑操作，在虚拟显示器里运行，不占用户的屏幕和光标，报道没提实时语音流。Anthropic 12 月 17 日推出“quick write”语音输入，语音模式可下达任务（&lt;a class="link" href="https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html" target="_blank" rel="noopener"
+&gt;CNBC&lt;/a&gt;），但没有报道说它能实时操作桌面。Perplexity 已有的 Personal Computer 偏后台长任务（&lt;a class="link" href="https://www.moneycontrol.com/technology/chatgpt-skydive-vs-claude-computer-use-vs-perplexity-personal-computer-how-the-three-ai-agents-that-control-your-pc-differ-article-14105337.html" target="_blank" rel="noopener"
+&gt;Moneycontrol&lt;/a&gt;）。Microsoft 截至 12 月 23 日没有同类发布。&lt;/p&gt;
+&lt;p&gt;我的建议：想体验“边看边听边做”本身，目前只有官方 Skydive。需要本地运行、限定可见范围或用 Linux，可以看 Freefall 和 Valen，但要接受视觉步骤 1 秒以上。研究低延迟点击和定位，看 Dexter‑1 和 OpenSkydive‑9B，并准备 NVIDIA GPU。不管选哪个都要交出屏幕和输入权限，最好先在隔离的虚拟机或测试账号里试。&lt;/p&gt;
+&lt;h3 id="36-差距在模型还是在-cua"&gt;&lt;a href="#36-%e5%b7%ae%e8%b7%9d%e5%9c%a8%e6%a8%a1%e5%9e%8b%e8%bf%98%e6%98%af%e5%9c%a8-cua" class="header-anchor"&gt;&lt;/a&gt;3.6 差距在模型，还是在 CUA
+&lt;/h3&gt;&lt;p&gt;这一节回答四个问题：有没有模型能同时听、看、规划？现在能拿什么顶上？开源项目有没有比老的截图式 CUA 快？差距主要在模型还是在 CUA？&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;先看模型。&lt;/strong&gt; 能同时收语音和画面的模型已经有了，但没有一个是为“盯着桌面视频操作”训练的：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;模型&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;语音&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;画面&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;规划和操作&lt;/strong&gt;&lt;/th&gt;
+&lt;th style="text-align: left"&gt;&lt;strong&gt;问题&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Gemini 4 Live&lt;/td&gt;
+&lt;td style="text-align: left"&gt;全双工&lt;/td&gt;
+&lt;td style="text-align: left"&gt;持续视频，开源项目接入时约 1 帧/秒&lt;/td&gt;
+&lt;td style="text-align: left"&gt;同一会话里调工具&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Tokenstrom 引 Firebase 文档，音视频会话约 2 分钟上限&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;OpenAI GPT‑Live‑1.2&lt;/td&gt;
+&lt;td style="text-align: left"&gt;全双工&lt;/td&gt;
+&lt;td style="text-align: left"&gt;视频和音频走同一条 WebRTC 连接&lt;/td&gt;
+&lt;td style="text-align: left"&gt;交给后台 Agent&lt;/td&gt;
+&lt;td style="text-align: left"&gt;两个模型分工；&lt;a class="link" href="https://developers.openai.com/api/docs/guides/voice-webrtc" target="_blank" rel="noopener"
+&gt;文档&lt;/a&gt;说会抽帧缩放，可能漏掉短暂动作和小字&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;OpenAI gpt‑realtime‑2.1&lt;/td&gt;
+&lt;td style="text-align: left"&gt;语音直接进模型&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://developers.openai.com/api/docs/guides/realtime-conversations" target="_blank" rel="noopener"
+&gt;文档&lt;/a&gt;只写了单张图片&lt;/td&gt;
+&lt;td style="text-align: left"&gt;同一会话里调工具&lt;/td&gt;
+&lt;td style="text-align: left"&gt;没有持续视频&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Qwen3.8‑Omni‑Flash‑Realtime / 开源 Qwen3‑Omni‑30B&lt;/td&gt;
+&lt;td style="text-align: left"&gt;全双工&lt;/td&gt;
+&lt;td style="text-align: left"&gt;支持&lt;/td&gt;
+&lt;td style="text-align: left"&gt;支持工具调用&lt;/td&gt;
+&lt;td style="text-align: left"&gt;开源版在 DuplexCUA‑Bench 英文 Web 只有 12.8%，在 MiniSkydive 论文的 OSWorld‑Verified 上只有 5.0%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;OpenAI 自己的&lt;a class="link" href="https://developers.openai.com/api/docs/guides/voice-agents" target="_blank" rel="noopener"
+&gt;语音 Agent 文档&lt;/a&gt;也把方案分成三种：GPT‑Live 是前台对话加后台 Agent，Realtime 是一个会话里完成语音、推理和工具调用，再就是“语音转文字 → Agent → 文字转语音”的串联。Skydive 官方说法接近“一个模型同时看、听、出动作”，但第 2 章提到，API 模型页写 Terra 不支持音视频，内部到底怎么接的没有公开。3.3 里的 DuplexCUA‑Bench 结果也说明了差距：9 个实时语音系统最高 51.8%，Skydive 78.4%，不过两边题目范围不同，那 9 个系统也只能读控件树、看不到真实画面。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;再看平替。&lt;/strong&gt; 现在能用的组合有三种：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;云端实时模型 + 本地执行&lt;/strong&gt;：Opensky、Freefall 的 Live 模式接 Gemini 4 Live，交互最像 Skydive，可以边说边做。Opensky 自测从说完话到发出动作约 1.3 秒，画面约 1 帧/秒，适合日常的轻量任务。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;几个模型拼起来&lt;/strong&gt;：本地语音识别，强视觉模型做规划（只在画面变化时截图），先查控件树，再让 Dexter‑1 或 OpenSkydive‑9B 这类小模型负责定位和点击，也就是项目文档里常说的 System 1 / System 2 分工。指点这一层可以做到几十毫秒，但多步任务还是卡在规划模型上，而且要 NVIDIA GPU。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;直连官方后端&lt;/strong&gt;：效果就是官方的，但这是逆向用未公开接口，不算平替，还有账号风险。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;所以，如果只是把简单命令一句句交给电脑，第一种已经能用；想要 Skydive 那种看着画面连续操作的体验，目前没有替代品。怎么选见 3.5。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;开源项目比老 CUA 快吗？&lt;/strong&gt; 快。第 2 章讲过，Skydive 的提速来自循环结构：画面持续流入、模型常驻、短命令边生成边执行，同一个 Terra 从约 11 分钟一题降到约 2 分钟；@Alezander9 用公开 API 重搭的流式循环，打字到点击约 0.6 秒，传统截图循环要 2.9～3.5 秒。开源项目用的是同一套思路的“减法”：只发变化帧、本地语音识别、先查控件树、简单命令本地直接执行、命令逐行执行。MiniSkydive 论文在同一个 DeepSeek‑V4.1‑Flash 底座上测了每步延迟的中位数：回合制基线随着历史变长，从 2.3 秒涨到 5.2 秒；Open Skydive 保持在 1.8～2.8 秒，Freefall 约 1.1～1.2 秒。&lt;/p&gt;
+&lt;p&gt;但快了以后准确率掉了。同一篇论文里，Freefall 和 Open Skydive 在 OSWorld‑Verified 上的成功率不到回合制基线（46.7%）的一半。SkydiveLiveBench 也显示，每步慢过约 125 ms，单张截图模型的准确率就断崖下跌。这两份评测的作者都在推自家项目，只能用来看方向。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;两边都有差距，但不在同一处。&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;速度主要是 CUA 的差距，靠工程能追上。&lt;/strong&gt; Skydive 前后用的是同一个模型，第三方用公开接口加流式循环就把延迟做到了 Skydive 的量级。需要补的是低延迟推理资源。OpenAI 有 Cerebras 合作和 Ultrafast 档，虽然没说 Skydive 用了，但开源社区很难有同等的算力。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;实时操作里“做得对”主要是模型的差距，更难追。&lt;/strong&gt; 开源项目一改成实时，准确率就往下掉；Omni 类模型做桌面任务分数很低；开源方案只能把听、看、规划、点击拆给几个模型，每多一段就多一次等待和一次信息丢失。Skydive 要的是一个模型同时理解带时间顺序的视频和语音，自己决定什么时候出手，还能在话说到一半时改方向。这需要专门的训练数据和训练方法，推理栈也得跟着模型一起设计，外部工程补不上。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;简单说：速度可以靠工程追，“又快又对”要靠模型和推理系统一起改，这是目前最大的差距。本节不少数字来自单一第三方、项目自报或竞品论文，后续有独立复测再更新。&lt;/p&gt;
+&lt;h2 id="4-小结"&gt;&lt;a href="#4-%e5%b0%8f%e7%bb%93" class="header-anchor"&gt;&lt;/a&gt;4 小结
+&lt;/h2&gt;&lt;p&gt;Skydive 用的还是同一个 GPT‑6.1 Terra，OpenAI 改掉的是“截图、推理、动作”一轮一轮的老流程。现在，屏幕画面和语音持续流进一个一直在线的模型，命令一边生成一边执行，安全检查也跟着动作同步进行。所以在 OSWorld 2.1 上，每道题的平均时间从约 11 分钟降到约 2 分钟，准确率和以前差不多。&lt;/p&gt;
+&lt;p&gt;代价也很明显。它要看整个桌面，额度消耗很快；它会在我话没说完时就动手；大量实现细节官方没有公开，只能靠第三方抓包和测量去推断。开源社区一周内冒出上百个“开源版”，大多仍是加速过的截图循环。根本原因是还没有开源模型能同时处理连续视频和语音，并直接输出动作。&lt;/p&gt;
+&lt;p&gt;Skydive 最有启发的是把模型、网络、客户端和安全检查放在一起，按“实时”重新设计。它能不能从“快”走到“可靠、可复用”，还要看准确率、权限边界和经验沉淀这几块后面怎么补。&lt;/p&gt;
+&lt;h2 id="5-参考资料"&gt;&lt;a href="#5-%e5%8f%82%e8%80%83%e8%b5%84%e6%96%99" class="header-anchor"&gt;&lt;/a&gt;5 参考资料
+&lt;/h2&gt;&lt;p&gt;以下是正文里引用过的链接，按来源类型分组，访问时间均为 2026 年 12 月 15 日至 23 日。&lt;/p&gt;
+&lt;h3 id="openai-官方资料"&gt;&lt;a href="#openai-%e5%ae%98%e6%96%b9%e8%b5%84%e6%96%99" class="header-anchor"&gt;&lt;/a&gt;OpenAI 官方资料
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class="link" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener"
+&gt;Meet Skydive（发布文）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive" target="_blank" rel="noopener"
+&gt;GPT‑6.1 Terra 系统卡 Skydive 附录&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://learn.chatgpt.com/docs/features/skydive" target="_blank" rel="noopener"
+&gt;ChatGPT Learn：Skydive 功能页&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" target="_blank" rel="noopener"
+&gt;帮助中心：Using Skydive on Mac and Windows&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://www.youtube.com/watch?v=suIHOhNhgao" target="_blank" rel="noopener"
+&gt;Skydive 发布直播（YouTube）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://openai.com/index/openai-acquires-software-applications-incorporated/" target="_blank" rel="noopener"
+&gt;OpenAI 收购 Sky 开发商 Software Applications Incorporated&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://developers.openai.com/api/docs/models/gpt-6.1-terra" target="_blank" rel="noopener"
+&gt;GPT‑6.1 Terra API 模型页&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://developers.openai.com/api/docs/guides/live" target="_blank" rel="noopener"
+&gt;GPT‑Live 开发文档&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://developers.openai.com/api/docs/guides/realtime-vad" target="_blank" rel="noopener"
+&gt;Realtime API：VAD 文档&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://developers.openai.com/api/docs/guides/tools-computer-use" target="_blank" rel="noopener"
+&gt;Responses API：Computer use 工具&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://learn.chatgpt.com/codex/extend/record-and-replay" target="_blank" rel="noopener"
+&gt;Record &amp;amp; Replay&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://learn.chatgpt.com/codex/customization/computer-history" target="_blank" rel="noopener"
+&gt;Computer History&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://openai.com/index/previewing-ultrafast/" target="_blank" rel="noopener"
+&gt;Previewing Ultrafast mode&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://openai.com/index/cerebras-partnership/" target="_blank" rel="noopener"
+&gt;OpenAI partners with Cerebras&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://openai.com/index/computer-using-agent/" target="_blank" rel="noopener"
+&gt;Computer-Using Agent（2025）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener"
+&gt;Introducing Operator&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://openai.com/index/introducing-chatgpt-agent/" target="_blank" rel="noopener"
+&gt;Introducing ChatGPT agent&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener"
+&gt;Anthropic：Introducing computer use（2024）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://developers.openai.com/api/docs/guides/voice-webrtc" target="_blank" rel="noopener"
+&gt;GPT‑Live：WebRTC 视频与语音接入&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://developers.openai.com/api/docs/guides/realtime-conversations" target="_blank" rel="noopener"
+&gt;Realtime API：对话与图片输入&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://developers.openai.com/api/docs/guides/voice-agents" target="_blank" rel="noopener"
+&gt;语音 Agent 三种架构对比&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="第三方逆向与测量"&gt;&lt;a href="#%e7%ac%ac%e4%b8%89%e6%96%b9%e9%80%86%e5%90%91%e4%b8%8e%e6%b5%8b%e9%87%8f" class="header-anchor"&gt;&lt;/a&gt;第三方逆向与测量
+&lt;/h3&gt;&lt;p&gt;（未公开接口，可能随版本失效）&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/Valen-Team/open-skydive/blob/main/docs/observations.md" target="_blank" rel="noopener"
+&gt;Valen-Team：官方安装包静态拆解 observations.md&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/INotSleep/ripcord/blob/043cb701d5f51f2783c6d9d141ed0ddc6dbfe532/docs/PROTOCOL.md" target="_blank" rel="noopener"
+&gt;ripcord：Skydive v1 协议笔记&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/colonelpanic8/freefall/blob/HEAD/docs/protocol.md" target="_blank" rel="noopener"
+&gt;freefall（colonelpanic8）：协议文档&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/kevinjosethomas/skydive" target="_blank" rel="noopener"
+&gt;kevinjosethomas/skydive&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/nakasyou/skydive-niri-and-not-niri" target="_blank" rel="noopener"
+&gt;nakasyou/skydive-niri-and-not-niri&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://x.com/Alezander9/status/2133656429634707813" target="_blank" rel="noopener"
+&gt;Alexander Yue（@Alezander9）：I found out how Skydive really works&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="开源项目"&gt;&lt;a href="#%e5%bc%80%e6%ba%90%e9%a1%b9%e7%9b%ae" class="header-anchor"&gt;&lt;/a&gt;开源项目
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener"
+&gt;Freefall&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener"
+&gt;Opensky&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/Valen-Team/open-skydive" target="_blank" rel="noopener"
+&gt;Open Skydive（Valen-Team）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/approximatelabs/OpenSkydive" target="_blank" rel="noopener"
+&gt;OpenSkydive（Approximate Labs）&lt;/a&gt; 与 &lt;a class="link" href="https://openskydive.ai/" target="_blank" rel="noopener"
+&gt;openskydive.ai&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/Steelman-Labs/dexter" target="_blank" rel="noopener"
+&gt;Dexter‑1（Steelman Labs）&lt;/a&gt; 与 &lt;a class="link" href="https://github.com/Steelman-Labs/open-skydive" target="_blank" rel="noopener"
+&gt;Steelman open-skydive&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/MiG-NJU/MiniSkydive" target="_blank" rel="noopener"
+&gt;MiniSkydive（南京大学）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/lymvista/DeskDive" target="_blank" rel="noopener"
+&gt;DeskDive&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/web-casa/divemakeup" target="_blank" rel="noopener"
+&gt;divemakeup&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://github.com/INotSleep/ripcord" target="_blank" rel="noopener"
+&gt;ripcord&lt;/a&gt;、&lt;a class="link" href="https://github.com/colonelpanic8/freefall" target="_blank" rel="noopener"
+&gt;colonelpanic8/freefall&lt;/a&gt;（直连官方后端的客户端）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="论文与评测"&gt;&lt;a href="#%e8%ae%ba%e6%96%87%e4%b8%8e%e8%af%84%e6%b5%8b" class="header-anchor"&gt;&lt;/a&gt;论文与评测
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class="link" href="https://arxiv.org/abs/2612.35593" target="_blank" rel="noopener"
+&gt;MiniSkydive / Skydive‑Arena（arXiv 2612.35593）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://arxiv.org/abs/2612.32416" target="_blank" rel="noopener"
+&gt;DuplexCUA‑Bench（arXiv 2612.32416）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://arxiv.org/abs/2503.04721" target="_blank" rel="noopener"
+&gt;Full-Duplex-Bench（arXiv 2503.04721）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://arxiv.org/abs/2410.00037" target="_blank" rel="noopener"
+&gt;Moshi（arXiv 2410.00037）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://arxiv.org/abs/2409.15594" target="_blank" rel="noopener"
+&gt;SyncLLM（arXiv 2409.15594）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://arxiv.org/abs/2506.16042" target="_blank" rel="noopener"
+&gt;OSWorld-Human（arXiv 2506.16042）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://arxiv.org/abs/2611.28947" target="_blank" rel="noopener"
+&gt;NightWatch：Don&amp;rsquo;t Sleep, Keep Watch（arXiv 2611.28947）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://arxiv.org/abs/2409.07429" target="_blank" rel="noopener"
+&gt;Agent Workflow Memory（arXiv 2409.07429）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://arxiv.org/abs/2504.07079" target="_blank" rel="noopener"
+&gt;SkillWeaver（arXiv 2504.07079）&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="媒体与社区讨论"&gt;&lt;a href="#%e5%aa%92%e4%bd%93%e4%b8%8e%e7%a4%be%e5%8c%ba%e8%ae%a8%e8%ae%ba" class="header-anchor"&gt;&lt;/a&gt;媒体与社区讨论
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class="link" href="https://tokenstrom.com/posts/skydive-for-free-the-open-source-clones-compared-and-where-local-hits/" target="_blank" rel="noopener"
+&gt;Tokenstrom：Skydive for free? The open-source clones compared&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://www.qbitai.com/2026/12/517519.html" target="_blank" rel="noopener"
+&gt;量子位：OpenAI Skydive 刚发就被逆向&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://x.com/csparks1919/status/2132942884378972233" target="_blank" rel="noopener"
+&gt;Christian Sparks 的测试（X 原帖，未核实）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/" target="_blank" rel="noopener"
+&gt;WIRED：I let OpenAI Skydive loose on my iPhone&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://9to5mac.com/2026/12/21/openais-skydive-gives-great-demo-on-iphone-and-mac-as-steve-might-have-said/" target="_blank" rel="noopener"
+&gt;9to5Mac：OpenAI&amp;rsquo;s Skydive gives great demo&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://www.tomsguide.com/ai/google-gemini/chatgpt-wants-usd100-a-month-to-control-your-mac-with-skydive-google-just-made-it-free" target="_blank" rel="noopener"
+&gt;Tom&amp;rsquo;s Guide：Google just made it free&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html" target="_blank" rel="noopener"
+&gt;CNBC：Anthropic Claude quick write&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://www.moneycontrol.com/technology/chatgpt-skydive-vs-claude-computer-use-vs-perplexity-personal-computer-how-the-three-ai-agents-that-control-your-pc-differ-article-14105337.html" target="_blank" rel="noopener"
+&gt;Moneycontrol：Skydive vs Claude computer use vs Perplexity&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://news.ycombinator.com/item?id=50895017" target="_blank" rel="noopener"
+&gt;Hacker News：Skydive 发布帖&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://news.ycombinator.com/item?id=50920909" target="_blank" rel="noopener"
+&gt;Hacker News：Opensky 讨论帖&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>Code Agent</title><link>https://sutdown.github.io/p/code-agent/</link><pubDate>Mon, 01 Dec 2025 00:00:00 +0000</pubDate><guid>https://sutdown.github.io/p/code-agent/</guid><description>&lt;p&gt;项目链接：https://github.com/Sutdown/sutdown.github.io.git&lt;/p&gt;
+&lt;p&gt;基本分为：client，tools，memory，prompt，mcp，react agent四个部分，最终进行整合。&lt;/p&gt;
+&lt;p&gt;agent有三种基本架构：ReAct，plan and solve，reflection三种模式。&lt;/p&gt;
+&lt;p&gt;当前采用的是ReaAct架构，即边思考边行动。首先对于给出的问题利用planner进行分析规划成3-8个具体的步骤（每个步骤中包含具体的推理和行动），在每个步骤中利用现有的tools或者mcp进行执行，同时会memory上一个步骤中的结果，为了节省token，也会对整体内容进行compressor。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;ReAct (Reasoning and Acting)：&lt;/strong&gt; 一种将“思考”和“行动”紧密结合的范式，让智能体边想边做，动态调整。&lt;/p&gt;
+&lt;p&gt;核心在于循环 Thought-Action-Observation 这整个过程，在思考当前情况的时，反思上一步结果指定下一步计划，形成一个不断增长的上下文。最终能够达到：&lt;strong&gt;推理让行动更具有目的性，行动为推理提供实时依据，观察则用于不断优化每次的推理&lt;/strong&gt;。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Plan-and-Solve：&lt;/strong&gt; 一种“三思而后行”的范式，智能体首先生成一个完整的行动计划，然后严格执行。&lt;/p&gt;
+&lt;p&gt;核心在于 原始问题，完整计划，历史步骤和结果，当前步骤 这整个思路&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Reflection：&lt;/strong&gt; 一种赋予智能体“反思”能力的范式，通过自我批判和修正来优化结果。&lt;/p&gt;
+&lt;p&gt;先完成整个问题，再审视前面的结果进行反思，常见会通过 ”事实错误，逻辑漏洞，效率问题，遗漏信息等“ 多个常见的不同角度进行反思，对初稿进行反复修改，形成更完善的修订稿。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;每个具体的步骤有一个共同的system prompt和不同的user prompt，user prompt会结合当前任务描述，上个步骤的思考行动输入观察，以及当前的执行计划生成。&lt;/p&gt;
+&lt;h2 id="client"&gt;&lt;a href="#client" class="header-anchor"&gt;&lt;/a&gt;client
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-txt" data-lang="txt"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;client
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - base_client： 抽象基类
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - send_recv： 向LLM API发送和接收消息
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - extract_txt：从响应消息中提取文本
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - chat：send_recv and extract_txt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="tools"&gt;&lt;a href="#tools" class="header-anchor"&gt;&lt;/a&gt;tools
+&lt;/h2&gt;&lt;p&gt;核心工具模块，提供了智能体（Agent）可调用的各类工具函数，支持文件操作、代码执行、代码分析等核心功能，是智能体与外部环境交互的主要接口。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-txt" data-lang="txt"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;file_tools
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - create_file 创建或者覆盖文本文件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - read_file 读取文件内容
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - list_directory 列出当前目录内容
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - edit_file 编辑文件的指定行（插入，替换，删除）
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - search_in_file 在文件中搜索文本or正则表达式，支持上下文显示
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;execution_tools
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - run_python 运行python代码or脚本
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - run_shell 运行shell命令
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - run_tests 运行python测试套件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - run_linter 运行代码检查/格式化工具
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;code_analysis_tools
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - parse_ast 解析Python文件的AST抽象语法树提取代码信息
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - get_function_signature 提取指定函数的签名
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - find_dependencies 分析文件的依赖关系
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - get_code_metrics 获取代码度量信息
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="prompt"&gt;&lt;a href="#prompt" class="header-anchor"&gt;&lt;/a&gt;prompt
+&lt;/h2&gt;&lt;p&gt;提示词的基本要素在于：指令（模型需要执行的任务或命令），上下文（包含的外部信息或者额外的上下文信息），输入数据，输出指示。&lt;/p&gt;
+&lt;p&gt;另外更加具体的描述：可以在提示词中添加角色，可用的额外工具，少量的样本提示等，以期达到最好的效果。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;角色定义&lt;/li&gt;
+&lt;li&gt;工具清单（tools）&lt;/li&gt;
+&lt;li&gt;格式规约（thought/action）&lt;/li&gt;
+&lt;li&gt;动态上下文（memory）&lt;/li&gt;
+&lt;li&gt;少样本提示&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="memory"&gt;&lt;a href="#memory" class="header-anchor"&gt;&lt;/a&gt;memory
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-txt" data-lang="txt"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;context_compressor
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - should_compress 当对话轮数大于a时，需要压缩
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - compress 保留最近b条对话和第1条系统prompt，其余压缩
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - _extract_key_information 提取(a-b-1)条信息的摘要，包括文件路径，执行工具，错误信息，任务完成情况四类
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - get_compression_status 获取压缩信息（原信息，压缩后信息，压缩率，节省的消息数量）
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="mcp"&gt;&lt;a href="#mcp" class="header-anchor"&gt;&lt;/a&gt;mcp
+&lt;/h2&gt;&lt;p&gt;Model Context Protocol 是一个开放协议，它规范了应用程序如何为 LLMs 提供上下文。可以将 MCP 想象为 AI 应用的 USB-C 端口。就像 USB-C 提供了一种标准方式，让你的设备连接到各种外设和配件，MCP 也提供了一种标准方式，让你的 AI 模型连接到不同的数据源和工具。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-txt" data-lang="txt"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;playwright
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - 提供全栈浏览器自动化能力，支持模拟用户在浏览器中的各类操作。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - 比如网页导航，交互操作，截图，生成pdf等
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Context7
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - 增强代码代理对长上下文的理解与处理能力，提供语义搜索和上下文压缩。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Filesystem
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - 提供高级文件系统交互能力，扩展基础文件操作的边界。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Puppeteer
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - 基于 Chrome 内核的浏览器自动化工具，与 Playwright 功能类似但专注于 Chromium。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;SQLite
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - 提供轻量级数据库交互能力，无需额外部署数据库服务。
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-txt" data-lang="txt"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;MCP Client: 和单个服务器通信，建立连接，发送请求和处理响应
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;MCP Config: MCP服务器的配置结构，从json配置加载，保存和解析
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;MCP Manager: 多MCP服务器的管理
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;MCP Client：&lt;/p&gt;
+&lt;p&gt;在MCP客户端采用JSON-RPC格式发送请求，作为标准客户端和服务器之间的通信方式。&lt;/p&gt;
+&lt;p&gt;JSON-RPC是一种基于JSON的简单远程过程调用协议。MCP客户端可以同时发送多个请求，服务器响应一般为无序返回，但是JSON-RPC的id字段能够确保每个响应准确对应发起的请求。&lt;/p&gt;
+&lt;p&gt;因此对于每个MCP客户端都会开启一个&lt;strong&gt;线程&lt;/strong&gt;，开启线程时通过同步接收来自服务器的信息，筛选其中为该&lt;strong&gt;MCP客户端id&lt;/strong&gt;相同的信息，然后将接收到的完整信息放入&lt;strong&gt;输出队列&lt;/strong&gt;之中。每个线程会拥有一个&lt;strong&gt;互斥锁&lt;/strong&gt;，保证同一时刻只有一个线程能访问共享资源。&lt;/p&gt;
+&lt;p&gt;初始化时会发送一个连接请求，以此确认连接成功同时获取可用的工具列表。&lt;/p&gt;
+&lt;p&gt;MCP Manager：&lt;/p&gt;
+&lt;p&gt;config中存在所有的服务器配置信息，clients中存在所有服务器名称对应的客户端&lt;/p&gt;
+&lt;p&gt;启用和关闭服务器都是先通过config确认配置信息，之后通过client启用or关闭&lt;/p&gt;
+&lt;p&gt;_tools_cache中存储着当前可用的工具，工具中的运行函数需要在manager中写，因为是通过client中的通信运行工具的。同时当服务器信息发生变更时，需要同步更新工具信息。&lt;/p&gt;
+&lt;h2 id="core"&gt;&lt;a href="#core" class="header-anchor"&gt;&lt;/a&gt;core
+&lt;/h2&gt;&lt;p&gt;re-act agent 运行流程。ReAct 框架为单步单动作循环逻辑，多动作场景会通过拆分为多个步骤来处理，而非在单个步骤中包含多个 &lt;code&gt;action&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;1 通过规划器生成流程。planner中的变量包括：step_number, action, reason, completed, result&lt;/p&gt;
+&lt;p&gt;2 每个步骤都需要调用LLM API，压缩器，prompt，每个步骤具体过程如下：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;system prompt + user prompt（包括planner生成的计划完成情况，ai对上一步生成的step，上一步执行工具后的返回结果）&lt;/li&gt;
+&lt;li&gt;调用API执行当前步骤得到返回结果，返回结果中存在 thought, action, action_input。&lt;/li&gt;
+&lt;li&gt;将返回结果的action input通过action执行得到观察结果observation&lt;/li&gt;
+&lt;li&gt;回调实时输出步骤&lt;/li&gt;
+&lt;li&gt;异常情况：1 调用api错误，直接记录当前error，重新规划。2 action为已完成时，可以直接return。3 检查工具是否正确，不对则重新规划当前步骤&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>
