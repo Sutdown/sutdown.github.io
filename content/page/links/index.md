@@ -25,6 +25,16 @@ links:
     description: 互联网野生技术大佬。
     website: https://qiankunli.github.io/
     image: /img/avatars/qiankun.svg
+
+  - title: 袋码 PocketCode
+    description: 口袋里的代码题库，覆盖前端、JavaScript 与浏览器原理等知识点。
+    website: https://v5pc.com
+    image: /img/avatars/v5pc-brand.png
+
+  - title: MILES
+    description: 关于阅读、写作和生活感悟的个人博客，分享技术心得、学习笔记和成长思考。
+    website: https://miles-ya.github.io/
+    image: /img/avatars/miles-ya.png
 menu:
     main: 
         weight: 6
