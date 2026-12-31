@@ -1,21 +1,27 @@
 {{ define "body-class" }}template-archives{{ end }}
 {{ define "main" }}
-    {{- $taxonomy := $.Site.GetPage "taxonomyTerm" "categories" -}}
-    {{- $terms := $taxonomy.Pages -}}
-    {{ if $terms }}
-    <h2 class="section-title">分类</h2>
-    <div class="category-timeline">
-        {{ range $terms }}
-            {{ partial "article-list/category-timeline-item" . }}
-        {{ end }}
-    </div>
-    {{ end }}
-
     {{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
     {{ $filtered := where $pages "Params.hidden" "!=" true }}
 
+    {{ $years := $filtered.GroupByDate "2006" }}
+    {{ partial "journal-heading.html" (dict "title" "文章归档" "subtitle" (printf "%s · %d 篇文章" .Title (len $filtered)) "art" "books") }}
+
+    <section class="archive-index journal-paper">
+        <nav aria-label="按年份查看">
+            {{ range $years }}<a href="#{{ .Key }}">{{ .Key }}</a>{{ end }}
+        </nav>
+        {{- $taxonomy := $.Site.GetPage "taxonomyTerm" "categories" -}}
+        {{- $terms := $taxonomy.Pages -}}
+        {{ if $terms }}
+        <div class="category-timeline" aria-label="分类">
+            {{ range $terms }}
+                {{ partial "article-list/category-timeline-item" . }}
+            {{ end }}
+        </div>
+        {{ end }}
+    </section>
     <div class="timeline-container">
-        {{ range $filtered.GroupByDate "2006" }}
+        {{ range $years }}
         {{ $id := lower (replace .Key " " "-") }}
         <div class="timeline-year" id="{{ $id }}">
             <h2 class="timeline-year-title">{{ .Key }}</h2>

@@ -1,8 +1,5 @@
 {{ define "main" }}
-    <div class="not-found-card">
-        <h1 class="article-title">{{ T "notFound.title" }}</h1>
-        <h2 class="article-subtitle">{{ T "notFound.subtitle" }}</h2>
-    </div>
+    {{ partial "journal-heading.html" (dict "title" (T "notFound.title") "subtitle" (T "notFound.subtitle") "art" "map") }}
 
     {{- $query := first 1 (where .Site.Pages "Layout" "==" "search") -}}
     {{- $searchPage := index $query 0 -}}

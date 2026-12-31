@@ -1,0 +1,14 @@
+<div class="journal-meta">
+    {{- with .page }}
+    {{ if and $.lead (not .Date.IsZero) }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+    {{ end }}
+    {{ range first 1 (.GetTerms "categories") }}
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    {{ end }}
+    {{ if .Params.readingTime | default .Site.Params.article.readingTime }}
+        <span>{{ .ReadingTime }} 分钟阅读</span>
+        <span>{{ .WordCount }} 字</span>
+    {{ end }}
+    {{- end }}
+</div>

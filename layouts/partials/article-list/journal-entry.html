@@ -1,0 +1,10 @@
+<article class="journal-entry">
+    <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">
+        <span>{{ .Date.Format "01.02" }}</span> {{ .Date.Year }}
+    </time>
+    <div>
+        <h3 class="article-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        {{ partial "article-list/journal-meta.html" (dict "page" . "lead" false) }}
+    </div>
+</article>

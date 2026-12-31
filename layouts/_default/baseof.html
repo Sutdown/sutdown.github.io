@@ -4,7 +4,7 @@
         {{- partial "head/head.html" . -}}
         {{- block "head" . -}}{{ end }}
     </head>
-    <body class="{{ block `body-class` . }}{{ end }}">
+    <body class="journal {{ block `body-class` . }}{{ end }}">
         {{- partial "head/colorScheme" . -}}
 
         {{/* The container is wider when there's any activated widget */}}
@@ -24,6 +24,5 @@
             </main>
         </div>
         {{ partial "footer/include.html" . }}
-        <img class="home-botanical-art" src="{{ "img/home-botanical-left-tree.webp" | relURL }}" alt="" width="680" height="453" aria-hidden="true">
     </body>
 </html>

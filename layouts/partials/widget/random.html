@@ -1,48 +1,44 @@
-{{- $context := .Context -}}
 {{- $limit := default 5 .Params.limit -}}
-{{- $pages := shuffle (where $context.Site.RegularPages "Section" "in" $context.Site.Params.mainSections) -}}
+{{- $pages := where .Context.Site.RegularPages "Section" "in" .Context.Site.Params.mainSections -}}
+{{- $posts := first 30 (shuffle (where $pages "Params.hidden" "!=" true)) -}}
+{{ with $posts }}
 <section class="widget random-posts">
     <h2 class="widget-title section-title">随机文章</h2>
-    <div class="random-post-list">
-        <p class="loading-text">加载中...</p>
+    {{ if gt (len .) $limit }}
+        <button type="button" class="shuffle-posts" hidden>换一批 <span aria-hidden="true">↻</span></button>
+    {{ end }}
+    <div class="random-post-list" aria-live="polite">
+        <ul class="random-list">
+            {{ range $index, $post := . }}
+                <li class="random-item" {{ if ge $index $limit }}hidden{{ end }}>
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                </li>
+            {{ end }}
+        </ul>
     </div>
 </section>
-
 <script>
 (function () {
-    var posts = [
-        {{ range first 30 $pages }}
-        { title: {{ .Title | jsonify | safeJS }}, url: {{ .RelPermalink | jsonify | safeJS }} },
-        {{ end }}
-    ];
+    const widget = document.currentScript.previousElementSibling;
+    const list = widget.querySelector('.random-list');
+    const posts = Array.from(list.children);
+    const limit = {{ $limit }};
+    const button = widget.querySelector('.shuffle-posts');
 
-    var container = document.querySelector('.random-post-list');
-    if (!container || posts.length === 0) return;
-
-    for (var i = posts.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = posts[i];
-        posts[i] = posts[j];
-        posts[j] = t;
+    function shuffle() {
+        for (let i = posts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [posts[i], posts[j]] = [posts[j], posts[i]];
+        }
+        posts.forEach((post, i) => { post.hidden = i >= limit; });
+        list.replaceChildren(...posts);
     }
 
-    var list = document.createElement('ul');
-    list.className = 'random-list';
-
-    var count = Math.min({{ $limit }}, posts.length);
-    for (var k = 0; k < count; k++) {
-        var item = document.createElement('li');
-        item.className = 'random-item';
-
-        var link = document.createElement('a');
-        link.href = posts[k].url;
-        link.textContent = posts[k].title;
-
-        item.appendChild(link);
-        list.appendChild(item);
+    shuffle();
+    if (button) {
+        button.hidden = false;
+        button.addEventListener('click', shuffle);
     }
-
-    container.innerHTML = '';
-    container.appendChild(list);
 })();
 </script>
+{{ end }}

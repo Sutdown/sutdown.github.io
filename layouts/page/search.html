@@ -5,6 +5,7 @@
     {{- end -}}
 {{ end }}
 {{ define "main" }}
+{{ partial "journal-heading.html" (dict "title" "站内搜索" "subtitle" .Title "art" "map") }}
 <form action="{{ .RelPermalink }}" class="search-form"{{ with .OutputFormats.Get "json" -}} data-json="{{ .RelPermalink }}"{{- end }}>
     <p>
         <label>{{ T "search.title" }}</label>

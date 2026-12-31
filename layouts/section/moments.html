@@ -61,38 +61,36 @@
     {{- end -}}
 
     <header class="moments-header">
-        {{- with .Params.banner -}}
-            <div class="spring-banner moments-banner">
-                <div class="spring-banner-text">
-                    <div class="spring-banner-title">{{ .title }}</div>
-                    <div class="spring-banner-sub">{{ .sub }}</div>
-                </div>
-            </div>
-        {{- end -}}
+        <div class="journal-heading">
+          <div class="journal-heading-copy">
+            <h1>{{ with .Params.banner }}{{ .title }}{{ else }}随心记{{ end }}</h1>
+            {{ with .Params.banner }}<p>{{ .sub }}</p>{{ end }}
+            <p class="moments-desc">
+                {{- default "想到就记下来。倒着读，一月一页。" .Params.description -}}
+                {{- with $vault -}}
+                    {{/* 描述末尾的小钥匙：点开后要密码才能看「仅我可见」的那部分 */}}
+                    <button
+                        class="moments-secret"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="moments-vault"
+                        title="这里好像还藏着点什么"
+                    >
+                        <svg class="moments-secret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="7.5" cy="12" r="3.5"></circle>
+                            <path d="M11 12h10"></path>
+                            <path d="M17.5 12v3"></path>
+                            <path d="M20.5 12v2.2"></path>
+                        </svg>
+                        <span class="sr-only">解锁仅我可见的随心记</span>
+                    </button>
+                {{- end -}}
+            </p>
 
-        <h3 class="section-title">{{ .Title }}</h3>
-        <p class="moments-desc">
-            {{- default "想到就记下来。倒着读，一月一页。" .Params.description -}}
-            {{- with $vault -}}
-                {{/* 描述末尾的小钥匙：点开后要密码才能看「仅我可见」的那部分 */}}
-                <button
-                    class="moments-secret"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="moments-vault"
-                    title="这里好像还藏着点什么"
-                >
-                    <svg class="moments-secret-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="7.5" cy="12" r="3.5"></circle>
-                        <path d="M11 12h10"></path>
-                        <path d="M17.5 12v3"></path>
-                        <path d="M20.5 12v2.2"></path>
-                    </svg>
-                    <span class="sr-only">解锁仅我可见的随心记</span>
-                </button>
-            {{- end -}}
-        </p>
+          </div>
+          {{ partialCached "journal-art.html" "diary" "diary" }}
+        </div>
 
         {{- with $vault -}}
             {{/* 密文放在 data 属性里而不是 <script> 里：Go html/template 在 <script>

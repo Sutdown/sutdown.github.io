@@ -1,0 +1,11 @@
+{{- $image := resources.Get "images/spring-railway.png" -}}
+{{- if eq . "railway" -}}
+    {{- $image = $image.Resize "1160x webp q82" -}}
+{{- else -}}
+    {{- /* The six watercolours share a two-column, three-row transparent sheet. */ -}}
+    {{- $sheet := resources.Get "images/journal-scenes.png" -}}
+    {{- $anchors := dict "computer" "TopLeft" "diary" "TopRight" "books" "Left" "letters" "Right" "cottage" "BottomLeft" "map" "BottomRight" -}}
+    {{- $crop := printf "%dx%d %s webp q84" (div $sheet.Width 2) (div $sheet.Height 3) (index $anchors .) -}}
+    {{- $image = $sheet.Crop $crop -}}
+{{- end -}}
+<img class="journal-art" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="" fetchpriority="high">

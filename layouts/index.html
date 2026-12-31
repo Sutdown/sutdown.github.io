@@ -1,23 +1,52 @@
+{{ define "body-class" }}journal-home{{ end }}
+
 {{ define "main" }}
     {{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
     {{ $filtered := where $pages "Params.hidden" "!=" true }}
-    {{ $pag := .Paginate ($filtered) }}
+    {{ $pag := .Paginate $filtered }}
+    {{ $entries := $pag.Pages }}
 
     {{ if not $pag.HasPrev }}
-        <header class="spring-banner home-botanical-banner">
-            <div class="spring-banner-text">
-                <span class="spring-banner-title">欢迎来到我的小站</span>
-                <span class="spring-banner-sub">Spring · 樱花盛开</span>
+        <header class="journal-cover">
+            <div>
+                <h1>欢迎来到我的小站</h1>
+                <p>Spring · 樱花盛开</p>
             </div>
+            {{ partialCached "journal-art.html" "railway" "railway" }}
         </header>
+
+        {{ range first 1 $entries }}
+            <article class="journal-lead journal-paper">
+                <div class="lead-label">最新文章</div>
+                <h2 class="article-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                {{ with .Description }}<p>{{ . }}</p>{{ end }}
+                <footer>
+                    {{ partial "article-list/journal-meta.html" (dict "page" . "lead" true) }}
+                    <span class="lead-more" aria-hidden="true">阅读全文 <span>→</span></span>
+                </footer>
+            </article>
+        {{ end }}
+        {{ $entries = after 1 $entries }}
     {{ end }}
 
-    <section class="article-list">
-        {{ range $index, $element := $pag.Pages }}
-            {{ partial "article-list/default" . }}
-        {{ end }}
-    </section>
-
+    {{ with $entries }}
+        <section class="journal-posts">
+            <header>
+                <h2>{{ if $pag.HasPrev }}文章目录{{ else }}往期文章{{ end }}</h2>
+                <button type="button" aria-controls="journal-entries" aria-pressed="false" hidden>
+                    <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+                        <path d="M2 4h1m3 0h10M2 9h1m3 0h10M2 14h1m3 0h10"/>
+                    </svg>
+                    精简模式
+                </button>
+            </header>
+            <div id="journal-entries">
+                {{ range . }}
+                    {{ partial "article-list/journal-entry.html" . }}
+                {{ end }}
+            </div>
+        </section>
+    {{ end }}
     {{- partial "pagination.html" . -}}
     {{- partial "footer/footer" . -}}
 {{ end }}

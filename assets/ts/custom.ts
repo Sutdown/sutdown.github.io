@@ -2,14 +2,32 @@
    不要再用 assets/js/custom.js + footer/custom.html 静态引用，那条路径会 404 */
 
 document.addEventListener('DOMContentLoaded', function () {
-  /* ========================================
-     页面类型判定
-     - 全站统一保留装饰：首页、归档、独立页、文章页都显示
-       飘落花瓣、小树、小猫等，文章打开后也有装饰陪伴。
-       （动态动画仍尊重 prefers-reduced-motion 无障碍设置）
-     ======================================== */
-  /* 装饰开关：恒开，文章页不再隐藏装饰 */
-  var decorEnabled = true;
+  const avatar = document.querySelector<HTMLImageElement>('.avatar-initial + .site-logo');
+  if (avatar) {
+    const showAvatar = () => avatar.classList.add('loaded');
+    if (avatar.naturalWidth) showAvatar();
+    else avatar.addEventListener('load', showAvatar, { once: true });
+  }
+
+  const compactToggle = document.querySelector<HTMLButtonElement>('.journal-posts button');
+  const entries = document.getElementById('journal-entries');
+  if (compactToggle && entries) {
+    const setCompact = (enabled: boolean) => {
+      entries.classList.toggle('compact', enabled);
+      compactToggle.setAttribute('aria-pressed', String(enabled));
+    };
+    try {
+      setCompact(sessionStorage.getItem('journal-compact') === 'true');
+    } catch { /* Storage may be unavailable in private browsing. */ }
+    compactToggle.hidden = false;
+    compactToggle.addEventListener('click', () => {
+      const enabled = !entries.classList.contains('compact');
+      setCompact(enabled);
+      try {
+        sessionStorage.setItem('journal-compact', String(enabled));
+      } catch { /* The current view still works without storage. */ }
+    });
+  }
 
   /* ========================================
      文章目录 - 滚动高亮当前章节
@@ -171,24 +189,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var noteBanner = document.createElement('div');
     noteBanner.className = 'spring-banner links-note-banner';
     noteBanner.innerHTML =
-      '<svg class="spring-banner-branch" viewBox="0 0 150 64" aria-hidden="true">' +
-        '<path d="M6,54 C32,46 54,50 82,32 C102,20 122,22 140,28" fill="none" stroke="#c08a76" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M56,42 C64,30 70,26 78,18" fill="none" stroke="#d2a088" stroke-width="2" stroke-linecap="round"/>' +
-        '<defs><g id="lkn-sakura">' +
-          '<ellipse cx="0" cy="-4.6" rx="2.3" ry="4.2" fill="#f3b5c8"/>' +
-          '<ellipse cx="0" cy="-4.6" rx="2.3" ry="4.2" fill="#f3b5c8" transform="rotate(72)"/>' +
-          '<ellipse cx="0" cy="-4.6" rx="2.3" ry="4.2" fill="#f3b5c8" transform="rotate(144)"/>' +
-          '<ellipse cx="0" cy="-4.6" rx="2.3" ry="4.2" fill="#f3b5c8" transform="rotate(216)"/>' +
-          '<ellipse cx="0" cy="-4.6" rx="2.3" ry="4.2" fill="#f3b5c8" transform="rotate(288)"/>' +
-          '<circle r="2.1" fill="#f8d4de"/>' +
-        '</g></defs>' +
-        '<use href="#lkn-sakura" x="82" y="30"/>' +
-        '<use href="#lkn-sakura" x="78" y="14"/>' +
-        '<use href="#lkn-sakura" x="140" y="26"/>' +
-        '<circle cx="22" cy="50" r="3.6" fill="#f0a8bc"/>' +
-        '<circle cx="124" cy="20" r="3" fill="#f0a8bc"/>' +
-        '<circle cx="12" cy="48" r="2.4" fill="#f0a8bc"/>' +
-      '</svg>' +
       '<div class="spring-banner-text">' +
         '<span class="spring-banner-title">关于这里</span>' +
         '<span class="spring-banner-sub">About this page · 一点说明</span>' +
@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ========================================
      实用功能 - 正文插图加载渐显（降级安全）
      ======================================== */
-  var contentImgs = document.querySelectorAll('.article-content img');
+  var contentImgs = document.querySelectorAll('.article-content img:not(.journal-art)');
   contentImgs.forEach(function (img) {
     if (img.complete && img.naturalWidth > 0) return;
     img.classList.add('img-fade');
@@ -300,69 +300,10 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* ========================================
-     精致装饰 - 卡片鼠标跟随光斑（非阅读页）
-     ======================================== */
-  if (decorEnabled) {
-    var spotCards = document.querySelectorAll(
-      '.widget, .article-list article, .article-list--compact article'
-    );
-    spotCards.forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(0) + 'px');
-        card.style.setProperty('--my', (e.clientY - rect.top).toFixed(0) + 'px');
-      });
-    });
-  }
-
-  /* ========================================
-     春天装饰 - 云朵缓慢飘过（非阅读页）
-     ======================================== */
-  if (decorEnabled && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var cloudSvg =
-      '<svg viewBox="0 0 120 50"><path d="M30,40 C14,40 8,32 14,26 C16,16 28,10 38,16 C46,8 60,8 66,16 C80,12 92,20 88,30 C96,32 96,42 84,42 Z" fill="#ffffff" opacity="0.6"/></svg>';
-    for (var ci = 0; ci < 3; ci++) {
-      var cloud = document.createElement('div');
-      cloud.className = 'spring-cloud';
-      cloud.style.top = 6 + ci * 13 + '%';
-      cloud.style.width = 110 + ci * 45 + 'px';
-      cloud.style.animationDuration = 80 + ci * 30 + 's';
-      cloud.style.animationDelay = -ci * 35 + 's';
-      cloud.innerHTML = cloudSvg;
-      document.body.appendChild(cloud);
-    }
-  }
-
-  /* ========================================
-     春天装饰 - 导航栏下静止花枝（非阅读页）
-     ======================================== */
-  if (decorEnabled) {
-    var branch = document.createElement('div');
-    branch.className = 'nav-branch';
-    branch.setAttribute('aria-hidden', 'true');
-    branch.innerHTML =
-      '<svg viewBox="0 0 400 70" preserveAspectRatio="xMidYMin slice">' +
-        '<path d="M0,36 C60,28 120,40 180,30 C240,22 320,36 400,26" fill="none" stroke="#c9a992" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<path d="M150,32 C158,24 168,22 176,18" fill="none" stroke="#c9a992" stroke-width="2" stroke-linecap="round"/>' +
-        '<g fill="#f3b5c8" stroke="#c9a992" stroke-width="1">' +
-          '<ellipse cx="180" cy="26" rx="2.5" ry="4.5"/>' +
-          '<ellipse cx="180" cy="26" rx="2.5" ry="4.5" transform="rotate(72,180,30)"/>' +
-          '<ellipse cx="180" cy="26" rx="2.5" ry="4.5" transform="rotate(144,180,30)"/>' +
-          '<ellipse cx="180" cy="26" rx="2.5" ry="4.5" transform="rotate(216,180,30)"/>' +
-          '<ellipse cx="180" cy="26" rx="2.5" ry="4.5" transform="rotate(288,180,30)"/>' +
-        '</g>' +
-        '<circle cx="180" cy="30" r="2" fill="#f8d4de"/>' +
-        '<circle cx="90" cy="34" r="3" fill="#f3b5c8" stroke="#c9a992" stroke-width="1"/>' +
-        '<circle cx="290" cy="28" r="3" fill="#f3b5c8" stroke="#c9a992" stroke-width="1"/>' +
-      '</svg>';
-    document.body.appendChild(branch);
-  }
-
-  /* ========================================
      交互组件 - 图片灯箱（Lightbox）
      点击正文图片全屏查看，支持键盘切换
      ======================================== */
-  var lightboxImgs = document.querySelectorAll('.article-content img');
+  var lightboxImgs = document.querySelectorAll('.article-content img:not(.journal-art)');
   if (lightboxImgs.length > 0) {
     var lightbox = document.createElement('div');
     lightbox.className = 'lightbox';

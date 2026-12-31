@@ -39,8 +39,8 @@
      两种：散落小花 / 边缘花藤，各自独立定位在视口边缘，
      正文区不铺图案，避免干扰阅读。只在浅色生效，深色块不定义。
      左下角不放花枝——会和站点已有的樱花树装饰叠在一起显乱。 */
-  --flower-vine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='56'%3E%3Cpath d='M4 30 Q 54 48 104 30 Q 154 12 204 30 Q 254 48 304 30 Q 354 12 416 30' fill='none' stroke='%23a8c9b0' stroke-width='1.3' opacity='.5'/%3E%3Cpath d='M78 38 Q 84 31 90 38 Q 84 45 78 38 Z' fill='%23a8c9b0' opacity='.4'/%3E%3Cpath d='M278 38 Q 284 31 290 38 Q 284 45 278 38 Z' fill='%23a8c9b0' opacity='.4'/%3E%3Cg opacity='.55' fill='%23f4d5dd' stroke='%23c78d9b' stroke-width='1'%3E%3Cg transform='translate(54,34)'%3E%3Ccircle cx='0' cy='-4.5' r='2.9'/%3E%3Ccircle cx='4.3' cy='-1.4' r='2.9'/%3E%3Ccircle cx='2.7' cy='3.6' r='2.9'/%3E%3Ccircle cx='-2.7' cy='3.6' r='2.9'/%3E%3Ccircle cx='-4.3' cy='-1.4' r='2.9'/%3E%3C/g%3E%3Cg transform='translate(154,26)'%3E%3Ccircle cx='0' cy='-4.5' r='2.9'/%3E%3Ccircle cx='4.3' cy='-1.4' r='2.9'/%3E%3Ccircle cx='2.7' cy='3.6' r='2.9'/%3E%3Ccircle cx='-2.7' cy='3.6' r='2.9'/%3E%3Ccircle cx='-4.3' cy='-1.4' r='2.9'/%3E%3C/g%3E%3Cg transform='translate(254,34)'%3E%3Ccircle cx='0' cy='-4.5' r='2.9'/%3E%3Ccircle cx='4.3' cy='-1.4' r='2.9'/%3E%3Ccircle cx='2.7' cy='3.6' r='2.9'/%3E%3Ccircle cx='-2.7' cy='3.6' r='2.9'/%3E%3Ccircle cx='-4.3' cy='-1.4' r='2.9'/%3E%3C/g%3E%3Cg transform='translate(354,26)'%3E%3Ccircle cx='0' cy='-4.5' r='2.9'/%3E%3Ccircle cx='4.3' cy='-1.4' r='2.9'/%3E%3Ccircle cx='2.7' cy='3.6' r='2.9'/%3E%3Ccircle cx='-2.7' cy='3.6' r='2.9'/%3E%3Ccircle cx='-4.3' cy='-1.4' r='2.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  --flower-scatter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpath d='M34 46 Q 40 39 46 46 Q 40 53 34 46 Z' fill='%23a8c9b0' opacity='.4'/%3E%3Cpath d='M118 132 Q 124 125 130 132 Q 124 139 118 132 Z' fill='%23a8c9b0' opacity='.4'/%3E%3Cg opacity='.5' fill='%23f4d5dd' stroke='%23c78d9b' stroke-width='1'%3E%3Cg transform='translate(52,58)'%3E%3Ccircle cx='0' cy='-5' r='3.2'/%3E%3Ccircle cx='4.8' cy='-1.5' r='3.2'/%3E%3Ccircle cx='3' cy='4' r='3.2'/%3E%3Ccircle cx='-3' cy='4' r='3.2'/%3E%3Ccircle cx='-4.8' cy='-1.5' r='3.2'/%3E%3C/g%3E%3Cg transform='translate(138,84)'%3E%3Ccircle cx='0' cy='-5' r='3.2'/%3E%3Ccircle cx='4.8' cy='-1.5' r='3.2'/%3E%3Ccircle cx='3' cy='4' r='3.2'/%3E%3Ccircle cx='-3' cy='4' r='3.2'/%3E%3Ccircle cx='-4.8' cy='-1.5' r='3.2'/%3E%3C/g%3E%3Cg transform='translate(88,146)'%3E%3Ccircle cx='0' cy='-5' r='3.2'/%3E%3Ccircle cx='4.8' cy='-1.5' r='3.2'/%3E%3Ccircle cx='3' cy='4' r='3.2'/%3E%3Ccircle cx='-3' cy='4' r='3.2'/%3E%3Ccircle cx='-4.8' cy='-1.5' r='3.2'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='52' cy='58' r='1.5' fill='%23c78d9b'/%3E%3Ccircle cx='138' cy='84' r='1.5' fill='%23c78d9b'/%3E%3Ccircle cx='88' cy='146' r='1.5' fill='%23c78d9b'/%3E%3C/svg%3E");
+  --flower-vine: url('/img/spring-flowers.svg#vine');
+  --flower-scatter: url('/img/spring-flowers.svg#scatter');
 
   /* ---- 春日新增元素：蝴蝶 / 飞燕与云 / 嫩芽与郁金香 ----
      延续线稿感、低饱和、淡粉+淡绿配色，只在视口边缘点缀。 */
@@ -119,6 +119,8 @@ body {
 
 @media (max-width: 768px) {
   body {
+    --flower-vine: none;
+    --corner-arc: none;
     background-attachment: scroll;
   }
 }
@@ -742,7 +744,6 @@ body {
     color: var(--accent-color);
     margin-bottom: 0.5rem;
     display: inline-block;
-    border-bottom: 2px solid var(--accent-color);
     line-height: 1.5;
   }
 
@@ -1628,8 +1629,7 @@ body {
   height: 1.05em;
   margin-right: 0.5em;
   vertical-align: -0.18em;
-  background: no-repeat center / contain
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e8a9b8' d='M12,2C7.5,7,5.5,11,5.5,14a6.5,6.5,0,0,0,13,0c0,-3,-2,-7,-6.5,-12z'/%3E%3C/svg%3E");
+  background: url('/img/spring-flowers.svg#bud') center / contain no-repeat;
 }
 
 /* 横幅（首页欢迎语 / 友情链接 / 关于这里 / Moments）
@@ -1668,37 +1668,44 @@ body {
   color: var(--card-text-color-secondary);
 }
 
-.home-botanical-banner {
-  padding-block: 0.5rem 1.2rem;
+.sidebar-art {
+  display: none;
 }
 
-.home-botanical-art {
-  position: fixed;
-  left: 12px;
-  bottom: 14px;
-  display: block;
-  width: 170px;
-  height: auto;
-  z-index: 2;
-  pointer-events: none;
-}
-
-body:has(.home-botanical-banner) {
-  --flower-vine: none;
-  --flower-scatter: none;
-  --spring-sprouts: none;
-}
-
-@media (max-height: 800px) {
-  .home-botanical-art {
-    width: 105px;
-    bottom: 8px;
+@media (min-width: 769px) and (min-height: 651px) {
+  .left-sidebar:has(.sidebar-art) {
+    height: 100vh;
+    padding-bottom: 0;
   }
-}
 
-@media (max-width: 768px), (max-height: 650px) {
+  .left-sidebar #main-menu {
+    flex-grow: 0;
+  }
+
+  .sidebar-art {
+    position: relative;
+    display: block;
+    flex: 1 0 0;
+    margin-top: calc(-1 * var(--sidebar-element-separation));
+    pointer-events: none;
+  }
+
   .home-botanical-art {
-    display: none;
+    position: absolute;
+    inset: 0;
+    margin: auto 0;
+    width: 100%;
+    max-width: 170px;
+    height: 90%;
+    transform: translate(-12px, 5%);
+    object-fit: contain;
+    object-position: left calc(50% + 16px);
+  }
+
+  @media (max-height: 860px) {
+    .home-botanical-art {
+      object-position: left bottom;
+    }
   }
 }
 
@@ -1862,8 +1869,8 @@ body:has(.home-botanical-banner) {
 
   .transit-petal {
     display: block;
-    font-size: 2.2rem;
-    line-height: 46px;
+    height: 100%;
+    background: url('/img/spring-flowers.svg#bud') center / 75% no-repeat;
   }
 
   .transit-actions {
@@ -2081,43 +2088,29 @@ hr {
 }
 
 /* 头像樱花花环 */
+.avatar-initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff7e9, #f4d9df);
+  color: #a4596e;
+  font: italic 500 calc(var(--sidebar-avatar-size) * .46) Georgia, serif;
+}
+
+.avatar-initial + .site-logo {
+  position: relative;
+  opacity: 0;
+  &.loaded { opacity: 1; }
+}
+
 .site-avatar::after {
   content: "";
   position: absolute;
-  inset: -11px;
+  inset: -11%;
   pointer-events: none;
-  background: no-repeat center / contain
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='none' stroke='%23e8c4cf' stroke-width='1.5' stroke-dasharray='4,3'/%3E%3Cdefs%3E%3Cg id='wf'%3E%3Cellipse cx='0' cy='-4.5' rx='2' ry='3.8' fill='%23f3b5c8'/%3E%3Cellipse cx='0' cy='-4.5' rx='2' ry='3.8' fill='%23f3b5c8' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-4.5' rx='2' ry='3.8' fill='%23f3b5c8' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-4.5' rx='2' ry='3.8' fill='%23f3b5c8' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-4.5' rx='2' ry='3.8' fill='%23f3b5c8' transform='rotate(288)'/%3E%3Ccircle r='1.8' fill='%23f8d4de'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23wf' x='50' y='4'/%3E%3Cuse href='%23wf' x='89.8' y='27'/%3E%3Cuse href='%23wf' x='89.8' y='73'/%3E%3Cuse href='%23wf' x='50' y='96'/%3E%3Cuse href='%23wf' x='10.2' y='73'/%3E%3Cuse href='%23wf' x='10.2' y='27'/%3E%3C/svg%3E");
-}
-
-/* ========================================
-   精致装饰 - 卡片鼠标跟随光斑
-   ======================================== */
-.widget,
-.article-list article,
-.article-list--compact article {
-  position: relative;
-}
-.widget::after,
-.article-list article::after,
-.article-list--compact article::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
-  background: radial-gradient(
-    240px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(var(--accent-color-rgb), 0.16),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-.widget:hover::after,
-.article-list article:hover::after,
-.article-list--compact article:hover::after {
-  opacity: 1;
+  background: url('/img/spring-flowers.svg#wreath') center / contain no-repeat;
 }
 
 /* ========================================
@@ -2208,66 +2201,20 @@ hr {
   flex: 1;
 }
 
-/* 页脚手绘小草 */
+/* 页脚花藤 */
 .site-footer::before {
   content: "";
   display: block;
   height: 30px;
+  opacity: .8;
   margin-bottom: 0.6rem;
-  background: no-repeat center / auto 100%
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0,0,200,30'%3E%3Cg fill='none' stroke='%23a8c9b0' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M15,28C12,22,18,18,15,12'/%3E%3Cpath d='M35,28C33,20,39,16,36,8'/%3E%3Cpath d='M55,28C52,21,58,17,55,10'/%3E%3Cpath d='M145,28C142,20,148,16,145,8'/%3E%3Cpath d='M165,28C163,22,169,18,166,12'/%3E%3Cpath d='M185,28C182,21,188,17,185,10'/%3E%3C/g%3E%3Cg fill='%23f3b5c8' stroke='%23c9a992' stroke-width='1'%3E%3Ccircle cx='100' cy='17' r='2.2'/%3E%3Ccircle cx='108' cy='21' r='1.7'/%3E%3Ccircle cx='92' cy='21' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+  background: url('/img/spring-flowers.svg#vine') center / contain no-repeat;
 }
 
 /* 分类标签手绘贴纸 */
 .article-category a {
   border-radius: var(--radius-wobbly-alt);
   border: 1px dashed rgba(var(--accent-color-rgb), 0.55);
-}
-
-/* 云朵缓慢飘过 */
-.spring-cloud {
-  position: fixed;
-  left: -160px;
-  z-index: 5;
-  pointer-events: none;
-  animation-name: cloud-drift;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-.spring-cloud svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-@keyframes cloud-drift {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(100vw + 220px));
-  }
-}
-
-/* 导航栏下静止花枝 */
-.nav-branch {
-  position: fixed;
-  top: 56px;
-  left: 0;
-  width: 100%;
-  height: 38px;
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0.5;
-}
-.nav-branch svg {
-  width: 100%;
-  height: 100%;
-}
-
-@media (max-width: 768px) {
-  .nav-branch {
-    display: none;
-  }
 }
 
 /* ========================================
@@ -2421,7 +2368,7 @@ body.lightbox-open {
     align-items: stretch;
     justify-content: space-around;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    background: var(--card-background);
+    background: var(--body-background);
     border-top: 1px solid var(--border-color);
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
   }
@@ -2477,7 +2424,7 @@ body.lightbox-open {
   display: table;
   padding-bottom: 0.3rem;
   border-bottom: 2px solid transparent;
-  border-image: linear-gradient(90deg, var(--accent-color), rgba(var(--accent-color-rgb), 0.1)) 1;
+  border-image: linear-gradient(90deg, #d99b9b, #acbda0 70%, transparent) 1;
 }
 
 /* h3 小节标题 - 樱花标记 */
@@ -2488,8 +2435,7 @@ body.lightbox-open {
   height: 1.05em;
   margin-right: 0.45em;
   vertical-align: -0.15em;
-  background: no-repeat center / contain
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e8a9b8' d='M12,2C7.5,7,5.5,11,5.5,14a6.5,6.5,0,0,0,13,0c0,-3,-2,-7,-6.5,-12z'/%3E%3C/svg%3E");
+  background: url('/img/spring-flowers.svg#bud') center / contain no-repeat;
 }
 
 /* 列表 - 藕粉圆点 */
@@ -2554,14 +2500,13 @@ body.lightbox-open {
 
   /* 时间轴节点：樱花压线，底色遮出断点 */
   &::before {
-    content: "🌸";
+    content: "";
     position: absolute;
     left: -1.8rem;
     top: 0.1rem;
-    font-size: 1.1rem;
-    line-height: 1;
-    padding: 0.2rem 0.35rem;
-    background: var(--body-background);
+    width: 1.8rem;
+    height: 1.8rem;
+    background: var(--body-background) url('/img/spring-flowers.svg#bud') center / 85% no-repeat;
     transform: translateX(-50%);
     z-index: 1;
   }
@@ -3341,3 +3286,49 @@ body.lightbox-open {
   }
 }
 
+
+
+/* 共用页眉：花枝随标题排版，长标题留出独立的花枝位置。 */
+.spring-banner-title,
+.travelling-page .transit-title,
+.article-page .main-article .article-title-wrapper > .article-title {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-right: 2.1em;
+  font-family: "LXGW WenKai", "Kaiti SC", "KaiTi", serif;
+  font-size: clamp(2.25rem, 2vw, 3rem);
+  line-height: 1.45;
+  letter-spacing: .035em;
+  color: var(--accent-color);
+  overflow-wrap: anywhere;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: .21em;
+    width: 1.8em;
+    height: 1em;
+    background: url('/img/spring-flowers.svg#sprig') center / contain no-repeat;
+    pointer-events: none;
+  }
+}
+
+.spring-banner-title {
+  background: linear-gradient(100deg, rgba(226, 153, 155, .22), rgba(234, 187, 150, .06))
+              left bottom .16em / calc(100% - 2em) .32em no-repeat;
+}
+
+.spring-banner .spring-banner-sub {
+  margin-top: .55rem;
+  font-size: 1.4rem;
+  letter-spacing: .035em;
+}
+
+.article-page .main-article .article-title-wrapper > .article-title a {
+  color: var(--card-text-color-main);
+}
+
+@import "journal";

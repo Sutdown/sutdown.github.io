@@ -1,16 +1,9 @@
 {{ define "body-class" }}
     article-page
-    {{/* 独立页（About / Links / Travelling 等 content/page/ 下的页面）：
-       同样带 article-page，但它们不是「要静心读的长文」，
-       所以额外打个标记，让 custom.ts 保留花瓣/小树/白云等装饰。
-       判据是 section —— post 下才是真正的文章。 */}}
-    {{- if ne .Section "post" -}}
+    {{ if ne .Section "post" }}
         page-standalone
-        {{/* 再按页面名细分，供 custom.ts 做针对性处理（如 About 的标题卡片化） */}}
-        {{- with .File -}}
-            page-{{ .ContentBaseName | urlize }}
-        {{- end -}}
-    {{- end -}}
+        {{ with .File }}page-{{ .ContentBaseName | urlize }}{{ end }}
+    {{ end }}
     {{/* 
         Enable the right sidebar if
             - Widget different from 'TOC' is enabled
@@ -35,12 +28,11 @@
 {{ end }}
 
 {{ define "main" }}
-    {{ partial "article/article.html" . }}
-
     {{ if .Params.links }}
         {{ partial "article/components/links" . }}
     {{ end }}
 
+    {{ partial "article/article.html" . }}
     {{ partial "article/components/related-content" . }}
 
     {{ partial "article/components/prev-next" . }}

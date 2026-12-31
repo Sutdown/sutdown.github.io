@@ -285,6 +285,8 @@ function layoutLabels(pts: Pt[], mode: Mode): any[] {
       });
       if (!best || cost < best.cost) best = { cost, packed: pack(tx, ty, anchor as string, r) };
     });
+    // 窄屏保留所有数据点，用点选查看放不下的标签。
+    if (G.R - G.L < 450 && best.cost > 200) return;
     boxes.push(best.packed.r);
     res.push({ p, best: best.packed });
   });
@@ -304,7 +306,8 @@ function drawChart(): void {
     s += `<line x1="${G.L}" y1="${y.toFixed(1)}" x2="${G.R}" y2="${y.toFixed(1)}" stroke="#00000010" stroke-width="1"/>`;
     s += `<text x="${G.L - 14}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="monospace" fill="#9a9287">${t}</text>`;
   });
-  xTicks.forEach((t) => {
+  const ticks = G.R - G.L < 350 ? [0.1, 0.3, 1, 3, 10, 30] : xTicks;
+  ticks.forEach((t) => {
     const x = PX(t);
     s += `<line x1="${x.toFixed(1)}" y1="${G.T}" x2="${x.toFixed(1)}" y2="${G.B}" stroke="#00000008" stroke-width="1"/>`;
     s += `<text x="${x.toFixed(1)}" y="${G.B + 19}" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#9a9287">$${t}</text>`;

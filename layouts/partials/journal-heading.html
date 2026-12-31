@@ -1,0 +1,18 @@
+<header class="journal-heading">
+    <div class="journal-heading-copy">
+        <h1>{{ .title }}</h1>
+        {{ with .subtitle }}<p>{{ . }}</p>{{ end }}
+        {{ with .description }}<div class="journal-description">{{ . }}</div>{{ end }}
+    </div>
+    {{ if and .image .image.exists }}
+        {{ with .image.resource }}
+            {{ $cover := . }}
+            {{ if default true site.Params.imageProcessing.cover.enabled }}{{ $cover = .Fill "240x240" }}{{ end }}
+            <img class="journal-section-image" src="{{ $cover.RelPermalink }}" alt="">
+        {{ else }}
+            <img class="journal-section-image" src="{{ .image.permalink }}" alt="">
+        {{ end }}
+    {{ else }}
+        {{ partialCached "journal-art.html" .art .art }}
+    {{ end }}
+</header>

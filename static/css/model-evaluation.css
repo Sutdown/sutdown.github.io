@@ -1,17 +1,13 @@
 /* 模型评测看板 —— 只在 .model-page 生效，独立于全站 custom.scss */
 .model-page {
-  /* 卡片不再铺白底，跟 About / Links 一样直接落在纸纹上；
-     bg 用来做「背景色遮罩」——标签描边、sticky 表头、列表渐隐，
-     取主题的 --body-background 才不会跟纸纹底色差一档。
-     panel 只给真正需要实底的浮层（口径面板、下拉） */
-  --me-bg: var(--body-background);
+  --me-bg: var(--journal-paper);
   --me-panel: #fffdf9;
   --me-line: rgba(160, 140, 125, 0.24);
   --me-line-soft: rgba(160, 140, 125, 0.13);
   --me-ink: #4a4540;
   --me-ink-2: #6f6a65;
-  --me-ink-3: #9a9287;
-  --me-rose: #c78d9b;
+  --me-ink-3: #776e65;
+  --me-rose: var(--journal-rose);
   --me-rose-soft: #fbeef1;
   --me-green: #7ba78a;
   --me-green-soft: #eaf4ec;
@@ -24,7 +20,7 @@
   --me-line-soft: rgba(220, 200, 180, 0.1);
   --me-ink: #e8e0d6;
   --me-ink-2: #bdb3a6;
-  --me-ink-3: #8d8275;
+  --me-ink-3: #c0b3a4;
   --me-rose: #d8a3af;
   --me-rose-soft: #3a2b30;
   --me-green: #8fc0a0;
@@ -54,56 +50,70 @@
 
 /* ---------- header ---------- */
 .model-page .me-top {
-  display: flex;
-  align-items: flex-end;
-  gap: 20px;
-  padding: 8px 2px 16px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 24px;
 }
-.model-page .me-kicker {
-  font-size: 9.5px;
-  letter-spacing: .2em;
-  color: var(--me-ink-3);
-  font-weight: 600;
-  margin-bottom: 3px;
+.model-page .me-top .journal-art {
+  width: clamp(160px, 15vw, 225px);
 }
-.model-page .me-title {
-  font-family: "LXGW WenKai", "Kaiti SC", "KaiTi", sans-serif;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 0;
+.model-page .me-top .me-sub {
+  font-size: 14px;
 }
 .model-page .me-fresh {
-  display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0;
-  font-size: 10px; color: var(--me-ink-3); font-family: var(--me-mono); letter-spacing: .01em;
+  margin: 8px 0 0;
+  line-height: 1.7;
+  font-size: 11px;
+  color: var(--me-ink-2);
 }
-.model-page .me-fresh b { color: var(--me-ink-2); font-weight: 600; }
-.model-page .me-fresh i {
-  width: 5px; height: 5px; border-radius: 50%; background: var(--me-green);
-  box-shadow: 0 0 0 2.5px var(--me-green-soft);
-}
-.model-page .me-sub { font-size: 11.5px; color: var(--me-ink-3); margin: 4px 0 0; }
 .model-page .me-stats {
-  margin-left: auto;
-  display: flex;
-  gap: 22px;
-  align-items: flex-end;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 16px 24px;
+  padding-left: 24px;
+  border-left: 1px dashed var(--journal-rule);
 }
-.model-page .me-stat { text-align: right; }
 .model-page .me-stat b {
   display: block;
-  font: 600 15px/1.1 var(--me-mono);
-  letter-spacing: -.02em;
-  color: var(--me-ink);
+  font: 600 16px/1.2 var(--me-mono);
+  color: var(--journal-rose);
 }
-.model-page .me-stat span {
-  display: block;
-  font-size: 9.5px;
-  color: var(--me-ink-3);
-  margin-top: 3px;
-  letter-spacing: .04em;
+.model-page .me-stat span { font-size: 12px; color: var(--me-ink-2); }
+@media (max-width: 1200px) {
+  .model-page .me-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .model-page .me-stats {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 12px 0 0;
+    border: none;
+    border-top: 1px dashed var(--journal-rule);
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .model-page .me-top { display: block; position: relative; }
+  .model-page .me-top .journal-art {
+    position: absolute;
+    width: 105px;
+    top: 0;
+    right: 0;
+  }
+  .model-page .journal-heading-copy .me-title {
+    display: flex;
+    align-items: center;
+    min-height: 70px;
+    margin-right: 110px;
+  }
+  .model-page .me-stats { margin-top: 14px; }
+  .model-page .me-stat b { font-size: 13px; }
+  .model-page .me-stat span { font-size: 11px; }
 }
 
 /* ---------- layout ---------- */
@@ -119,9 +129,10 @@
   .model-page .me-main { grid-template-columns: 1fr; }
 }
 .model-page .me-card {
-  background: transparent;
-  border: 1px solid var(--me-line-soft);
-  border-radius: 14px;
+  background: var(--journal-paper);
+  border: 1px solid var(--journal-rule);
+  box-shadow: 0 4px 12px rgba(101, 76, 51, .05);
+  border-radius: 5px;
   min-width: 0;
   padding: 14px 16px 12px;
   display: flex;
@@ -433,3 +444,14 @@
 .model-page .me-tg.cut { background: var(--me-green-soft); color: var(--me-green); }
 .model-page .me-buy { font-size: 10.5px; color: var(--me-rose); text-decoration: none; white-space: nowrap; }
 .model-page .me-buy:hover { text-decoration: underline; }
+
+
+@media (max-width: 600px) {
+  .model-page .me-card { padding: 14px 12px; }
+  .model-page .me-card-head { flex-wrap: wrap; gap: 6px; }
+  .model-page .me-seg { margin-left: auto; }
+  .model-page .me-seg button { padding: 4px 7px; }
+  .model-page .me-seg + .me-hint { flex-basis: 100%; }
+  .model-page .me-recs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .model-page .me-plot { min-height: 380px; }
+}

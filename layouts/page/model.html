@@ -14,13 +14,13 @@
 <article class="main-article model-article">
   <div class="model-app">
 
-    <header class="me-top">
-      <div>
-        <div class="me-kicker">MODEL REVIEW · 数据快照</div>
+    <header class="me-top journal-heading">
+      <div class="journal-heading-copy">
         <h1 class="me-title">模型评测</h1>
         <p class="me-sub">各家前沿模型的「能力 × 每任务美元成本」分布 · AA 与 Arena 双榜前十全覆盖</p>
         <p class="me-fresh"><i></i>数据刷新 <b>{{ default "2026-11-29 21:20" .Params.dataUpdated }}</b> 北京时间 · AA 指数 v5.0.2（11/28 快照）· Arena 文本榜（11/22 快照）</p>
       </div>
+      {{ partialCached "journal-art.html" "computer" "computer" }}
       <div class="me-stats">
         <div class="me-stat"><b id="me-count-models">—</b><span>收录模型</span></div>
         <div class="me-stat"><b id="me-count-aa">—</b><span>有 AA 分</span></div>

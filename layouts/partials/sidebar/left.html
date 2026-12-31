@@ -9,9 +9,10 @@
         {{ with .Site.Params.sidebar.avatar }}
             {{ if (default true .enabled) }}
             <figure class="site-avatar">
-                <a href="{{ .Site.BaseURL | relLangURL }}">
+                <a href="{{ .Site.BaseURL | relLangURL }}" aria-label="{{ .Site.Title }}">
                 {{ if not .local }}
-                    <img src="{{ .src }}" width="300" height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    <span class="avatar-initial" aria-hidden="true">{{ substr $.Site.Title 0 1 }}</span>
+                    <img src="{{ .src }}" width="300" height="300" class="site-logo" alt="">
                 {{ else }}
                     {{ $avatar := resources.Get (.src) }}
                     
@@ -101,4 +102,7 @@
             </li>
         {{ end }}
     </ol>
+    <div class="sidebar-art">
+        <img class="home-botanical-art" src="{{ "img/home-botanical-left-tree.webp" | relURL }}" alt="" width="680" height="453" aria-hidden="true">
+    </div>
 </aside>
