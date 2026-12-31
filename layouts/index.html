@@ -3,6 +3,15 @@
     {{ $filtered := where $pages "Params.hidden" "!=" true }}
     {{ $pag := .Paginate ($filtered) }}
 
+    {{ if not $pag.HasPrev }}
+        <header class="spring-banner home-botanical-banner">
+            <div class="spring-banner-text">
+                <span class="spring-banner-title">欢迎来到我的小站</span>
+                <span class="spring-banner-sub">Spring · 樱花盛开</span>
+            </div>
+        </header>
+    {{ end }}
+
     <section class="article-list">
         {{ range $index, $element := $pag.Pages }}
             {{ partial "article-list/default" . }}

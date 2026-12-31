@@ -1668,6 +1668,40 @@ body {
   color: var(--card-text-color-secondary);
 }
 
+.home-botanical-banner {
+  padding-block: 0.5rem 1.2rem;
+}
+
+.home-botanical-art {
+  position: fixed;
+  left: 12px;
+  bottom: 14px;
+  display: block;
+  width: 170px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+body:has(.home-botanical-banner) {
+  --flower-vine: none;
+  --flower-scatter: none;
+  --spring-sprouts: none;
+}
+
+@media (max-height: 800px) {
+  .home-botanical-art {
+    width: 105px;
+    bottom: 8px;
+  }
+}
+
+@media (max-width: 768px), (max-height: 650px) {
+  .home-botanical-art {
+    display: none;
+  }
+}
+
 /* ========================================
    About 页 - 扁平排版（不分块卡片化）
    页面标题交给顶部花枝标语卡，正文直接从 h3 小节铺开。
