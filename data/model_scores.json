@@ -1,0 +1,582 @@
+{
+  "arenaDate": "2026-12-28",
+  "arenaCount": 437,
+  "models": [
+    {
+      "id": "opus56",
+      "short": "Opus 5.6",
+      "vendor": "Anthropic",
+      "region": "overseas",
+      "buy": "https://www.anthropic.com/pricing",
+      "traits": [
+        "code",
+        "agent",
+        "reason"
+      ],
+      "name": "Claude Opus 5.6",
+      "aa": 65,
+      "cost": 11.54,
+      "arena": 1495,
+      "aaRank": 1,
+      "arRank": 17,
+      "desc": "AA · Claude Opus 5.6 (max) 65.23 分。Arena · Claude Opus 5.6 (Medium) 1494.60 分（4,625 票）。"
+    },
+    {
+      "id": "fable52",
+      "short": "Fable 5.2",
+      "vendor": "Anthropic",
+      "region": "overseas",
+      "buy": "https://www.anthropic.com/pricing",
+      "traits": [
+        "long",
+        "reason",
+        "agent"
+      ],
+      "name": "Claude Fable 5.2",
+      "aa": 62,
+      "cost": 32.67,
+      "arena": 1504,
+      "aaRank": 2,
+      "arRank": 7,
+      "desc": "AA · Claude Fable 5.2 (max) 61.89 分。Arena · Claude Fable 5.2 (Max) 1503.79 分（11,701 票）。"
+    },
+    {
+      "id": "astra63",
+      "short": "Astra 6.3",
+      "vendor": "OpenAI",
+      "region": "overseas",
+      "buy": "https://openai.com/api/pricing/",
+      "traits": [
+        "code",
+        "agent",
+        "reason"
+      ],
+      "name": "GPT-6.3 Astra",
+      "aa": 61,
+      "cost": 9.33,
+      "arena": 1551,
+      "aaRank": 3,
+      "arRank": 1,
+      "desc": "AA · GPT-6.3 Astra (max) 61.46 分。Arena · GPT-6.3 Astra (Max) 1550.81 分（5,463 票）。"
+    },
+    {
+      "id": "neon4",
+      "short": "Neon 4",
+      "vendor": "Google",
+      "region": "overseas",
+      "buy": "https://ai.google.dev/gemini-api/docs/pricing",
+      "traits": [
+        "long",
+        "reason",
+        "multi"
+      ],
+      "name": "Gemini 4 Neon",
+      "aa": 59,
+      "cost": 10.79,
+      "arena": 1519,
+      "aaRank": 5,
+      "arRank": 4,
+      "desc": "AA · Gemini 4 Neon (xhigh) 59.39 分。Arena · Gemini 4 Neon (xHigh) 1518.51 分（17,384 票）。"
+    },
+    {
+      "id": "sonnet56",
+      "short": "Sonnet 5.6",
+      "vendor": "Anthropic",
+      "region": "overseas",
+      "buy": "https://www.anthropic.com/pricing",
+      "traits": [
+        "code",
+        "agent",
+        "reason"
+      ],
+      "name": "Claude Sonnet 5.6",
+      "aa": 59,
+      "cost": 7.96,
+      "arena": 1493,
+      "aaRank": 6,
+      "arRank": 20,
+      "desc": "AA · Claude Sonnet 5.6 (max) 59.31 分。Arena · Claude Sonnet 5.6 (Medium) 1493.45 分（4,610 票）。"
+    },
+    {
+      "id": "carbon4",
+      "short": "Carbon 4",
+      "vendor": "Google",
+      "region": "overseas",
+      "buy": "https://ai.google.dev/gemini-api/docs/pricing",
+      "traits": [
+        "reason",
+        "code",
+        "long"
+      ],
+      "name": "Gemini 4 Carbon",
+      "aa": 55,
+      "cost": 8.74,
+      "arena": 1531,
+      "aaRank": 7,
+      "arRank": 2,
+      "desc": "AA · Gemini 4 Carbon (high) 55.32 分。Arena · Gemini 4 Carbon (High) 1530.79 分（15,338 票）。"
+    },
+    {
+      "id": "helium4",
+      "short": "Helium",
+      "vendor": "Google",
+      "region": "overseas",
+      "buy": "https://ai.google.dev/gemini-api/docs/pricing",
+      "traits": [
+        "long",
+        "reason",
+        "multi"
+      ],
+      "name": "Gemini Helium",
+      "aa": 55,
+      "cost": 3.78,
+      "arena": 1496,
+      "aaRank": 8,
+      "arRank": 15,
+      "desc": "AA · Gemini Helium (xhigh) 55.31 分。Arena · Gemini Helium (xHigh) 1496.20 分（5,494 票）。"
+    },
+    {
+      "id": "sol62",
+      "short": "Sol 6.2",
+      "vendor": "OpenAI",
+      "region": "overseas",
+      "buy": "https://openai.com/api/pricing/",
+      "traits": [
+        "reason",
+        "cheap"
+      ],
+      "name": "GPT-6.2 Sol",
+      "aa": 54,
+      "cost": 1.14,
+      "arena": 1465,
+      "aaRank": 9,
+      "arRank": 67,
+      "desc": "AA · GPT-6.2 Sol (max) 53.81 分。Arena · GPT-6.2 Sol (Max) 1464.85 分（24,237 票）。"
+    },
+    {
+      "id": "hydrogen4",
+      "short": "Hydrogen 4",
+      "vendor": "Google",
+      "region": "overseas",
+      "buy": "https://ai.google.dev/gemini-api/docs/pricing",
+      "traits": [
+        "long",
+        "multi"
+      ],
+      "name": "Gemini 4 Hydrogen",
+      "aa": 51,
+      "cost": 3.72,
+      "arena": 1498,
+      "aaRank": 10,
+      "arRank": 12,
+      "desc": "AA · Gemini 4 Hydrogen (xhigh) 50.89 分。Arena · Gemini 4 Hydrogen (xHigh) 1498.30 分（16,636 票）。"
+    },
+    {
+      "id": "terra61",
+      "short": "Terra 6.1",
+      "vendor": "OpenAI",
+      "region": "overseas",
+      "buy": "https://openai.com/api/pricing/",
+      "traits": [
+        "cheap",
+        "reason"
+      ],
+      "name": "GPT-6.1 Terra",
+      "aa": 47,
+      "cost": 1.08,
+      "arena": 1474,
+      "aaRank": 11,
+      "arRank": 48,
+      "desc": "AA · GPT-6.1 Terra (max) 47.06 分。Arena · GPT-6.1 Terra (Max) 1474.15 分（16,500 票）。"
+    },
+    {
+      "id": "kimi32",
+      "short": "Kimi K3.2F",
+      "vendor": "Moonshot Kimi",
+      "region": "cn",
+      "buy": "https://platform.moonshot.cn/docs/pricing",
+      "traits": [
+        "agent",
+        "code",
+        "cn"
+      ],
+      "name": "Kimi K3.2 Flash",
+      "aa": 44,
+      "cost": 1.13,
+      "arena": 1460,
+      "aaRank": 13,
+      "arRank": 71,
+      "desc": "AA · Kimi K3.2 Flash (Max) 43.65 分。Arena · Kimi K3.2 Flash (Max) 1459.77 分（2,451 票）。"
+    },
+    {
+      "id": "kimi31",
+      "short": "Kimi K3.1",
+      "vendor": "Moonshot Kimi",
+      "region": "cn",
+      "buy": "https://platform.moonshot.cn/docs/pricing",
+      "traits": [
+        "code",
+        "agent",
+        "cn"
+      ],
+      "name": "Kimi K3.1 Pro",
+      "aa": 43,
+      "cost": 4.55,
+      "arena": 1481,
+      "aaRank": 15,
+      "arRank": 36,
+      "desc": "AA · Kimi K3.1 Pro (max) 43.16 分。Arena · Kimi K3.1 Pro (Max) 1481.06 分（16,655 票）。"
+    },
+    {
+      "id": "qwen4",
+      "short": "Qwen4 Max",
+      "vendor": "阿里 Qwen",
+      "region": "cn",
+      "buy": "https://help.aliyun.com/zh/model-studio/models",
+      "traits": [
+        "long",
+        "cn",
+        "reason"
+      ],
+      "name": "Qwen4 Max",
+      "aa": 39,
+      "cost": 2.38,
+      "arena": null,
+      "aaRank": 19,
+      "desc": "AA · Qwen4 Max 39.44 分。"
+    },
+    {
+      "id": "museEmber",
+      "short": "Ember 1.1",
+      "vendor": "Meta",
+      "region": "overseas",
+      "buy": "https://www.meta.ai/",
+      "traits": [
+        "cheap",
+        "fast",
+        "agent"
+      ],
+      "name": "Muse Ember 1.1",
+      "aa": 37,
+      "cost": 0.09319,
+      "arena": null,
+      "aaRank": 21,
+      "desc": "AA · Muse Ember 1.1 (max) 37.37 分。"
+    },
+    {
+      "id": "glm54",
+      "short": "GLM-5.4",
+      "vendor": "智谱 GLM",
+      "region": "cn",
+      "buy": "https://open.bigmodel.cn/pricing",
+      "traits": [
+        "code",
+        "cn",
+        "agent"
+      ],
+      "name": "GLM-5.4",
+      "aa": 37,
+      "cost": 9.25,
+      "arena": null,
+      "aaRank": 22,
+      "desc": "AA · GLM-5.4 (max) 37.17 分。"
+    },
+    {
+      "id": "mistral5",
+      "short": "Mistral 5F",
+      "vendor": "Mistral",
+      "region": "overseas",
+      "buy": "https://mistral.ai/pricing/",
+      "traits": [
+        "cheap",
+        "fast"
+      ],
+      "name": "Mistral 5 Flash",
+      "aa": 37,
+      "cost": 0.97,
+      "arena": 1441,
+      "aaRank": 23,
+      "arRank": 110,
+      "desc": "AA · Mistral 5 Flash (max) 36.74 分。Arena · Mistral 5 Flash (max) 1441.40 分（6,312 票）。"
+    },
+    {
+      "id": "step5",
+      "short": "Step 5",
+      "vendor": "StepFun",
+      "region": "cn",
+      "buy": "https://platform.stepfun.com/",
+      "traits": [
+        "reason",
+        "cn"
+      ],
+      "name": "Step 5",
+      "aa": 37,
+      "cost": 1.9,
+      "arena": null,
+      "aaRank": 24,
+      "desc": "AA · Step 5 36.55 分。"
+    },
+    {
+      "id": "grok5",
+      "short": "Grok 5",
+      "vendor": "xAI",
+      "region": "overseas",
+      "buy": "https://x.ai/api",
+      "traits": [],
+      "name": "Grok 5",
+      "aa": 60,
+      "cost": 2.98,
+      "arena": null,
+      "aaRank": 4,
+      "desc": "AA · Grok 5 (high) 59.78 分。"
+    },
+    {
+      "id": "grok47",
+      "short": "Grok 4.7",
+      "vendor": "xAI",
+      "region": "overseas",
+      "buy": "https://x.ai/api",
+      "traits": [
+        "multi"
+      ],
+      "name": "Grok 4.7",
+      "aa": null,
+      "cost": null,
+      "arena": 1443,
+      "arRank": 104,
+      "desc": "Arena · Grok 4.7 (xHigh) 1443.49 分（37,338 票）。"
+    },
+    {
+      "id": "haiku55",
+      "short": "Haiku 5.5",
+      "vendor": "Anthropic",
+      "region": "overseas",
+      "buy": "https://www.anthropic.com/pricing",
+      "traits": [
+        "code",
+        "fast",
+        "cheap"
+      ],
+      "name": "Claude Haiku 5.5",
+      "aa": 34,
+      "cost": 2.28,
+      "arena": 1423,
+      "aaRank": 26,
+      "arRank": 143,
+      "desc": "AA · Claude Haiku 5.5 (max) 34.15 分。Arena · Claude Haiku 5.5 (High) 1423.45 分（30,070 票）。"
+    },
+    {
+      "id": "ernie55",
+      "short": "ERNIE 5.5F",
+      "vendor": "百度",
+      "region": "cn",
+      "buy": "https://cloud.baidu.com/product/wenxinworkshop",
+      "traits": [
+        "fast",
+        "cn",
+        "cheap"
+      ],
+      "name": "ERNIE 5.5 Flash Preview",
+      "aa": 29,
+      "cost": 0.79,
+      "arena": null,
+      "aaRank": 31,
+      "desc": "AA · ERNIE 5.5 Flash Preview 28.91 分。"
+    },
+    {
+      "id": "luna6",
+      "short": "Luna 6",
+      "vendor": "OpenAI",
+      "region": "overseas",
+      "buy": "https://openai.com/api/pricing/",
+      "traits": [
+        "cheap",
+        "fast"
+      ],
+      "name": "GPT-6 Luna",
+      "aa": 24,
+      "cost": 0.27,
+      "arena": 1441,
+      "aaRank": 36,
+      "arRank": 112,
+      "desc": "AA · GPT-6 Luna (max) 24.39 分。Arena · GPT-6 Luna (Max) 1440.66 分（160,854 票）。"
+    },
+    {
+      "id": "gflash38",
+      "short": "Gemini 3.8F",
+      "vendor": "Google",
+      "region": "overseas",
+      "buy": "https://ai.google.dev/gemini-api/docs/pricing",
+      "traits": [
+        "fast",
+        "multi",
+        "long"
+      ],
+      "name": "Gemini 3.8 Flash",
+      "aa": null,
+      "cost": null,
+      "arena": 1498,
+      "arRank": 13,
+      "desc": "Arena · Gemini 3.8 Flash (High) 1498.07 分（137,150 票）。"
+    },
+    {
+      "id": "glm53",
+      "short": "GLM-5.3",
+      "vendor": "智谱 GLM",
+      "region": "cn",
+      "buy": "https://open.bigmodel.cn/pricing",
+      "traits": [
+        "code",
+        "cn",
+        "agent"
+      ],
+      "name": "GLM-5.3",
+      "aa": null,
+      "cost": null,
+      "arena": 1482,
+      "arRank": 33,
+      "desc": "Arena · GLM-5.3 (Max) 1481.83 分（45,747 票）。"
+    },
+    {
+      "id": "opus46",
+      "short": "Opus 4.6",
+      "vendor": "Anthropic",
+      "region": "overseas",
+      "buy": "https://www.anthropic.com/pricing",
+      "traits": [
+        "reason",
+        "long",
+        "code"
+      ],
+      "name": "Claude Opus 4.6",
+      "aa": null,
+      "cost": null,
+      "arena": 1503,
+      "arRank": 9,
+      "desc": "Arena · Claude Opus 4.6 (High) 1502.87 分（83,575 票）。"
+    },
+    {
+      "id": "opus47",
+      "short": "Opus 4.7",
+      "vendor": "Anthropic",
+      "region": "overseas",
+      "buy": "https://www.anthropic.com/pricing",
+      "traits": [
+        "reason",
+        "long",
+        "code"
+      ],
+      "name": "Claude Opus 4.7",
+      "aa": null,
+      "cost": null,
+      "arena": 1501,
+      "arRank": 10,
+      "desc": "Arena · Claude Opus 4.7 (High) 1501.26 分（63,665 票）。"
+    },
+    {
+      "id": "argon4",
+      "short": "Argon 4",
+      "vendor": "Google",
+      "region": "overseas",
+      "buy": "https://ai.google.dev/gemini-api/docs/pricing",
+      "traits": [
+        "long",
+        "reason",
+        "multi"
+      ],
+      "name": "Gemini 4 Argon",
+      "aa": null,
+      "cost": null,
+      "arena": 1523,
+      "arRank": 3,
+      "desc": "Arena · Gemini 4 Argon (High) 1523.27 分（44,206 票）。"
+    },
+    {
+      "id": "museWonder",
+      "short": "Muse Wonder",
+      "vendor": "Meta",
+      "region": "overseas",
+      "buy": "https://www.meta.ai/",
+      "traits": [
+        "long",
+        "multi",
+        "agent"
+      ],
+      "name": "Muse Wonder",
+      "aa": 40,
+      "cost": 8.32,
+      "arena": 1514,
+      "aaRank": 17,
+      "arRank": 5,
+      "desc": "AA · Muse Wonder (max) 40.31 分。Arena · Muse Wonder (Max) 1513.50 分（28,292 票）。"
+    },
+    {
+      "id": "fable5",
+      "short": "Fable 5",
+      "vendor": "Anthropic",
+      "region": "overseas",
+      "buy": "https://www.anthropic.com/pricing",
+      "traits": [],
+      "name": "Claude Fable 5",
+      "aa": null,
+      "cost": null,
+      "arena": 1504,
+      "arRank": 6,
+      "desc": "Arena · Claude Fable 5 (High) 1503.80 分（44,883 票）。"
+    },
+    {
+      "id": "opus55",
+      "short": "Opus 5.5",
+      "vendor": "Anthropic",
+      "region": "overseas",
+      "buy": "https://www.anthropic.com/pricing",
+      "traits": [
+        "code",
+        "agent",
+        "reason"
+      ],
+      "name": "Claude Opus 5.5",
+      "aa": null,
+      "cost": null,
+      "arena": 1503,
+      "arRank": 8,
+      "desc": "Arena · Claude Opus 5.5 (High) 1503.05 分（25,712 票）。"
+    },
+    {
+      "id": "ds41",
+      "short": "DS V4.1",
+      "vendor": "DeepSeek",
+      "region": "cn",
+      "buy": "https://api-docs.deepseek.com/quick_start/pricing",
+      "traits": [
+        "cheap",
+        "code",
+        "cn"
+      ],
+      "name": "DeepSeek V4.1 Flash 1214",
+      "aa": 40,
+      "cost": 1.17,
+      "arena": null,
+      "aaRank": 18,
+      "desc": "AA · DeepSeek V4.1 Flash 1214 (max) 39.57 分。"
+    },
+    {
+      "id": "hy4",
+      "short": "Hy4",
+      "vendor": "腾讯混元",
+      "region": "cn",
+      "buy": "https://cloud.tencent.com/product/hunyuan",
+      "traits": [
+        "code",
+        "cn"
+      ],
+      "name": "Tencent Hy4",
+      "aa": 32,
+      "cost": 1.19,
+      "arena": null,
+      "aaRank": 29,
+      "desc": "AA · Tencent Hy4 32.22 分。"
+    }
+  ],
+  "updated": "2027-01-01T04:02:43+00:00"
+}

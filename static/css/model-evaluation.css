@@ -369,7 +369,7 @@
 }
 /* 滚到底就别再淡最后一行了 */
 .model-page .me-tbl-wrap.at-end::after { opacity: 0; }
-.model-page .me-tbl { flex: 1; overflow: auto; margin: 0 -6px; scrollbar-width: thin; }
+.model-page .me-tbl { flex: 1; overflow: auto; margin: 0 -6px; scrollbar-width: thin; container-type: inline-size; }
 .model-page .me-tbl::-webkit-scrollbar { width: 7px; }
 .model-page .me-tbl::-webkit-scrollbar-thumb { background: var(--me-line); border-radius: 4px; border: 2px solid var(--me-bg); }
 .model-page .me-tbl table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11.5px; }
@@ -389,6 +389,8 @@
 .model-page .me-tbl tbody tr.sel { background: var(--me-rose-soft); }
 .model-page .me-tbl tbody tr.sel td:first-child { box-shadow: inset 2.5px 0 0 var(--me-rose); }
 .model-page .me-mn { display: block; font-size: 12px; font-weight: 600; color: var(--me-ink); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 168px; text-decoration: none; }
+.model-page .me-tbl th:nth-child(1) { min-width: 148px; }
+.model-page .me-tbl td:nth-child(1) { max-width: 168px; }
 .model-page .me-mn:hover { color: var(--me-rose); text-decoration: underline; }
 .model-page .me-mid { font-size: 8.5px; color: var(--me-ink-3); font-family: var(--me-mono); margin-top: 2px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 168px; }
 .model-page .me-tcell { white-space: nowrap; overflow: hidden; }
@@ -448,10 +450,48 @@
 
 @media (max-width: 600px) {
   .model-page .me-card { padding: 14px 12px; }
+  .model-page .me-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .model-page .me-stat b { font-size: 15px; }
+  .model-page .me-stat span { font-size: 12px; }
+  .model-page .me-toolbar { flex-wrap: wrap; justify-content: space-between; }
+  .model-page .me-search { flex: 1 0 100%; }
+  .model-page .me-search input { font-size: 16px; min-height: 40px; }
+  .model-page .me-toolbar select, .model-page .me-chk { font-size: 13px; min-height: 36px; }
+  .model-page .me-seg button, .model-page .me-chip, .model-page .me-note-btn {
+    min-height: 32px;
+    font-size: 12px;
+  }
   .model-page .me-card-head { flex-wrap: wrap; gap: 6px; }
   .model-page .me-seg { margin-left: auto; }
   .model-page .me-seg button { padding: 4px 7px; }
   .model-page .me-seg + .me-hint { flex-basis: 100%; }
   .model-page .me-recs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .model-page .me-plot { min-height: 380px; }
+}
+
+/* 窄栏中型号本身提供链接，特点移到第二行。 */
+@container (max-width: 475px) {
+  .model-page .me-tbl :is(table, thead, tbody) { display: block; }
+  .model-page .me-tbl thead { position: sticky; top: 0; z-index: 3; }
+  .model-page .me-tbl tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 68px 36px 48px;
+    align-items: center;
+    border-bottom: 1px solid var(--me-line);
+    background: var(--me-bg);
+  }
+  .model-page .me-tbl tr > :is(th, td) {
+    min-width: 0;
+    max-width: none;
+    width: auto !important;
+    padding: 6px 3px;
+    border: 0;
+  }
+  .model-page .me-tbl th:nth-child(1) { min-width: 0; }
+  .model-page .me-tbl th:nth-child(n+5), .model-page .me-tbl td:nth-child(6) { display: none; }
+  .model-page .me-tbl td.me-tcell { grid-column: 1 / -1; padding: 0 3px 6px; }
+  .model-page .me-tbl td[colspan] { grid-column: 1 / -1; }
+  .model-page .me-mn { white-space: normal; overflow-wrap: anywhere; max-width: none; }
+  .model-page .me-mid, .model-page .me-tt { font-size: 10px; }
+  .model-page .me-rt { font-size: 11px; }
 }

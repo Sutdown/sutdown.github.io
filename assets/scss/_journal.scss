@@ -12,6 +12,19 @@
   --journal-font: "LXGW WenKai", "Kaiti SC", "KaiTi", serif;
 
   .main { gap: 3rem; }
+  .main, .article-details, .journal-heading-copy { min-width: 0; }
+  .main :is(a, button, summary):focus-visible {
+    outline: 2px solid var(--journal-rose);
+    outline-offset: 3px;
+  }
+  .main :is(.article-title, .link-card-title, .timeline-title) {
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .main .search-form input:focus {
+    border-color: var(--journal-rose);
+    box-shadow: 0 0 0 3px rgba(207, 129, 148, .12);
+  }
   &.journal-home .main, .journal-posts { font-family: var(--journal-font); }
 
   #main-menu .current a {
@@ -326,6 +339,37 @@
 }
 
 @media (max-width: 768px) {
+  .journal {
+    .main { gap: 2.2rem; }
+    .main .search-form input { font-size: 16px; }
+    .article-content { overflow-wrap: anywhere; }
+    .article-content :is(video, iframe) { max-width: 100%; }
+    .article-content pre { overflow-x: auto; overflow-wrap: normal; }
+    .mobile-nav {
+      background: var(--journal-paper);
+      border-color: var(--journal-rule);
+      box-shadow: 0 -4px 16px rgba(90, 67, 49, .05);
+    }
+    .mobile-nav-item {
+      min-width: 5.2rem;
+      min-height: 4.4rem;
+      justify-content: center;
+      font-size: 1.2rem;
+      &.is-active {
+        color: var(--journal-rose);
+        background: rgba(207, 129, 148, .12);
+        border-radius: .9rem;
+      }
+    }
+    .left-sidebar .menu-social { gap: 1rem; }
+    .left-sidebar .menu-social a {
+      display: grid;
+      place-items: center;
+      min-width: 3.2rem;
+      min-height: 3.2rem;
+    }
+    &.template-archives .category-timeline-link { padding-block: .65rem; }
+  }
   .journal .main { gap: 2.5rem; }
   .journal-cover {
     margin-top: 0;

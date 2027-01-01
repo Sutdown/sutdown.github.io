@@ -1,0 +1,375 @@
+.watch-app {
+  --ink: var(--card-text-color-main);
+  --muted: var(--card-text-color-secondary);
+  --rose-wash: rgba(207, 129, 148, .13);
+  --watch-sans: Lato, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --gutter: 12.5rem;
+  --rail: 9.5rem;
+  width: 100%;
+  max-width: 110rem;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+  color: var(--ink);
+  font: 1.6rem/1.6 var(--journal-font);
+}
+
+.watch-app [hidden] { display: none; }
+.watch-app button {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+.watch-app :focus-visible {
+  outline: 2px solid var(--journal-rose);
+  outline-offset: 3px;
+}
+
+.watch-app .journal-art { max-width: 22rem; }
+.watch-app .icon { width: 1.8rem; height: 1.8rem; stroke-width: 1.7; flex: none; }
+.watch-updates {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .8rem;
+  color: var(--muted);
+  font: 1.22rem/1.5 var(--watch-sans);
+}
+.watch-updates .icon { width: 1.4rem; height: 1.4rem; }
+
+.watch-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 1.8rem 0 2.6rem;
+  padding: 0 1.8rem;
+  border: 1px solid var(--journal-rule);
+  border-radius: .8rem;
+  background: var(--journal-paper);
+  box-shadow: 0 3px 10px rgba(91, 71, 52, .04);
+}
+
+.watch-tabs {
+  display: flex;
+  gap: 2.8rem;
+  margin-right: clamp(.6rem, 3vw, 4rem);
+}
+
+.watch-tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: 1.6rem .3rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.watch-tabs button:hover,
+.watch-tabs [aria-pressed="true"] { color: var(--journal-rose); }
+
+.watch-tabs [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.15rem;
+  height: .3rem;
+  border-radius: 80% 40% 50% 25%;
+  background: currentColor;
+}
+
+.watch-book {
+  display: flex;
+  width: 1.8rem;
+  height: 1.35rem;
+}
+.watch-book::before, .watch-book::after {
+  content: "";
+  flex: 1;
+  border: 1.4px solid currentColor;
+  border-radius: 2px 3px 0 1px;
+  transform: skewY(10deg);
+}
+.watch-book::after { transform: skewY(-10deg); margin-left: -1px; }
+
+.watch-count {
+  padding: .1rem .65rem;
+  background: rgba(149, 139, 119, .12);
+  border-radius: 1rem;
+  font: 600 1.2rem/1.5 var(--watch-sans);
+}
+[aria-pressed="true"] .watch-count { background: var(--rose-wash); }
+
+.watch-search, .watch-filter summary {
+  display: flex;
+  align-items: center;
+  height: 3.9rem;
+  gap: .9rem;
+  padding: 0 1.3rem;
+  border: 0;
+  background: transparent;
+  font-size: 1.45rem;
+  box-sizing: border-box;
+}
+
+.watch-search {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  border-left: 1px dashed var(--journal-rule);
+  padding-left: 2rem;
+  height: 2.8rem;
+}
+.watch-search:focus-within, .watch-filter summary:hover, .watch-filter[open] summary {
+  color: var(--journal-rose);
+}
+.watch-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.watch-search input:focus { outline: none; }
+.watch-search input::placeholder { color: var(--muted); }
+.watch-filter { position: relative; border-left: 1px dashed var(--journal-rule); }
+.watch-filter summary { height: 2.8rem; padding-right: 0; }
+.watch-filter summary { min-width: 13.6rem; cursor: pointer; list-style: none; }
+.watch-filter summary::-webkit-details-marker { display: none; }
+.watch-filter .icon { margin-left: auto; transform: rotate(90deg); color: var(--journal-rose); }
+.watch-filter[open] .icon { transform: rotate(-90deg); }
+#watch-source-current { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.watch-filter-menu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + .7rem);
+  right: 0;
+  width: 22rem;
+  max-height: min(34rem, 55vh);
+  overflow: auto;
+  padding: .6rem;
+  background: var(--journal-paper);
+  border: 1px solid var(--journal-rule);
+  border-radius: .8rem;
+  box-shadow: 0 8px 24px rgba(65, 46, 38, .15);
+}
+.watch-filter-menu button {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  width: 100%;
+  padding: .8rem 1rem;
+  text-align: left;
+  font: 1.4rem/1.6 var(--watch-sans);
+  border-radius: .5rem;
+}
+.watch-filter-menu button:hover, .watch-filter-menu [aria-pressed="true"] {
+  background: var(--rose-wash);
+  color: var(--journal-rose);
+}
+.watch-filter-menu [aria-pressed="true"]::after { content: "✓"; margin-left: auto; }
+.watch-filter-menu img { width: 1.7rem; height: 1.7rem; }
+
+/* 同一天只标一次日期，筛选后重新确定当天第一条。 */
+.watch-list { position: relative; }
+.watch-list::before {
+  content: "";
+  position: absolute;
+  top: 3.1rem;
+  bottom: 0;
+  left: var(--rail);
+  border-left: 1px dashed var(--journal-rule);
+}
+
+.watch-item {
+  position: relative;
+  padding-left: var(--gutter);
+  margin-bottom: 1.5rem;
+}
+.watch-item::before {
+  content: "";
+  position: absolute;
+  top: 3.1rem;
+  left: var(--rail);
+  width: .8rem;
+  height: .8rem;
+  border-radius: 50%;
+  background: var(--journal-rule);
+  transform: translate(-50%, -50%);
+}
+.watch-day-start::before {
+  width: 2.3rem;
+  height: 2.3rem;
+  background: url("../img/spring-flowers.svg#bud") center / contain no-repeat;
+}
+.watch-date { display: none; }
+.watch-day-start .watch-date {
+  display: grid;
+  position: absolute;
+  top: 1.8rem;
+  left: 0;
+  width: 7rem;
+  text-align: right;
+  color: var(--journal-rose);
+  font: 600 2.55rem/1.1 Georgia, serif;
+}
+.watch-date small {
+  color: var(--muted);
+  margin-top: .55rem;
+  font: 1.22rem/1.4 var(--watch-sans);
+}
+
+.watch-paper {
+  position: relative;
+  padding: 2rem 2.6rem;
+  background: var(--journal-paper);
+  border: 1px solid var(--journal-rule);
+  border-radius: 4px 7px 5px 4px;
+  box-shadow: 0 2px 0 -1px var(--journal-paper), 0 3px 0 -1px var(--journal-rule), 0 5px 12px rgba(101, 76, 51, .04);
+  overflow-wrap: anywhere;
+}
+.watch-paper:hover, .watch-paper:focus-within { border-color: var(--journal-rose); }
+
+.watch-meta, .watch-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  font: 1.32rem/1.5 var(--watch-sans);
+  color: var(--muted);
+}
+.watch-meta { padding-right: 3rem; }
+.watch-meta img, .watch-filter-menu img { object-fit: contain; }
+:root[data-scheme="dark"] .watch-app :is(.watch-meta, .watch-filter-menu) img {
+  background: #fffcf6;
+  border-radius: 4px;
+  padding: 2px;
+}
+.watch-meta strong { font-size: 1.45rem; color: var(--journal-sage); }
+.watch-meta time { margin-left: auto; font-variant-numeric: tabular-nums; }
+.watch-tags { margin-top: 1.2rem; }
+.watch-tag {
+  background: rgba(137, 160, 116, .12);
+  color: var(--journal-sage);
+  font: 1.25rem/1.5 var(--journal-font);
+  padding: .05rem .7rem;
+  border-radius: .4rem;
+}
+
+.watch-item h2 {
+  font-size: clamp(1.85rem, 1.45vw, 2.1rem);
+  line-height: 1.5;
+  margin: .8rem 0 0;
+}
+.watch-item a { color: var(--ink); text-decoration: none; }
+.watch-item a span {
+  position: absolute;
+  right: 2.4rem;
+  top: 1.8rem;
+  color: var(--muted);
+  font: 2rem/1.2 var(--watch-sans);
+}
+.watch-item a:hover, .watch-item a:hover span { color: var(--journal-rose); }
+
+.watch-title-original {
+  font: 1.33rem/1.55 var(--watch-sans);
+  margin: .3rem 0 0;
+  color: var(--muted);
+}
+.watch-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: .75rem 0 0;
+  color: var(--muted);
+  font-size: 1.55rem;
+  line-height: 1.75;
+}
+.watch-title-original + .watch-summary { font: 1.48rem/1.7 var(--watch-sans); }
+.watch-summary.expanded { display: block; }
+.watch-item .watch-expand {
+  margin-top: .6rem;
+  font-size: 1.35rem;
+  color: var(--journal-rose);
+}
+.watch-expand::after {
+  content: "";
+  display: inline-block;
+  width: .55rem;
+  height: .55rem;
+  margin: 0 0 .3rem .7rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.watch-expand[aria-expanded="true"]::after { transform: rotate(225deg); margin-bottom: 0; }
+
+.watch-empty { padding: 5rem 0; text-align: center; color: var(--muted); }
+.watch-footnote {
+  margin: 2.6rem 0 0 var(--gutter);
+  color: var(--muted);
+  font-size: 1.3rem;
+}
+
+@media (max-width: 1024px) {
+  .watch-app { --gutter: 10rem; --rail: 8rem; }
+  .watch-tabs { gap: 1.6rem; }
+  .watch-tabs button { font-size: 1.55rem; gap: .5rem; }
+  .watch-filter summary { min-width: 11rem; }
+  .watch-date small { font-size: 1.15rem; }
+  .watch-day-start .watch-date { width: 6.2rem; font-size: 2.2rem; }
+  .watch-paper { padding: 1.9rem 2rem; }
+}
+
+@media (max-width: 960px) {
+  .watch-controls { flex-wrap: wrap; gap: .4rem; padding: 0 1.2rem .4rem; margin: 1rem 0 1.8rem; }
+  .watch-tabs { width: 100%; gap: 2.4rem; margin: 0; border-bottom: 1px dashed var(--journal-rule); }
+  .watch-tabs button { padding: 1rem 0; }
+  .watch-controls .watch-search { padding-left: 0; border: 0; height: 4rem; }
+  .watch-controls .watch-filter summary { height: 4rem; padding-right: 0; }
+  .watch-filter { max-width: 42%; }
+  .watch-filter summary { min-width: 0; }
+}
+
+@media (max-width: 640px) {
+  .watch-search input { font-size: 16px; }
+  .watch-search input::placeholder { font-size: 1.3rem; }
+  .watch-tabs { justify-content: space-around; gap: .5rem; }
+  .watch-app { --gutter: 0rem; }
+  .watch-app .journal-heading-copy > p:first-of-type { font-size: 1.3rem; }
+  .watch-updates { font-size: 1.05rem; gap: .4rem; }
+  .watch-search, .watch-filter summary { padding: 0 .9rem; font-size: 1.35rem; gap: .5rem; }
+  .watch-list::before, .watch-item::before { display: none; }
+  .watch-day-start .watch-date {
+    position: static;
+    display: flex;
+    gap: .9rem;
+    align-items: center;
+    width: auto;
+    margin: 2rem 0 .8rem;
+    font-size: 2rem;
+  }
+  .watch-date small { margin: 0; }
+  .watch-date::before {
+    content: "";
+    width: 2rem;
+    height: 2rem;
+    background: url("../img/spring-flowers.svg#bud") center / contain no-repeat;
+  }
+  .watch-date::after { content: ""; flex: 1; border-top: 1px dashed var(--journal-rule); }
+  .watch-paper { padding: 1.6rem; }
+  .watch-meta { gap: .4rem .8rem; font-size: 1.2rem; }
+  .watch-item[data-kind="social"] .watch-meta { padding-right: 2.5rem; }
+  .watch-item[data-kind="social"] .watch-meta span { order: 1; flex-basis: 100%; }
+  .watch-item a span { right: 1.6rem; top: 1.5rem; }
+  .watch-item h2 { font-size: 1.75rem; }
+  .watch-summary { font-size: 1.45rem; }
+}

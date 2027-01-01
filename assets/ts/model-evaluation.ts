@@ -1,25 +1,17 @@
-/* 模型评测看板 —— 数据快照
-   AA = Artificial Analysis Intelligence Index v5.0.2（11/28 快照，逐个对照 AA 模型页核对）
-   Arena = LMArena 文本竞技场（11/22 快照，302 个型号，Bradley-Terry + style control）
-   $/任务 = 同口径单任务成本；空值代表该来源未给出，不做推测
-   收录口径：AA 前十 + Arena 前十 全覆盖，再按能力/成本补若干有代表性的型号
-   页面展示的「数据刷新时间」在 content/page/model/index.md 的 dataUpdated 字段 */
+import { models } from "@params";
 
 interface Model {
   id: string;
   name: string;
   short: string;
   vendor: string;
-  region: "overseas" | "cn";
+  region: "overseas" | "cn" | "unknown";
   cost: number | null;
   aa: number | null;
   arena: number | null;
   desc: string;
   buy: string;
-  tag?: string;
-  tagType?: string;
-  /* 榜单名次：只记两个榜单前十的名次，用来在点选详情里写「AA 第 1 · Arena 第 3」
-     图上和表里都不再单独打「前十」标记，名次收进 hover / 详情 */
+  /* 榜单名次：按发布型号记录，多个档位取该型号可比较的最高名次 */
   aaRank?: number;
   arRank?: number;
   /* 能力特点：只取厂商发布说明里明示的能力项、站内评测里可核对的基准
@@ -28,136 +20,13 @@ interface Model {
   traits?: string[];
 }
 
-const P = {
-  anthropic: "https://www.anthropic.com/pricing",
-  openai: "https://openai.com/api/pricing/",
-  google: "https://ai.google.dev/gemini-api/docs/pricing",
-  meta: "https://www.meta.ai/",
-  xai: "https://x.ai/api",
-  deepseek: "https://api-docs.deepseek.com/quick_start/pricing",
-  kimi: "https://platform.moonshot.cn/docs/pricing",
-  qwen: "https://help.aliyun.com/zh/model-studio/models",
-  glm: "https://open.bigmodel.cn/pricing",
-  hy: "https://cloud.tencent.com/product/hunyuan",
-  baidu: "https://cloud.baidu.com/product/wenxinworkshop",
-};
-
-const MODELS: Model[] = [
-  { id: "fable52", name: "Claude Fable 5.2", short: "Fable 5.2", vendor: "Anthropic", region: "overseas",
-    cost: 26.54, aa: 65, arena: 1477, aaRank: 1, buy: P.anthropic, tag: "能力上限", tagType: "hot",
-    traits: ["long", "reason", "agent"],
-    desc: "AA 榜首；Arena 文本榜第 27，静态最强与短期对话偏好不是同一件事。" },
-  { id: "neon4", name: "Gemini 4 Neon", short: "Neon 4", vendor: "Google", region: "overseas",
-    cost: 6.44, aa: 62, arena: 1523, aaRank: 2, arRank: 3, buy: P.google,
-    traits: ["long", "reason", "multi"],
-    desc: "62 分档里 Arena 最高（第 3）；成本约 Opus 5.5 的六成。" },
-  { id: "astra62", name: "GPT-6.2 Astra", short: "Astra 6.2", vendor: "OpenAI", region: "overseas",
-    cost: 4.00, aa: 62, arena: 1413, aaRank: 2, buy: P.openai, tag: "质量优先", tagType: "hot",
-    traits: ["reason", "code", "multi"],
-    desc: "与 Neon 同为 62 分但便宜 38%；Arena 只有 1413（第 112），短对话偏好远低于静态分。" },
-  { id: "carbon4", name: "Gemini 4 Carbon", short: "Carbon 4", vendor: "Google", region: "overseas",
-    cost: 7.76, aa: 60, arena: 1539, aaRank: 4, arRank: 1, buy: P.google, tag: "受限发布", tagType: "hot",
-    traits: ["reason", "code", "long"],
-    desc: "Arena 文本榜第一，但仅向网络安全防御方开放，投票者多为调不到它的人。" },
-  { id: "opus55", name: "Claude Opus 5.5", short: "Opus 5.5", vendor: "Anthropic", region: "overseas",
-    cost: 10.04, aa: 59, arena: 1514, aaRank: 5, arRank: 4, buy: P.anthropic,
-    traits: ["code", "agent", "reason"],
-    desc: "Terminal-Bench 4.0 达 66.4%、Agent 榜第一；发布页主动列出两处落后项。" },
-  { id: "gpt6astra", name: "GPT-6 Astra", short: "Astra 6", vendor: "OpenAI", region: "overseas",
-    cost: 6.24, aa: 57, arena: 1441, aaRank: 6, buy: P.openai, tag: "上一代", tagType: "cut",
-    traits: ["reason", "multi", "long"],
-    desc: "被 6.2 接替的旗舰；同为 57 分，却比 Sol 6.2 贵 5 倍。" },
-  { id: "sol62", name: "GPT-6.2 Sol", short: "Sol 6.2", vendor: "OpenAI", region: "overseas",
-    cost: 1.01, aa: 57, arena: 1414, aaRank: 6, buy: P.openai, tag: "性价比", tagType: "cut",
-    traits: ["reason", "cheap"],
-    desc: "57 分档位中成本最低，约为同分 Sonnet 的十分之一。" },
-  { id: "sonnet55", name: "Claude Sonnet 5.5", short: "Sonnet 5.5", vendor: "Anthropic", region: "overseas",
-    cost: 10.02, aa: 55, arena: 1469, aaRank: 8, buy: P.anthropic,
-    traits: ["code", "agent", "long"],
-    desc: "指数比 Opus 5.5 低 4 分，单任务成本 $10.02 与 Opus 的 $10.04 几乎相同。" },
-  { id: "sol61", name: "GPT-6.1 Sol", short: "Sol 6.1", vendor: "OpenAI", region: "overseas",
-    cost: 1.27, aa: 55, arena: 1446, aaRank: 8, buy: P.openai,
-    traits: ["reason", "cheap"],
-    desc: "与 Sonnet 5.5 同分，价格是它的八分之一；但新一代 Sol 6.2 又多 2 分且更便宜。" },
-  { id: "hydrogen4", name: "Gemini 4 Hydrogen", short: "Hydrogen 4", vendor: "Google", region: "overseas",
-    cost: 3.16, aa: 54, arena: 1502, aaRank: 10, arRank: 8, buy: P.google,
-    traits: ["long", "multi"],
-    desc: "Gemini 4 系列中档位；54 分 / $3.16，卡在 Astra 与 Sol 之间。" },
-  { id: "argon4", name: "Gemini 4 Argon", short: "Argon 4", vendor: "Google", region: "overseas",
-    cost: 7.06, aa: 51, arena: 1528, arRank: 2, buy: P.google,
-    traits: ["long", "multi"],
-    desc: "Arena 第 2、票数最多；却同时落后于 57 分 / $1.01 的 Sol。" },
-  { id: "terra61", name: "GPT-6.1 Terra", short: "Terra 6.1", vendor: "OpenAI", region: "overseas",
-    cost: 0.96, aa: 51, arena: 1426, buy: P.openai,
-    traits: ["cheap", "reason"],
-    desc: "$1 以下能力最高的型号；比 Sol 6.2 少 6 分，省下的钱不明显。" },
-  { id: "kimi31", name: "Kimi K3.1 Pro", short: "Kimi K3.1", vendor: "Moonshot Kimi", region: "cn",
-    cost: 3.68, aa: 47, arena: 1459, buy: P.kimi, tag: "开放权重", tagType: "cut",
-    traits: ["code", "agent", "cn"],
-    desc: "开放权重能力上限，Terminal-Bench 4.0 达 67%，编码接近 Opus 5.5。" },
-  { id: "fable51", name: "Claude Fable 5.1", short: "Fable 5.1", vendor: "Anthropic", region: "overseas",
-    cost: 12.99, aa: 49, arena: 1512, arRank: 5, buy: P.anthropic, tag: "上一代", tagType: "cut",
-    traits: ["long", "reason", "agent"],
-    desc: "标价 $10/$50 的上代旗舰；Arena 仍有 1512（第 5），但 AA 49 分、$12.99 的单任务成本被同门 Opus 5.5（59 分 / $10.04）双面盖过。" },
-  { id: "museWonder", name: "Muse Wonder", short: "Muse Wonder", vendor: "Meta", region: "overseas",
-    cost: 6.95, aa: 44, arena: 1504, arRank: 7, buy: P.meta,
-    traits: ["long", "multi", "agent"],
-    desc: "Meta 首代闭源旗舰；同样 $7 上下，Astra 6.2 得 62 分、它得 44 分。" },
-  { id: "opus5", name: "Claude Opus 5", short: "Opus 5", vendor: "Anthropic", region: "overseas",
-    cost: 11.82, aa: 44, arena: 1506, arRank: 6, buy: P.anthropic,
-    traits: ["reason", "code", "long"],
-    desc: "44 分却要 $11.82：比分更低的 Sol 6.2 贵 11 倍；Arena 却有 1506（第 6），又是人偏好与静态分脱节的一例。" },
-  { id: "opus46", name: "Claude Opus 4.6", short: "Opus 4.6", vendor: "Anthropic", region: "overseas",
-    cost: null, aa: null, arena: 1502, arRank: 9, buy: P.anthropic, tag: "无成本档案", tagType: "cut",
-    traits: ["reason", "long", "code"],
-    desc: "2026-02 的旧旗舰，Arena 仍守住 1502（第 9）。AA 自 v5 起不再给这个型号综合分与任务成本，两个坐标都缺，因此只能进列表、进不了散点图。" },
-  { id: "qwen4", name: "Qwen4 Max", short: "Qwen4 Max", vendor: "阿里 Qwen", region: "cn",
-    cost: 3.27, aa: 43, arena: null, buy: P.qwen,
-    traits: ["long", "cn", "reason"],
-    desc: "知识工作强，AA-Briefcase 1686 Elo；闭源模型。" },
-  { id: "haiku55", name: "Claude Haiku 5.5", short: "Haiku 5.5", vendor: "Anthropic", region: "overseas",
-    cost: 0.41, aa: 37, arena: 1398, buy: P.anthropic,
-    traits: ["code", "fast", "cheap"],
-    desc: "CursorBench 从 max 降到 high 只丢 1.8 分却省 70%。" },
-  { id: "museEmber", name: "Muse Ember", short: "Muse Ember", vendor: "Meta", region: "overseas",
-    cost: 0.14, aa: 36, arena: null, buy: P.meta, tag: "最低价", tagType: "cut",
-    traits: ["cheap", "fast", "agent"],
-    desc: "36 分只要 $0.14，与 37 分的 Haiku 5.5 同档却便宜六成六。" },
-  { id: "hy4", name: "腾讯 Hy4", short: "Hy4", vendor: "腾讯混元", region: "cn",
-    cost: 1.03, aa: 35, arena: null, buy: P.hy,
-    traits: ["code", "cn"],
-    desc: "综合分最低，FrontierCode 为国内最高。" },
-  { id: "grok47", name: "Grok 4.7", short: "Grok 4.7", vendor: "xAI", region: "overseas",
-    cost: 6.18, aa: 35, arena: 1401, buy: P.xai,
-    traits: ["multi"],
-    desc: "xAI 当前最高档；$6.18 换 35 分，Arena 也只在 1401（第 127）。" },
-  { id: "ds41", name: "DeepSeek V4.1 Flash", short: "DS V4.1", vendor: "DeepSeek", region: "cn",
-    cost: 0.60, aa: 33, arena: 1463, buy: P.deepseek, tag: "低成本", tagType: "cut",
-    traits: ["cheap", "cn"],
-    desc: "单位成本最低的通用档，1017 更新补上部分短板；长程终端任务仍弱。" },
-  { id: "glm53", name: "GLM-5.3", short: "GLM-5.3", vendor: "智谱 GLM", region: "cn",
-    cost: 5.01, aa: 32, arena: 1475, buy: P.glm,
-    traits: ["code", "cn", "agent"],
-    desc: "比 33 分的 DeepSeek V4.1 Flash 贵 8 倍。" },
-  { id: "gflash38", name: "Gemini 3.8 Flash", short: "Gemini 3.8F", vendor: "Google", region: "overseas",
-    cost: 3.02, aa: 31, arena: 1501, arRank: 10, buy: P.google, tag: "旧尺高分", tagType: "cut",
-    traits: ["fast", "multi", "long"],
-    desc: "发布时报 59 分，10/27 指数重设后重测只有 31，两套尺子不可比；Arena 倒是稳在 1501（第 10），$3.02 也不便宜。" },
-  { id: "ernie55", name: "ERNIE 5.5 Flash Preview", short: "ERNIE 5.5F", vendor: "百度", region: "cn",
-    cost: 1.14, aa: 31, arena: null, buy: P.baidu,
-    traits: ["fast", "cn", "cheap"],
-    desc: "千帆上的 Flash 预览档；同价位 Terra 6.1 得 51 分，差 20 分。" },
-  { id: "luna6", name: "GPT-6 Luna", short: "Luna 6", vendor: "OpenAI", region: "overseas",
-    cost: 0.15, aa: 28, arena: 1391, buy: P.openai, tag: "低价入口", tagType: "cut",
-    traits: ["cheap", "fast"],
-    desc: "能力前沿的低价入口，28 分 / $0.15；被 36 分 / $0.14 的 Ember 支配。" },
-];
+const MODELS: Model[] = models;
 
 type Mode = "aa" | "arena";
 const $ = (id: string): HTMLElement => document.getElementById(id) as HTMLElement;
 const esc = (s: string): string => String(s).replace(/[&<>"]/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
-const costText = (v: number | null): string => v === null ? "—" : "$" + v.toFixed(2);
+const costText = (v: number | null): string => v === null ? "—" : "$" + (v < 0.1 ? String(v) : v.toFixed(2));
 const modeName = (m: Mode): string => m === "aa" ? "AA" : "Arena";
 
 let chartMode: Mode = "aa";
@@ -167,7 +36,7 @@ let sortBy = "costAsc";
 let onlyScore = false;
 let selectedId: string | null = null;
 
-const seriesList = ["全部", "Anthropic", "OpenAI", "Google", "Meta", "xAI", "国内模型"];
+const seriesList = ["全部", "Anthropic", "OpenAI", "Google", "Meta", "xAI", "Mistral", "国内模型"];
 
 /* 特点词表：key 存数据，label 上屏。顺序按「谁会真的拿它当筛选条件」排 */
 const TRAITS: { key: string; label: string; short: string }[] = [
@@ -199,18 +68,33 @@ function fitPlot(): void {
   /* 左留纵轴标签、右留 22 给末端标签，底留 50：一行刻度 + 一行轴注，够用不浪费 */
   G = { L: w < 620 ? 64 : 76, R: w - 22, T: 22, B: h - 50 };
 }
-const X_MIN = 0.1, X_MAX = 40;
+const costs = MODELS.map((m) => m.cost).filter((v): v is number => v !== null);
+const X_MIN = Math.min(0.05, Math.min(...costs) * 0.8);
+const X_MAX = Math.max(50, Math.max(...costs) * 1.2);
 const lg = (v: number): number => Math.log(v / X_MIN) / Math.log(X_MAX / X_MIN);
 const PX = (v: number): number => G.L + lg(v) * (G.R - G.L);
 const yCfg: Record<Mode, { min: number; max: number; ticks: number[] }> = {
-  aa: { min: 24, max: 68, ticks: [25, 30, 35, 40, 45, 50, 55, 60, 65] },
-  arena: { min: 1372, max: 1548, ticks: [1380, 1400, 1420, 1440, 1460, 1480, 1500, 1520, 1540] },
+  aa: { min: 20, max: 70, ticks: [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70] },
+  arena: { min: 1410, max: 1570, ticks: [1420, 1440, 1460, 1480, 1500, 1520, 1540, 1560] },
 };
+for (const mode of ["aa", "arena"] as const) {
+  const axis = yCfg[mode];
+  const step = mode === "aa" ? 5 : 20;
+  const scores = MODELS.flatMap(m => m.cost !== null && m[mode] !== null ? [m[mode]] : []);
+  while (Math.min(...scores) < axis.min + 1) {
+    axis.min -= step;
+    axis.ticks.unshift(axis.ticks[0] - step);
+  }
+  while (Math.max(...scores) > axis.max - 1) {
+    axis.max += step;
+    axis.ticks.push(axis.ticks[axis.ticks.length - 1] + step);
+  }
+}
 const PY = (v: number, m: Mode): number => {
   const c = yCfg[m];
   return G.B - ((v - c.min) / (c.max - c.min)) * (G.B - G.T);
 };
-const xTicks = [0.1, 0.2, 0.3, 0.5, 1, 2, 3, 5, 10, 20, 30];
+const xTicks = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50];
 const ACC: Record<Mode, string> = { aa: "#c78d9b", arena: "#7ba78a" };
 
 interface Pt { id: string; name: string; val: number; x: number; y: number; }
@@ -226,27 +110,27 @@ function overlap(a: any, b: any): number {
   return w > 0 && h > 0 ? w * h : 0;
 }
 
-/* 标签排布：环形候选位 + 冲突代价，密集处用锚点保证可读 */
+/* 标签排布：环形候选位 + 冲突代价；少数密集点优先使用人工指定的方向 */
 const OFF: Record<Mode, Record<string, number[]>> = {
   aa: {
-    luna6: [12, 20, "start"], haiku55: [12, -30, "start"], ds41: [-12, 24, "end"],
-    sol62: [14, -34, "start"], hy4: [14, 20, "start"], qwen4: [12, -32, "start"],
-    kimi31: [14, 20, "start"], astra62: [-14, -34, "end"], glm53: [12, 26, "start"],
-    argon4: [14, 20, "start"], opus55: [-14, -36, "end"], fable52: [0, 20, "middle"],
-    /* 上半区密集段：四个新点朝空白侧铺开，避免压在帕累托线上 */
-    neon4: [10, -42, "start"], carbon4: [14, 25, "start"],
-    gpt6astra: [-15, 23, "end"], terra61: [-16, 22, "end"],
-    sonnet55: [14, 22, "start"], museWonder: [16, -42, "start"],
-    grok47: [14, 20, "start"], museEmber: [-14, -30, "end"], ernie55: [-12, 26, "end"],
-    /* 新补的三个可画点 */
-    fable51: [14, 22, "start"], opus5: [-14, 28, "end"], gflash38: [-14, 22, "end"],
+    opus56: [-16, -20, "end"], fable52: [16, -18, "start"], astra63: [16, 6, "start"],
+    neon4: [14, -26, "start"], sonnet56: [-16, 8, "end"], carbon4: [-16, -18, "end"],
+    helium4: [16, 12, "start"], sol62: [16, -8, "start"], hydrogen4: [-16, -22, "end"],
+    terra61: [-16, 12, "end"], kimi32: [16, 8, "start"], kimi31: [-16, 22, "end"],
+    qwen4: [16, 14, "start"], museEmber: [16, -26, "start"], glm54: [16, -8, "start"],
+    mistral5: [16, 10, "start"], step5: [16, -28, "start"], grok47: [-16, -16, "end"],
+    haiku55: [-16, 16, "end"], hy4: [16, 12, "start"], ernie55: [-16, 24, "end"],
+    luna6: [16, 18, "start"], museWonder: [-16, -20, "end"], ds41: [-16, 10, "end"],
   },
   arena: {
-    argon4: [-16, -30, "end"], opus55: [-16, -36, "end"], fable52: [-14, -26, "end"],
-    /* Arena 上半区 1500–1515 挤了 5 个点，朝四个方向摊开 */
-    fable51: [16, -40, "start"], opus5: [16, 22, "start"], neon4: [14, 26, "start"],
-    gflash38: [-14, 20, "end"], hydrogen4: [-14, -30, "end"], carbon4: [14, -16, "start"],
-    museWonder: [0, 20, "middle"],
+    astra63: [16, 6, "start"], carbon4: [16, -12, "start"], neon4: [16, -22, "start"],
+    museWonder: [16, 16, "start"], fable52: [-16, -14, "end"], opus46: [-16, 10, "end"],
+    opus47: [-16, 24, "end"], hydrogen4: [-16, -22, "end"], gflash38: [16, 8, "start"],
+    helium4: [16, -26, "start"], opus56: [-16, 22, "end"], sonnet56: [-16, 26, "end"],
+    kimi31: [16, -12, "start"], mistral5: [-16, 14, "end"], step5: [-16, -24, "end"],
+    grok47: [16, 8, "start"], haiku55: [-16, 22, "end"], luna6: [-16, 24, "end"],
+    terra61: [-16, -16, "end"], sol62: [-16, 10, "end"], glm53: [16, 10, "start"],
+    kimi32: [16, -22, "start"],
   },
 };
 function boxOf(tx: number, ty: number, w: number, h: number, anchor: string): any {
@@ -306,16 +190,16 @@ function drawChart(): void {
     s += `<line x1="${G.L}" y1="${y.toFixed(1)}" x2="${G.R}" y2="${y.toFixed(1)}" stroke="#00000010" stroke-width="1"/>`;
     s += `<text x="${G.L - 14}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="monospace" fill="#9a9287">${t}</text>`;
   });
-  const ticks = G.R - G.L < 350 ? [0.1, 0.3, 1, 3, 10, 30] : xTicks;
+  const ticks = G.R - G.L < 350 ? [0.05, 0.1, 0.3, 1, 3, 10, 50] : xTicks;
   ticks.forEach((t) => {
     const x = PX(t);
     s += `<line x1="${x.toFixed(1)}" y1="${G.T}" x2="${x.toFixed(1)}" y2="${G.B}" stroke="#00000008" stroke-width="1"/>`;
     s += `<text x="${x.toFixed(1)}" y="${G.B + 19}" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#9a9287">$${t}</text>`;
   });
   s += `<line x1="${G.L}" y1="${G.B}" x2="${G.R}" y2="${G.B}" stroke="#a0907d55" stroke-width="1"/>`;
-  s += `<text x="${G.L}" y="${G.B + 39}" font-size="10" fill="#9a9287" letter-spacing=".06em">单任务成本 USD（越低越便宜）→</text>`;
+  s += `<text x="${G.L}" y="${G.B + 39}" font-size="10" fill="#9a9287" letter-spacing=".06em">单任务成本 USD →</text>`;
   s += `<text x="${G.R}" y="${G.B + 39}" text-anchor="end" font-size="10" fill="#b2a89c" font-family="monospace">log scale</text>`;
-  s += `<text x="26" y="${G.T}" font-size="10" fill="#9a9287" letter-spacing=".08em">${mode === "aa" ? "AA 指数" : "Arena 分"}</text>`;
+  s += `<text x="8" y="11" font-size="10" fill="#9a9287" letter-spacing=".08em">${mode === "aa" ? "AA 指数" : "Arena 分"}</text>`;
 
   const front: Pt[] = [];
   let best = -Infinity;
@@ -427,8 +311,7 @@ function showTip(e: MouseEvent, p: Pt): void {
   const tip = $("me-tip");
   tip.innerHTML = `<b>${esc(m.name)}</b>
     <div class="row">${costText(m.cost)}  ·  AA ${m.aa ?? "—"}  ·  Arena ${m.arena ?? "—"}</div>
-    ${(m.traits || []).length ? `<div class="tr">${m.traits.map((t) => esc(T_LABEL[t] || t)).join(" · ")}</div>` : ""}
-    ${m.tag ? `<div style="margin-top:2px;color:#b2a89c">${esc(m.tag)}</div>` : ""}`;
+    ${(m.traits || []).length ? `<div class="tr">${m.traits.map((t) => esc(T_LABEL[t] || t)).join(" · ")}</div>` : ""}`;
   tip.classList.add("on");
   let x = e.clientX - box.left + 16, y = e.clientY - box.top - 12;
   const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -471,15 +354,15 @@ function getFiltered(): Model[] {
   const cmp: Record<string, (a: Model, b: Model) => number> = {
     costAsc: (a, b) => (a.cost ?? 1e9) - (b.cost ?? 1e9) || a.name.localeCompare(b.name),
     costDesc: (a, b) => (b.cost ?? -1) - (a.cost ?? -1) || a.name.localeCompare(b.name),
-    aaDesc: (a, b) => (b.aa ?? -1) - (a.aa ?? -1) || (a.cost ?? 1e9) - (b.cost ?? 1e9),
-    arenaDesc: (a, b) => (b.arena ?? -1) - (a.arena ?? -1) || (a.cost ?? 1e9) - (b.cost ?? 1e9),
+    aaDesc: (a, b) => (a.aaRank ?? Infinity) - (b.aaRank ?? Infinity) || (a.cost ?? 1e9) - (b.cost ?? 1e9),
+    arenaDesc: (a, b) => (a.arRank ?? Infinity) - (b.arRank ?? Infinity) || (a.cost ?? 1e9) - (b.cost ?? 1e9),
     nameAsc: (a, b) => a.name.localeCompare(b.name),
   };
   return list.sort(cmp[sortBy]);
 }
 function scoreCell(v: number | null, kind: string): string {
   if (v !== null) return `<span class="me-sc ${kind}">${v}</span>`;
-  const why = kind === "ar" ? "该型号在 11/22 的 Arena 快照里没有评分（票数不足未进榜），不是 0 分" : "该来源未给出";
+  const why = "本期榜单缺少该型号的对应评分";
   return `<span class="me-none" title="${why}">—</span>`;
 }
 function rankText(m: Model): string {
@@ -490,19 +373,21 @@ function rankText(m: Model): string {
 }
 function renderTable(list: Model[]): void {
   $("me-tbody").innerHTML = list.map((m) => `<tr data-id="${esc(m.id)}">
-      <td><a class="me-mn" href="${esc(m.buy)}" target="_blank" rel="noopener" title="前往 ${esc(m.vendor)} 官网">${esc(m.name)}</a><div class="me-mid"${rankText(m) ? ` title="${esc(rankText(m))}"` : ""}>${esc(m.vendor)}</div></td>
+      <td><a class="me-mn" href="${esc(m.buy)}" target="_blank" rel="noopener" title="查看 ${esc(m.vendor)} 相关链接">${esc(m.name)}</a><div class="me-mid"${rankText(m) ? ` title="${esc(rankText(m))}"` : ""}>${esc(m.vendor)}</div></td>
       <td class="c"><span class="me-rt">${costText(m.cost)}</span></td>
       <td class="c">${scoreCell(m.aa, "aa")}</td>
       <td class="c">${scoreCell(m.arena, "ar")}</td>
       <td class="me-tcell">${traitTags(m)}</td>
-      <td><a class="me-buy" href="${esc(m.buy)}" target="_blank" rel="noopener" title="前往 ${esc(m.vendor)} 官网">官网 ↗</a></td>
+      <td><a class="me-buy" href="${esc(m.buy)}" target="_blank" rel="noopener" title="查看 ${esc(m.vendor)} 相关链接">访问 ↗</a></td>
     </tr>`).join("") || `<tr><td colspan="6" style="padding:22px;text-align:center;color:#9a9287">没有匹配的模型</td></tr>`;
 
   $("me-tbody").querySelectorAll("tr[data-id]").forEach((tr) => {
     const id = (tr as HTMLElement).dataset.id as string;
     const m = MODELS.find((x) => x.id === id) as Model;
     /* 点模型行 = 打开厂商官网；悬停 = 在下方展示介绍，不改变图上的固定选中 */
-    (tr as HTMLElement).onclick = () => window.open(m.buy, "_blank", "noopener");
+    (tr as HTMLElement).onclick = (event) => {
+      if (!(event.target as Element).closest("a")) window.open(m.buy, "_blank", "noopener");
+    };
     (tr as HTMLElement).onmouseenter = () => {
       tr.classList.add("hov");
       const d = document.querySelector(`.me-dot[data-id="${id}"]`);
@@ -595,7 +480,7 @@ function showInfo(m: Model): void {
     ].filter(Boolean).join(" · ")}</div>` : ""}
     ${(m.traits || []).length ? `<div class="trs">${m.traits.map((t) => `<i>${esc(T_LABEL[t] || t)}</i>`).join("")}</div>` : ""}
     <div class="dsc">${esc(m.desc)}</div>
-    <a class="buy" href="${esc(m.buy)}" target="_blank" rel="noopener">前往官网 ↗</a>`;
+    <a class="buy" href="${esc(m.buy)}" target="_blank" rel="noopener">查看来源 ↗</a>`;
 }
 function selectModel(id: string): void {
   const m = MODELS.find((x) => x.id === id);
@@ -651,8 +536,7 @@ if (plotEl && typeof ResizeObserver !== "undefined") {
 ($("me-count-models") as HTMLElement).textContent = String(MODELS.length);
 ($("me-count-aa") as HTMLElement).textContent = String(MODELS.filter((m) => m.aa !== null).length);
 ($("me-count-arena") as HTMLElement).textContent = String(MODELS.filter((m) => m.arena !== null).length);
-const costs = MODELS.map((m) => m.cost).filter((v): v is number => v !== null);
-($("me-count-cost") as HTMLElement).textContent =
-  "$" + Math.min(...costs).toFixed(2) + "–" + Math.max(...costs).toFixed(2);
+$("me-count-cost").textContent =
+  costText(Math.min(...costs)) + "–" + Math.max(...costs).toFixed(2);
 renderChips(); renderTraits(); renderAll();
-$("me-info").innerHTML = `<div class="ph">点左侧圆点查看模型介绍；点右侧任意行直接打开厂商官网。横轴是单任务美元成本（对数刻度），纵轴是第三方跑分——两者不是同一件事，前沿线只标「同价位没有更强」的模型。</div>`;
+$("me-info").innerHTML = `<div class="ph">点选圆点查看模型的评测档位和分数。前沿线连接的是相同预算下得分最高的模型。</div>`;

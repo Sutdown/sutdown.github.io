@@ -17,8 +17,10 @@
     <header class="me-top journal-heading">
       <div class="journal-heading-copy">
         <h1 class="me-title">模型评测</h1>
-        <p class="me-sub">各家前沿模型的「能力 × 每任务美元成本」分布 · AA 与 Arena 双榜前十全覆盖</p>
-        <p class="me-fresh"><i></i>数据刷新 <b>{{ default "2026-11-29 21:20" .Params.dataUpdated }}</b> 北京时间 · AA 指数 v5.0.2（11/28 快照）· Arena 文本榜（11/22 快照）</p>
+        <p class="me-sub">模型能力与单任务成本 · AA 与 Arena 文本榜</p>
+        {{ with .Site.Data.model_scores }}
+        <p class="me-fresh">更新于 {{ time.Format "2006-01-02 15:04 UTC" .updated }} · Arena 快照 {{ .arenaDate }}</p>
+        {{ end }}
       </div>
       {{ partialCached "journal-art.html" "computer" "computer" }}
       <div class="me-stats">
@@ -62,18 +64,10 @@
               数据口径
             </button>
             <div class="me-note-pop" id="me-note-pop" hidden>
-              <p><b>收录范围</b>AA 前十 10/10、Arena 前十 10/10 全部在册。唯一例外是 Claude Opus 4.6——它守住 Arena 第 9，
-                但 AA 自 v5 起不再给这个型号综合分与任务成本，两个坐标都缺，只能进列表、进不了散点图，没有用旧尺子给它补一个位置。</p>
-              <p><b>已发布 · 尚未入榜</b>GLM-5.4（11/23，Z.ai）、Claude Mythos 5.2（受限开放）、MAI Code 2（11/17，Microsoft）、
-                Ayb 0.5（11/20，Metric AI）、SenseNova-Loop-9B（11/17，商汤）。这些型号已上线但第三方尚无独立评分，
-                暂不进散点图——用厂商自报值凑数，等于把两把不同的尺子画在同一根轴上。</p>
-              <p><b>分数来源</b>AA = <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis Intelligence Index v5.0.2</a>（11/28 快照，逐个对照 AA 模型页核对）；
-                Arena = <a href="https://lmarena.ai/leaderboard/text" target="_blank" rel="noopener">LMArena 文本榜</a>（11/22 快照，302 个型号，Bradley-Terry 评分、style control；站内文章用的是 11/19 快照，名次与分数会有一两分漂移）。
-                表中留空的是 Qwen4 Max、Muse Ember、腾讯 Hy4、ERNIE 5.5 Flash——这份快照里票数不足未进榜，不当 0 分处理，缺榜不等于表现差。</p>
-              <p><b>成本与特点</b>$/任务取各模型最高推理档的同口径测量；10/27 指数重设后重测的型号（如 Gemini 3.8 Flash 发布时报 59、现测 31）与旧口径不可比，详见站内<a href="{{ "/p/模型评测/" | relLangURL }}">《模型评测》</a>。
-                特点标签只取三处依据：厂商发布说明里明示的能力项、站内评测里可核对的基准（Terminal-Bench / CursorBench / FrontierCode / AA-Briefcase），以及型号档位本身（Flash → 低延迟、开放权重）。
-                不按「分数高就什么都标」往上推，标不出来就留空；筛选为多选「同时满足」，例如长上下文 + 代码工程。点模型名跳转厂商官网的定价或购买页。</p>
-              <p><b>名次</b>鼠标停在表格里的厂商名上，可以看该型号在 AA / Arena 的名次。</p>
+              <p><b>收录范围</b>收录两个榜单前十及本站跟踪的代表型号。将鼠标停在厂商名上可查看名次。</p>
+              <p><b>能力与成本</b><a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a> 按发布型号选取综合指数最高的推理档，以原始分数排序。成本为该档位的单任务美元成本。</p>
+              <p><b>对话偏好</b><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">Arena 官方数据集</a>采用文本榜风格控制后的总榜，共 {{ .Site.Data.model_scores.arenaCount }} 条记录。同一型号取排名最高的档位，可能与 AA 档位不同。</p>
+              <p><b>读图</b>缺少对应数据的单元格显示“—”。散点图只绘制同时具备成本及当前评分的型号。特点标签由本站整理，支持多选。<a href="{{ "/p/模型评测/" | relLangURL }}">阅读评测方法</a></p>
             </div>
           </div>
         </div>
@@ -102,7 +96,7 @@
               <th>模型</th><th class="c" style="width:64px">$/任务</th>
               <th class="c" style="width:46px">AA</th><th class="c" style="width:58px">Arena</th>
               <th style="width:104px">特点</th>
-              <th style="width:58px">官网</th>
+              <th style="width:58px">链接</th>
             </tr></thead>
             <tbody id="me-tbody"></tbody>
           </table>
@@ -110,12 +104,14 @@
 
       </section>
     </div>
+  </div>
+</article>
 {{ partialCached "footer/footer" . }}
 {{ end }}
 
 {{ define "head" }}
 {{- with resources.Get "ts/model-evaluation.ts" -}}
-    {{- $opts := dict "minify" hugo.IsProduction -}}
+    {{- $opts := dict "minify" hugo.IsProduction "params" site.Data.model_scores -}}
     {{- $s := . | js.Build $opts | fingerprint -}}
     <script type="text/javascript" src="{{ $s.RelPermalink }}" defer></script>
 {{- end -}}

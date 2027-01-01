@@ -1,0 +1,92 @@
+{{ define "body-class" }}article-page page-standalone ai-watch-page{{ end }}
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/ai-watch.css" | relURL }}">
+<div class="watch-app" id="ai-watch">
+  <header class="journal-heading">
+    <div class="journal-heading-copy">
+      <h1>{{ .Title }}</h1>
+      <p id="watch-caption">近 30 天的 AI 研究与技术发布</p>
+      {{ with .Site.Data.ai_watch.updated }}
+        <div class="watch-updates">
+          {{ partial "helper/icon" "clock" }}
+          <span>更新于 <time datetime="{{ . }}">{{ time.Format "2006-01-02 15:04 UTC" . }}</time></span>
+        </div>
+      {{ end }}
+    </div>
+    {{ partialCached "journal-art.html" "computer" "computer" }}
+  </header>
+
+  <div class="watch-controls">
+    <div class="watch-tabs" role="group" aria-label="选择内容">
+      <button type="button" data-tab="research" aria-pressed="true">
+        <span class="watch-book" aria-hidden="true"></span>研究报告 <span class="watch-count"></span>
+      </button>
+      <button type="button" data-tab="social" aria-pressed="false">
+        {{ partial "helper/icon" "messages" }}人物动态 <span class="watch-count"></span>
+      </button>
+    </div>
+    <label class="watch-search">
+      {{ partial "helper/icon" "search" }}
+      <input id="watch-search" type="search" aria-label="搜索标题、机构或人物" placeholder="搜索标题、机构或人物">
+    </label>
+    <details class="watch-filter" id="watch-source-filter">
+      <summary>
+        <span id="watch-source-current">全部来源</span>
+        {{ partial "helper/icon" "chevron-right" }}
+      </summary>
+      <div class="watch-filter-menu" role="group" aria-label="筛选来源"></div>
+    </details>
+  </div>
+
+  <div class="watch-list">
+    {{ $weekdays := slice "周日" "周一" "周二" "周三" "周四" "周五" "周六" }}
+    {{ range $key, $source := .Site.Data.ai_watch.sources }}
+      {{ $logo := printf "img/ai-watch/%s.png" $key }}
+      {{ $hasLogo := fileExists (printf "static/%s" $logo) }}
+      {{ range $index, $item := $source.items }}
+        {{ $date := (time.AsTime .date).UTC }}
+        {{ $title := strings.TrimSuffix ($date.Format "｜2006-01-02") .title }}
+        <article class="watch-item" data-kind="{{ $source.kind }}" data-source="{{ $source.name }}" data-date="{{ .date }}" hidden>
+          <time class="watch-date" datetime="{{ $date.Format "2006-01-02" }}">
+            <span>{{ $date.Format "01.02" }}</span>
+            <small>{{ $date.Format "2006" }} · {{ index $weekdays (int $date.Weekday) }}</small>
+          </time>
+          <div class="watch-paper">
+            <div class="watch-meta">
+              {{ if eq $source.kind "social" }}
+                {{ with .person }}
+                  {{ $parts := split . "（" }}
+                  <strong>{{ index $parts 0 }}</strong>
+                  {{ if gt (len $parts) 1 }}<span>{{ strings.TrimSuffix "）" (delimit (after 1 $parts) "（") }}</span>{{ end }}
+                {{ else }}
+                  <strong>{{ .source }}</strong>
+                {{ end }}
+                <time datetime="{{ .date }}">{{ $date.Format "15:04 UTC" }}</time>
+              {{ else }}
+                {{ if $hasLogo }}<img src="{{ $logo | relURL }}" alt="" width="20" height="20" loading="lazy">{{ end }}
+                <strong>{{ .source }}</strong>
+              {{ end }}
+              {{ if eq $source.kind "research" }}
+                {{ range first 3 .tags }}<span class="watch-tag">{{ . }}</span>{{ end }}
+              {{ end }}
+            </div>
+            <h2><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ $title }}<span aria-hidden="true">↗</span></a></h2>
+            {{ with .title_original }}<p class="watch-title-original" lang="en">{{ . }}</p>{{ end }}
+            {{ with .summary }}
+              {{ $summaryID := printf "summary-%s-%d" $key $index }}
+              <p class="watch-summary" id="{{ $summaryID }}">{{ . }}</p>
+              <button type="button" class="watch-expand" aria-controls="{{ $summaryID }}" aria-expanded="false" hidden>展开摘要</button>
+            {{ end }}
+            {{ if eq $source.kind "social" }}
+              {{ with .tags }}<div class="watch-tags">{{ range first 3 . }}<span class="watch-tag">{{ . }}</span>{{ end }}</div>{{ end }}
+            {{ end }}
+          </div>
+        </article>
+      {{ end }}
+    {{ end }}
+  </div>
+  <p class="watch-empty" id="watch-empty" role="status" hidden>暂无符合条件的内容。</p>
+  <p class="watch-footnote">研究文章来自各机构官方渠道，英文标题由本站翻译，摘要保留原文。人物动态来自 ProdClub AI 雷达。</p>
+</div>
+<script src="{{ "js/ai-watch.js" | relURL }}" defer></script>
+{{ end }}
