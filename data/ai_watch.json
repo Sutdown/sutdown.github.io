@@ -4,14 +4,14 @@
       "name": "OpenAI",
       "kind": "research",
       "url": "https://openai.com/zh-Hans-CN/news/rss.xml",
-      "updated": "2026-12-31T18:30:15.705814+00:00",
+      "updated": "2027-01-01T14:59:15.420776+00:00",
       "items": [
         {
           "title": "让世界动起来",
           "url": "https://openai.com/zh-Hans-CN/index/animating-worlds",
           "date": "2026-12-23T00:00:00+00:00",
           "source": "OpenAI",
-          "summary": "深入了解艺术家如何借助 AI 创作和打磨所有元素均可编辑的动画。",
+          "summary": "深入了解艺术家如何借助 AI 创作和打磨“所有元素均可编辑”的动画。",
           "person": "",
           "tags": [
             "研究"
@@ -92,8 +92,7 @@
           "person": "",
           "tags": [
             "Research"
-          ],
-          "title_original": "Research acceleration: The jagged frontier"
+          ]
         },
         {
           "title": "利用 OpenAI 模型助力芯片设计进步",
@@ -148,8 +147,7 @@
           "person": "",
           "tags": [
             "研究"
-          ],
-          "title_original": "LifeVal"
+          ]
         },
         {
           "title": "携手学术界，深化科学认知",
@@ -201,8 +199,209 @@
       "name": "ProdClub AI 雷达",
       "kind": "social",
       "url": "https://prodclub.ai/radar/feed.xml",
-      "updated": "2026-12-31T18:30:15.705814+00:00",
+      "updated": "2027-01-01T14:59:15.420776+00:00",
       "items": [
+        {
+          "title": "Varun Mohan 发推祝新年快乐，称未来值得期待",
+          "url": "https://prodclub.ai/radar/news#rnw_gnlim45cwmsa7jv5hqcx",
+          "date": "2027-01-01T08:06:49+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Varun Mohan 祝大家新年快乐，并表示充满期待。",
+          "person": "Varun Mohan（Google · Antigravity 负责人）",
+          "tags": [
+            "Gemini",
+            "Google",
+            "Antigravity"
+          ]
+        },
+        {
+          "title": "Logan Kilpatrick 发推：2027",
+          "url": "https://prodclub.ai/radar/news#rnw_hq7gsngtr5lxqofuiz6m",
+          "date": "2027-01-01T07:01:45+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Logan Kilpatrick 只发了一句“2027”。",
+          "person": "Logan Kilpatrick（Google · Google AI Studio / Gemini 产品负责人）",
+          "tags": [
+            "Gemini",
+            "2027"
+          ]
+        },
+        {
+          "title": "Greg Brockman 新年寄语：确保 AGI 造福全人类",
+          "url": "https://prodclub.ai/radar/news#rnw_w4eohu4yuhycntc4zko6",
+          "date": "2027-01-01T07:00:21+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Greg Brockman 新年寄语：确保 AGI 造福全人类，并期待 2027 年继续推进。",
+          "person": "Greg Brockman（OpenAI · 联合创始人 / 总裁）",
+          "tags": [
+            "OpenAI",
+            "AGI",
+            "新年寄语"
+          ]
+        },
+        {
+          "title": "Simon Willison：为跨年夜打印 3D 配件",
+          "url": "https://prodclub.ai/radar/news#rnw_7jzdt3yrslilikqsycgh",
+          "date": "2027-01-01T05:29:30+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Simon Willison 发布 3D 打印的跨年夜 #lemonpigs 配件。",
+          "person": "Simon Willison（Datasette · 开源项目创建者）",
+          "tags": [
+            "其他",
+            "3D printing",
+            "LemonPigs"
+          ]
+        },
+        {
+          "title": "Jeff Dean 发推祝大家新年快乐，并感谢 DiscoLoopAI 同事",
+          "url": "https://prodclub.ai/radar/news#rnw_rin2q2cbl2hvwx7fvlbu",
+          "date": "2027-01-01T04:45:15+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Jeff Dean 发文祝 2027 新年快乐，感谢 DiscoLoopAI 同事，并附上帕洛阿尔托跨年的照片。",
+          "person": "Jeff Dean（Google · 首席科学家）",
+          "tags": [
+            "Gemini",
+            "个人动态",
+            "新年祝福",
+            "Jeff Dean"
+          ]
+        },
+        {
+          "title": "Greg Brockman：Skydive 让你摆脱 UI 束缚",
+          "url": "https://prodclub.ai/radar/news#rnw_4r2h3ni36cnum3dftyhw",
+          "date": "2027-01-01T03:28:02+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Greg Brockman 转发用户对 Skydive 的使用体验，并称其让人摆脱界面束缚。",
+          "person": "Greg Brockman（OpenAI · 联合创始人 / 总裁）",
+          "tags": [
+            "OpenAI",
+            "Skydive",
+            "AI 应用"
+          ]
+        },
+        {
+          "title": "Anthropic 工程负责人就近期两起隐私事件公开致歉并公布整改措施",
+          "url": "https://prodclub.ai/radar/news#rnw_qj5alalrvquedj35tg6g",
+          "date": "2027-01-01T02:24:48+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Anthropic 工程负责人 Rahul Patil 就一周内披露的两起隐私事件致歉，并列出隐私原则、供应商审计与数据采集整改等后续动作。",
+          "person": "Anthropic · 官方账号",
+          "tags": [
+            "Claude",
+            "隐私",
+            "反欺诈",
+            "工程"
+          ]
+        },
+        {
+          "title": "Thibault Sottiaux 祝新年快乐，并宣布用量完全重置开启新的一年",
+          "url": "https://prodclub.ai/radar/news#rnw_2rkeukwrip2mgaebb2ox",
+          "date": "2027-01-01T01:10:43+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "OpenAI Codex 负责人送上新年祝福，并宣布用量完全重置。",
+          "person": "Thibault Sottiaux（OpenAI · Codex 工程负责人）",
+          "tags": [
+            "OpenAI",
+            "Codex",
+            "用量重置",
+            "限流",
+            "新年"
+          ]
+        },
+        {
+          "title": "Lauren Tan 称正用 Grok 5 进行 rageprompting 直播",
+          "url": "https://prodclub.ai/radar/news#rnw_3bk4jcsgaxxwsodz3swk",
+          "date": "2026-12-31T22:53:18+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Lauren Tan 发推称正在用 Grok 5 做 rageprompting，并附上 xQc 的 Twitch 与 Kick 直播链接。",
+          "person": "Lauren Tan（SpaceXSI / Grok · Grok Bot 核心工程师）",
+          "tags": [
+            "Grok",
+            "Grok 5",
+            "直播"
+          ]
+        },
+        {
+          "title": "Ado Kukic：2026 是“你直接去做就行”的一年，盼 2027 看到更多落地",
+          "url": "https://prodclub.ai/radar/news#rnw_oiy3jwh2oawzsre3nrca",
+          "date": "2026-12-31T22:44:54+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Ado Kukic 回顾 2026 为“你直接去做就行”的一年，期待 2027 看到单人 AAAA 游戏、新交互范式与 AI 进入物理世界。",
+          "person": "Ado Kukic（Anthropic · Claude 开发者关系）",
+          "tags": [
+            "Claude",
+            "AI",
+            "2027",
+            "开发者生态"
+          ]
+        },
+        {
+          "title": "Noam Brown 修正 9 年前预测：押注 2027 年底 LLM 能独立写出可获文学大奖的长篇小说",
+          "url": "https://prodclub.ai/radar/news#rnw_x6vtx447bqltdja5fcuc",
+          "date": "2026-12-31T22:17:52+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Noam Brown 回顾 9 年前在 Reddit AMA 上的预测，并给出新的 2027 年预测。",
+          "person": "Noam Brown（OpenAI · 推理模型研究员）",
+          "tags": [
+            "OpenAI",
+            "LLM",
+            "预测",
+            "Nous Research"
+          ]
+        },
+        {
+          "title": "Thibault Sottiaux 发出时间标注：太平洋时间下午 5 点",
+          "url": "https://prodclub.ai/radar/news#rnw_pfrulskbyb76v6diorcq",
+          "date": "2026-12-31T22:10:14+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Codex 工程负责人 Thibault Sottiaux 发出时间标注：太平洋时间下午 5 点。",
+          "person": "Thibault Sottiaux（OpenAI · Codex 工程负责人）",
+          "tags": [
+            "OpenAI",
+            "Codex"
+          ]
+        },
+        {
+          "title": "Josh Woodward 发推祝新年快乐",
+          "url": "https://prodclub.ai/radar/news#rnw_ftkwb2myaza6ggaduir5",
+          "date": "2026-12-31T21:09:39+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Google Labs 副总裁 Josh Woodward 发推祝新年快乐。",
+          "person": "Josh Woodward（Google · Gemini 应用与 AI Studio 负责人）",
+          "tags": [
+            "Gemini",
+            "Google"
+          ]
+        },
+        {
+          "title": "Lauren Tan 用 Grok 5 生成的 3D 场景：实时渲染 60fps+、零依赖、纯代码实现",
+          "url": "https://prodclub.ai/radar/news#rnw_didrbgz6h7f3whjgzc3m",
+          "date": "2026-12-31T21:05:43+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Lauren Tan 展示用 Grok 5 纯代码生成的实时 3D 场景，零外部依赖。",
+          "person": "Lauren Tan（SpaceXSI / Grok · Grok Bot 核心工程师）",
+          "tags": [
+            "Grok",
+            "Grok 5",
+            "3D",
+            "代码生成"
+          ]
+        },
+        {
+          "title": "Grok 5 开启早期 beta 发布，同步公布评测结果",
+          "url": "https://prodclub.ai/radar/news#rnw_7rpptrymp7kpmkhnwa7u",
+          "date": "2026-12-31T20:46:55+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Michael Truell 宣布 Grok 5 以早期 beta 形式上线，并分享 SpecX 与 Tesla 工程基准及 Artificial Analysis 评分。",
+          "person": "Michael Truell（SpaceXSI / Grok · AI 产品负责人）",
+          "tags": [
+            "Grok",
+            "Grok 5",
+            "Grok Bot",
+            "Grok Build",
+            "SpaceX"
+          ]
+        },
         {
           "title": "Logan Kilpatrick 提问：进入 2027 年，你对什么感到乐观？",
           "url": "https://prodclub.ai/radar/news#rnw_66ovtr3tyg2ejao7hwej",
@@ -413,7 +612,7 @@
       "name": "Google DeepMind",
       "kind": "research",
       "url": "https://deepmind.google/blog/rss.xml",
-      "updated": "2026-12-31T18:30:15.705814+00:00",
+      "updated": "2027-01-01T14:59:15.420776+00:00",
       "items": [
         {
           "title": "为 Gemini 打造专属密码分析防护机制",
@@ -422,8 +621,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Dedicated cryptanalysis safeguards for Gemini"
+          "tags": []
         },
         {
           "title": "将实时安全监督引入 AI 智能体",
@@ -432,8 +630,7 @@
           "source": "Google DeepMind",
           "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
           "person": "",
-          "tags": [],
-          "title_original": "Bringing real-time security oversight to AI agents"
+          "tags": []
         },
         {
           "title": "以 Gemini Live 1 与 Gemini Live Duplex 1 拓展自然对话的边界",
@@ -442,8 +639,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1"
+          "tags": []
         },
         {
           "title": "借助 Gemini Titanium 推进前沿网络防御",
@@ -452,8 +648,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Advancing frontier cyber defense with Gemini Titanium"
+          "tags": []
         },
         {
           "title": "Lyria 4：让音乐生成演进为协同创作",
@@ -462,8 +657,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Lyria 4: Evolving music generation into co-production"
+          "tags": []
         },
         {
           "title": "Gemini 4 如何帮助科学家加速研究",
@@ -472,8 +666,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "How Gemini 4 is helping scientists accelerate their research"
+          "tags": []
         },
         {
           "title": "Gemini Decision 2：前沿决策模型",
@@ -482,8 +675,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Gemini Decision 2: A frontier decision model"
+          "tags": []
         },
         {
           "title": "缓解电网拥堵",
@@ -492,8 +684,7 @@
           "source": "Google DeepMind",
           "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
           "person": "",
-          "tags": [],
-          "title_original": "Easing power grid congestion"
+          "tags": []
         },
         {
           "title": "面向真实世界音频的精准、稳健转写",
@@ -502,8 +693,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Accurate, robust transcription for real-world audio"
+          "tags": []
         },
         {
           "title": "AlphaFold Kinome：描绘细胞内部的信号网络",
@@ -512,8 +702,7 @@
           "source": "Google DeepMind",
           "summary": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
           "person": "",
-          "tags": [],
-          "title_original": "AlphaFold Kinome: Mapping the internal wiring of the cell"
+          "tags": []
         },
         {
           "title": "Gemini Helium 正式发布",
@@ -522,8 +711,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Introducing Gemini Helium"
+          "tags": []
         },
         {
           "title": "Nano Banana 3 为图像创作带来精准控制",
@@ -532,8 +720,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Nano Banana 3 brings precise creative control to your images"
+          "tags": []
         },
         {
           "title": "CellGemma：预测细胞反应，助力加速癌症研究",
@@ -542,8 +729,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "CellGemma: Predicting cell responses to help accelerate cancer research"
+          "tags": []
         },
         {
           "title": "借助 Google Antigravity 精准整理科研数据并核验引文",
@@ -552,8 +738,7 @@
           "source": "Google DeepMind",
           "summary": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
           "person": "",
-          "tags": [],
-          "title_original": "Accurate scientific data curation and citation verification with Google Antigravity"
+          "tags": []
         },
         {
           "title": "从谱图到结构：用 Mass Spec Skills 为 Google Antigravity 识别分子",
@@ -562,8 +747,7 @@
           "source": "Google DeepMind",
           "summary": "Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.",
           "person": "",
-          "tags": [],
-          "title_original": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity"
+          "tags": []
         },
         {
           "title": "借助智能体与形式化验证发现更快的量子算法",
@@ -572,8 +756,7 @@
           "source": "Google DeepMind",
           "summary": "Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.",
           "person": "",
-          "tags": [],
-          "title_original": "Finding faster quantum algorithms with agents and formal verification"
+          "tags": []
         },
         {
           "title": "Gemini 4 Neon 正式发布",
@@ -582,8 +765,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Introducing Gemini 4 Neon"
+          "tags": []
         },
         {
           "title": "Gemini 4 Live 与 Gemini 4 Live Translate 正式发布",
@@ -592,8 +774,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Introducing Gemini 4 Live & Gemini 4 Live Translate"
+          "tags": []
         },
         {
           "title": "Genie 4 现已可用",
@@ -602,8 +783,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Genie 4 is now available"
+          "tags": []
         },
         {
           "title": "Gemini 4 Hydrogen 正式发布",
@@ -612,8 +792,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Introducing Gemini 4 Hydrogen"
+          "tags": []
         },
         {
           "title": "AlphaGenome 2：解读细胞如何读取 DNA，从而更好地理解疾病",
@@ -622,8 +801,7 @@
           "source": "Google DeepMind",
           "summary": "Predicting how DNA sequences and their variations impact specific human cell types and disease.",
           "person": "",
-          "tags": [],
-          "title_original": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease"
+          "tags": []
         },
         {
           "title": "Gemini 4 Carbon 现已可用",
@@ -632,8 +810,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Gemini 4 Carbon is now available"
+          "tags": []
         },
         {
           "title": "AlphaProof Code 正式发布：复杂软件深度验证取得突破",
@@ -642,8 +819,7 @@
           "source": "Google DeepMind",
           "summary": "AlphaProof Code agents wrote three million lines of proofs in Lean to verify Signal’s core encryption.",
           "person": "",
-          "tags": [],
-          "title_original": "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth"
+          "tags": []
         },
         {
           "title": "开放我们的 AI 天气模型背后的数据集",
@@ -652,8 +828,7 @@
           "source": "Google DeepMind",
           "summary": "Foundational precipitation and geostationary satellite datasets to observe the planet clearly.",
           "person": "",
-          "tags": [],
-          "title_original": "Opening the datasets behind our AI weather models"
+          "tags": []
         },
         {
           "title": "Gemini Robotics 2.5 加速真实世界中的通用灵巧操作",
@@ -662,8 +837,7 @@
           "source": "Google DeepMind",
           "summary": "Our most capable vision-language-action model enhances robot dexterity, reliability, and safety",
           "person": "",
-          "tags": [],
-          "title_original": "Gemini Robotics 2.5 accelerates real-world general dexterity"
+          "tags": []
         },
         {
           "title": "Gemini Omni 1.2 Flash：更快、更经济，支持更长片段",
@@ -672,8 +846,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips"
+          "tags": []
         },
         {
           "title": "借助 Google Antigravity 开展智能体驱动的化学信息学研究",
@@ -682,8 +855,7 @@
           "source": "Google DeepMind",
           "summary": "Learn how Google Antigravity and our Cheminformatics Skills accelerate drug discovery workflows, search compounds, and propose novel rigidified macrocycles.",
           "person": "",
-          "tags": [],
-          "title_original": "Agentic cheminformatics with Google Antigravity"
+          "tags": []
         },
         {
           "title": "借助 AI 加速规划决策制定",
@@ -692,8 +864,7 @@
           "source": "Google DeepMind",
           "summary": "Google DeepMind and UK government work together to reduce planning assessment times",
           "person": "",
-          "tags": [],
-          "title_original": "Speeding up planning decisions with AI"
+          "tags": []
         },
         {
           "title": "Gemini 4 Carbon：我们的下一代前沿模型",
@@ -702,8 +873,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Gemini 4 Carbon: Our next frontier model"
+          "tags": []
         },
         {
           "title": "Genie 4：开启新一代世界模拟",
@@ -712,8 +882,7 @@
           "source": "Google DeepMind",
           "summary": "Genie 4: our new world model unlocking unprecedented realism in real-time simulation.",
           "person": "",
-          "tags": [],
-          "title_original": "Genie 4: A new generation of world simulation"
+          "tags": []
         },
         {
           "title": "超越树冠覆盖：绘制全球森林类型图",
@@ -722,8 +891,7 @@
           "source": "Google DeepMind",
           "summary": "A global map categorizing every 10-meter patch of land on Earth into distinct forest types.",
           "person": "",
-          "tags": [],
-          "title_original": "Beyond tree cover: mapping the world’s forest types"
+          "tags": []
         },
         {
           "title": "借助 Google Antigravity 加速寻找抗菌肽",
@@ -732,8 +900,7 @@
           "source": "Google DeepMind",
           "summary": "Accelerating the search for novel antimicrobial peptides using Google Antigravity for Science.",
           "person": "",
-          "tags": [],
-          "title_original": "Accelerating the search for antimicrobial peptides with Google Antigravity"
+          "tags": []
         },
         {
           "title": "Google DeepMind 与新加坡政府携手打造用于诈骗检测的微调 AI 模型",
@@ -742,8 +909,7 @@
           "source": "Google DeepMind",
           "summary": "Learn how Google DeepMind and GovTech Singapore uses lightweight on-device Gemma models to intercept conversational scams in private chats with zero cloud data egress.",
           "person": "",
-          "tags": [],
-          "title_original": "Google DeepMind and Singapore Government collaborate to build fine-tuned AI model for scam detection"
+          "tags": []
         },
         {
           "title": "负责任且安全地研发 Gemini 4 Argon",
@@ -752,8 +918,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Developing Gemini 4 Argon responsibly and safely"
+          "tags": []
         },
         {
           "title": "面向机器人应用的 Gemini 4 Argon",
@@ -762,8 +927,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Gemini 4 Argon for Robotics"
+          "tags": []
         },
         {
           "title": "Gemini 4 Argon：专为攻克最棘手问题而打造",
@@ -772,8 +936,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "Gemini 4 Argon: Built to solve your hardest problems"
+          "tags": []
         },
         {
           "title": "EmbeddingGemma 2：一款开放且轻量的多模态嵌入模型",
@@ -782,8 +945,7 @@
           "source": "Google DeepMind",
           "summary": "",
           "person": "",
-          "tags": [],
-          "title_original": "EmbeddingGemma 2: an open, lightweight multimodal embedding model"
+          "tags": []
         }
       ]
     },
@@ -791,7 +953,7 @@
       "name": "Qwen",
       "kind": "research",
       "url": "https://qwen.ai/research/rss?language=zh-CN",
-      "updated": "2026-12-31T18:30:15.705814+00:00",
+      "updated": "2027-01-01T14:59:15.420776+00:00",
       "items": [
         {
           "title": "Qwen-Image-3.5 正式发布：生编一体，百轮如初",
@@ -826,7 +988,7 @@
       "name": "Anthropic",
       "kind": "research",
       "url": "https://www.anthropic.com/research",
-      "updated": "2026-12-31T18:30:15.705814+00:00",
+      "updated": "2027-01-01T14:59:15.420776+00:00",
       "items": [
         {
           "title": "为整个数学领域构建“黄金文库”的工具",
@@ -835,8 +997,7 @@
           "source": "Anthropic",
           "summary": "Our engineers have been working with mathematicians to formalize the current state of quantum topology in Lean. In a guest post, the quantum topologist David Jordan discusses building this library and how he hopes it might help mathematicians.",
           "person": "",
-          "tags": [],
-          "title_original": "Tools for building a golden library for all of mathematics"
+          "tags": []
         },
         {
           "title": "Claude 会发现暗物质吗？不会，但它能帮上大忙",
@@ -845,8 +1006,7 @@
           "source": "Anthropic",
           "summary": "In this guest post, Ben Safdi, a theoretical particle physics professor at UC Berkeley who focuses on understanding the microscopic nature of dark matter, shares how he and his collaborators are using Claude to accelerate the process of discovering dark matter by developing the Cal Axion LC (CAL) experiment.",
           "person": "",
-          "tags": [],
-          "title_original": "Will Claude discover dark matter? No, but it can help (a lot)"
+          "tags": []
         },
         {
           "title": "分享我们当前对 Claude 的对齐方法",
@@ -855,8 +1015,7 @@
           "source": "Anthropic",
           "summary": "We’re publishing two technical reports on our process for alignment. One provides an overview of our alignment training methods, and the other describes our alignment evaluations.",
           "person": "",
-          "tags": [],
-          "title_original": "Sharing our current approach to aligning Claude"
+          "tags": []
         },
         {
           "title": "AI 正在如何改变 AI 研究",
@@ -865,8 +1024,7 @@
           "source": "Anthropic",
           "summary": "We share new data on how research work is changing at Anthropic. Humans increasingly act as managers of AI agents, and no area of our research is fully automated.",
           "person": "",
-          "tags": [],
-          "title_original": "How AI is changing AI research"
+          "tags": []
         },
         {
           "title": "FlashProve 进展：新增功能并提升效率",
@@ -875,8 +1033,7 @@
           "source": "Anthropic",
           "summary": "FlashProve is our open-source research prototype for proving that an AI provider's replies are consistent with the model it committed to. This release adds a faster prover, longer contexts, architecture hiding, and steps toward floating-point proofs.",
           "person": "",
-          "tags": [],
-          "title_original": "Progress on FlashProve: New features and improved efficiency"
+          "tags": []
         },
         {
           "title": "Anthropic 扩大智能体规模后的实证发现",
@@ -885,8 +1042,7 @@
           "source": "Anthropic",
           "summary": "Agents now outnumber employees at Anthropic—and do longer, more open-ended work in larger teams. We test how much sooner larger teams reach results in AI R&D and science.",
           "person": "",
-          "tags": [],
-          "title_original": "Evidence from scaling agents at Anthropic"
+          "tags": []
         },
         {
           "title": "Anthropic 经济指数数据发布：2026 年 12 月",
@@ -895,8 +1051,7 @@
           "source": "Anthropic",
           "summary": "We’re now publishing Anthropic Economic Index data monthly, so researchers, policymakers, and the public can track how AI use changes over time. This release covers data through October 2026.",
           "person": "",
-          "tags": [],
-          "title_original": "Anthropic Economic Index data release: December 2026"
+          "tags": []
         },
         {
           "title": "Anthropic 经济指数报告：潜流",
@@ -905,8 +1060,7 @@
           "source": "Anthropic",
           "summary": "Labor productivity is growing faster in US industries that are more exposed to AI, although AI is likely not the only cause. So far, AI hasn’t visibly affected unemployment or wages, but career plans and job tasks are changing.",
           "person": "",
-          "tags": [],
-          "title_original": "Anthropic Economic Index report: Undercurrents"
+          "tags": []
         },
         {
           "title": "理解 AI 能力的加速趋势",
@@ -915,8 +1069,7 @@
           "source": "Anthropic",
           "summary": "Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?",
           "person": "",
-          "tags": [],
-          "title_original": "Understanding the acceleration in AI capabilities"
+          "tags": []
         },
         {
           "title": "多智能体治理的政治经济学",
@@ -925,8 +1078,7 @@
           "source": "Anthropic",
           "summary": "How well-known problems in political economy map to the problems that arise when large groups of AI agents work together.",
           "person": "",
-          "tags": [],
-          "title_original": "The political economy of multi-agent governance"
+          "tags": []
         },
         {
           "title": "藏在公开数据中的一颗新矮行星",
@@ -935,8 +1087,7 @@
           "source": "Anthropic",
           "summary": "Nolan Koblischke, a PhD student in astrophysics at the University of Toronto, explains how he used Claude to find a bright new dwarf planet candidate in public telescope archives, in parallel with a team at MIT.",
           "person": "",
-          "tags": [],
-          "title_original": "A new dwarf planet, hidden in public data"
+          "tags": []
         },
         {
           "title": "编程智能体能加速社会科学研究吗？",
@@ -945,8 +1096,7 @@
           "source": "Anthropic",
           "summary": "We randomly gave 400 social scientists access to Claude Code. After six months, they had started 14% more empirical projects than a control group, but hadn’t submitted or posted more papers.",
           "person": "",
-          "tags": [],
-          "title_original": "Can coding agents accelerate social science?"
+          "tags": []
         },
         {
           "title": "衡量模型能力，把握前沿发展的节奏",
@@ -955,8 +1105,7 @@
           "source": "Anthropic",
           "summary": "Jared Kaplan shares Anthropic’s pretraining loss curve, and weighs the advantages and drawbacks of using loss to pace frontier AI.",
           "person": "",
-          "tags": [],
-          "title_original": "Measuring model capabilities for pacing the frontier"
+          "tags": []
         },
         {
           "title": "回顾 2026 年美国中期选举",
@@ -965,8 +1114,7 @@
           "source": "Anthropic",
           "summary": "We look at how people used Claude during the 2026 US midterms. On Election Day, about 10% of US Claude.ai conversations touched on politics, and most election conversations involved users seeking information.",
           "person": "",
-          "tags": [],
-          "title_original": "Looking back on the 2026 midterms"
+          "tags": []
         },
         {
           "title": "幸福感与 AI 使用：一项针对 2,000 名 Claude 用户的研究",
@@ -975,8 +1123,7 @@
           "source": "Anthropic",
           "summary": "We studied how about 2,000 Claude users’ wellbeing relates to their AI use. How they approached AI tended to be more closely linked to wellbeing than how much they used Claude.",
           "person": "",
-          "tags": [],
-          "title_original": "Wellbeing and AI use: A study of 2,000 Claude users"
+          "tags": []
         },
         {
           "title": "将我们的 Messages API 迁移到 Rust",
@@ -985,8 +1132,7 @@
           "source": "Anthropic",
           "summary": "How we migrated our Messages API from Python to Rust.",
           "person": "",
-          "tags": [],
-          "title_original": "Migrating our Messages API to Rust"
+          "tags": []
         },
         {
           "title": "与 AI 共事",
@@ -995,8 +1141,7 @@
           "source": "Anthropic",
           "summary": "We interviewed people at 58 companies that use Claude about how AI is changing their work. They described few layoffs but reduced hiring, and said the most valuable uses of AI often involved reorganizing roles and workplaces around it.",
           "person": "",
-          "tags": [],
-          "title_original": "Working with AI"
+          "tags": []
         },
         {
           "title": "Claude 解决黑洞物理学中的两个开放问题",
@@ -1005,8 +1150,7 @@
           "source": "Anthropic",
           "summary": "Claude has solved two open problems in theoretical physics. Both concern black holes and the search for a theory of quantum gravity.",
           "person": "",
-          "tags": [],
-          "title_original": "Claude solves two open problems in the physics of black holes"
+          "tags": []
         },
         {
           "title": "更新我们的协同漏洞披露政策时间表",
@@ -1015,8 +1159,7 @@
           "source": "Anthropic",
           "summary": "We’re shortening the disclosure window in our coordinated vulnerability disclosure (CVD) policy from 90 days to 30 days for high- and critical-severity issues, and to 45 days for all other issues.",
           "person": "",
-          "tags": [],
-          "title_original": "Updating our coordinated vulnerability disclosure policy timelines"
+          "tags": []
         },
         {
           "title": "构建强有力的安全评估",
@@ -1025,8 +1168,7 @@
           "source": "Anthropic",
           "summary": "Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.",
           "person": "",
-          "tags": [],
-          "title_original": "Building strong safety evaluations"
+          "tags": []
         },
         {
           "title": "在真实的电子设计中测试 Claude",
@@ -1035,8 +1177,7 @@
           "source": "Anthropic",
           "summary": "We asked Claude Fable 5.2 to design three electronic devices from short prompts: a speakerphone, a voice-assistant hub, and a handheld virtual pet. Diode Computers built working prototypes from its files.",
           "person": "",
-          "tags": [],
-          "title_original": "Testing Claude on real-world electronics design"
+          "tags": []
         },
         {
           "title": "教 AI 构建科学模型",
@@ -1045,8 +1186,7 @@
           "source": "Anthropic",
           "summary": "In this guest post, Jakob Macke, Daniel Gedon, and Stefan Wahl discuss how AI is starting to change the scientific modeling process, from construction to interpretation.",
           "person": "",
-          "tags": [],
-          "title_original": "Teaching AI to build scientific models"
+          "tags": []
         }
       ]
     },
@@ -1054,7 +1194,7 @@
       "name": "Microsoft Research",
       "kind": "research",
       "url": "https://www.microsoft.com/en-us/research/blog/feed/",
-      "updated": "2026-12-31T18:30:15.705814+00:00",
+      "updated": "2027-01-01T14:59:15.420776+00:00",
       "items": [
         {
           "title": "小幅修改模型即可消除 AI 拒答行为，但基于训练的防御仍然有效",
@@ -1065,8 +1205,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "Small model edits can remove AI refusal behavior, but a training-based defense persists"
+          ]
         },
         {
           "title": "塑造 AI 未来的研究：微软亮相 NeurIPS 2026",
@@ -1077,8 +1216,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026"
+          ]
         },
         {
           "title": "真遗忘了，还是只是藏起来了？压力测试 AI 模型的机器遗忘",
@@ -1089,8 +1227,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "Forgotten, or just hidden? Stress testing how AI models unlearn"
+          ]
         },
         {
           "title": "TokenEconomizer：从经验中学习，让 AI 编程智能体更高效",
@@ -1101,8 +1238,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient"
+          ]
         },
         {
           "title": "拉撒路，出来吧：重编程休眠神经元，为 AI 智能体植入后门",
@@ -1113,8 +1249,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents"
+          ]
         },
         {
           "title": "使用 PDD Kit 形式化验证智能体编写的全栈 Web 应用",
@@ -1125,8 +1260,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "Formally verifying agent-written full-stack web apps with PDD Kit"
+          ]
         },
         {
           "title": "从企业合成数据评估到真实的 Microsoft Copilot AI 置信度",
@@ -1137,8 +1271,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence"
+          ]
         },
         {
           "title": "Flint-interactive：一门用于创建交互式数据可视化的语言",
@@ -1149,8 +1282,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "Flint-interactive: A language for creating interactive data visualizations"
+          ]
         },
         {
           "title": "破解数学领域 31 年来的重大难题：KLS 猜想",
@@ -1161,8 +1293,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "Solving a 31-year-old grand challenge in mathematics – the KLS conjecture"
+          ]
         },
         {
           "title": "基于证明的通用计算：Magnetar",
@@ -1173,8 +1304,7 @@
           "person": "",
           "tags": [
             "Research Blog"
-          ],
-          "title_original": "Proof-based general-purpose computing with Magnetar"
+          ]
         }
       ]
     },
@@ -1182,7 +1312,7 @@
       "name": "DeepSeek",
       "kind": "research",
       "url": "https://api-docs.deepseek.com/zh-cn/updates/",
-      "updated": "2026-12-31T18:30:15.705814+00:00",
+      "updated": "2027-01-01T14:59:15.420776+00:00",
       "items": [
         {
           "title": "Search API 支持图片搜索｜2026-12-25",
@@ -1231,5 +1361,5 @@
       ]
     }
   },
-  "updated": "2026-12-31T18:30:15.705814+00:00"
+  "updated": "2027-01-01T14:59:15.420776+00:00"
 }

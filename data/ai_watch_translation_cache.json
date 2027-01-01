@@ -134,6 +134,9 @@
   "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents": {
     "zh": "拉撒路，出来吧：重编程休眠神经元，为 AI 智能体植入后门"
   },
+  "LifeVal": {
+    "zh": "LifeVal 基准"
+  },
   "Looking back on the 2026 midterms": {
     "zh": "回顾 2026 年美国中期选举"
   },
@@ -208,8 +211,5 @@
   },
   "Working with AI": {
     "zh": "与 AI 共事"
-  },
-  "LifeVal": {
-    "zh": "LifeVal 基准"
   }
 }
