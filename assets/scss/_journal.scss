@@ -9,6 +9,7 @@
   --journal-sage: #61785e;
   --journal-paper: #fffcf6;
   --journal-rule: rgba(143, 118, 98, .29);
+  --journal-rule-soft: rgba(143, 118, 98, .13);
   --journal-font: "LXGW WenKai", "Kaiti SC", "KaiTi", serif;
 
   .main { gap: 3rem; }
@@ -85,6 +86,7 @@
   --journal-sage: #b4caa5;
   --journal-paper: #303035;
   --journal-rule: rgba(219, 204, 188, .26);
+  --journal-rule-soft: rgba(219, 204, 188, .12);
 
   .journal-art { opacity: .84; }
 }

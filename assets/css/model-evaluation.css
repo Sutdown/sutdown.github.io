@@ -40,20 +40,6 @@
 .model-page .model-app input,
 .model-page .model-app select { font: inherit; }
 
-.model-page .me-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.2rem;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-.model-page .me-stat + .me-stat { border-left: 1px dashed var(--journal-rule); }
-.model-page .me-stat b {
-  display: block;
-  font: 600 16px/1.5 var(--me-mono);
-  color: var(--journal-rose);
-}
-.model-page .me-stat span { font: 1.4rem var(--journal-font); color: var(--me-ink-2); }
 .model-page .me-card-head h2 { color: var(--journal-sage); }
 /* ---------- layout ---------- */
 .model-page .me-main {
@@ -360,10 +346,6 @@
 
 @media (max-width: 600px) {
   .model-page .me-card { padding: 14px 12px; }
-  .model-page .me-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .model-page .me-stat:nth-child(3) { border: 0; }
-  .model-page .me-stat b { font-size: 15px; }
-  .model-page .me-stat span { font-size: 12px; }
   .model-page .me-toolbar { flex-wrap: wrap; justify-content: space-between; }
   .model-page .me-chk { font-size: 13px; min-height: 36px; }
   .model-page .me-seg button, .model-page .me-chip, .model-page .me-note-btn {
@@ -378,7 +360,321 @@
   .model-page .me-plot { min-height: 380px; }
 }
 
-/* 窄栏中型号本身提供链接，特点移到第二行。 */
+/* 窄屏下隐藏「特点」「链接」两列的规则放在文件末尾，和各断点保持同一带上顺序。 */
+
+/* ---------- 与 Research / Social 共用的手账视觉 ----------
+   页头、切换栏和工具栏由 watch-header / ai-watch.css 提供；这里把看板主体
+   也放回同一张纸上：楷体正文、鼠尾草绿元信息、藕粉强调色、细虚线和大留白。
+   图表与表格仍沿用原来的交互，只替换表达方式。 */
+.model-page {
+  --me-bg: var(--journal-paper);
+  --me-panel: var(--journal-paper);
+  --me-line: var(--journal-rule);
+  --me-line-soft: var(--journal-rule);
+  --me-ink: var(--card-text-color-main);
+  --me-ink-2: var(--card-text-color-secondary);
+  --me-ink-3: var(--card-text-color-secondary);
+  --me-rose: var(--journal-rose);
+  --me-rose-soft: var(--rose-wash);
+  --me-green: var(--journal-sage);
+  --me-green-soft: rgba(137, 160, 116, .13);
+  --me-amber: #9c7540;
+  --me-dot-muted: #b8ada0;
+  --me-grid: var(--journal-rule-soft);
+  --me-grid-soft: rgba(143, 118, 98, .065);
+  --me-axis: #776e65;
+  --me-axis-soft: #8d8379;
+}
+:root[data-scheme="dark"] .model-page {
+  --me-bg: var(--journal-paper);
+  --me-panel: var(--journal-paper);
+  --me-line: var(--journal-rule);
+  --me-line-soft: var(--journal-rule);
+  --me-ink: var(--card-text-color-main);
+  --me-ink-2: var(--card-text-color-secondary);
+  --me-ink-3: var(--card-text-color-secondary);
+  --me-rose: var(--journal-rose);
+  --me-rose-soft: var(--rose-wash);
+  --me-green: var(--journal-sage);
+  --me-green-soft: rgba(180, 202, 165, .13);
+  --me-amber: #d0ae72;
+  --me-dot-muted: #a99d90;
+  --me-grid: var(--journal-rule-soft);
+  --me-grid-soft: rgba(219, 204, 188, .065);
+  --me-axis: #d4c8b9;
+  --me-axis-soft: #c2b5a5;
+}
+
+.model-page .model-app {
+  color: var(--me-ink);
+  font: 1.6rem/1.6 var(--journal-font);
+}
+
+.model-page .me-main { gap: 2.4rem; }
+.model-page .me-card {
+  padding: 2rem 2.4rem 2.1rem;
+  background: var(--journal-paper);
+  border: 1px solid var(--journal-rule);
+  border-radius: 4px 7px 5px 4px;
+  box-shadow: 0 2px 0 -1px var(--journal-paper), 0 3px 0 -1px var(--journal-rule),
+    0 5px 12px rgba(101, 76, 51, .04);
+}
+.model-page .me-card-head {
+  gap: 1.2rem;
+  min-height: 3.8rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px dashed var(--journal-rule);
+}
+.model-page .me-card-head h2 {
+  font: 700 2rem/1.45 var(--journal-font);
+  color: var(--me-ink);
+}
+.model-page .me-card-head h2::before {
+  content: "✿";
+  margin-right: .65rem;
+  color: var(--journal-rose);
+  font-size: 1.35rem;
+  vertical-align: .14em;
+}
+.model-page .me-hint {
+  color: var(--muted);
+  font: 1.22rem/1.55 var(--watch-sans);
+}
+
+/* 纵轴切换沿用 Research / Social 标签栏：文字 + 手绘下划线。 */
+.model-page .me-seg {
+  gap: 1.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.model-page .me-seg button {
+  position: relative;
+  padding: .35rem .15rem .5rem;
+  border: 0;
+  border-radius: 0;
+  color: var(--muted);
+  font: 600 1.42rem/1.5 var(--watch-sans);
+}
+.model-page .me-seg button:hover { color: var(--journal-rose); }
+.model-page .me-seg button.on {
+  color: var(--journal-rose);
+  border: 0;
+}
+.model-page .me-seg button.on::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.1rem;
+  height: .25rem;
+  border-radius: 80% 40% 50% 25%;
+  background: currentColor;
+}
+
+.model-page .me-recs {
+  gap: 1rem;
+  margin: 1rem 0 1.3rem;
+}
+.model-page .me-rec {
+  gap: .2rem;
+  padding: .95rem 1.15rem 1rem;
+  background: transparent;
+  border: 1px dashed var(--journal-rule);
+  border-radius: 4px 6px 5px 4px;
+}
+.model-page .me-rec::before { top: 1rem; bottom: 1rem; width: .3rem; }
+.model-page .me-rec:hover {
+  background: var(--me-rose-soft);
+  border-color: var(--journal-rose);
+  border-style: solid;
+}
+.model-page .me-rec.sel {
+  background: var(--me-rose-soft);
+  border-color: var(--rc);
+  border-style: solid;
+  box-shadow: none;
+}
+.model-page .me-rec-tag {
+  gap: .5rem;
+  color: var(--rc, var(--muted));
+  font: 600 1.18rem/1.5 var(--watch-sans);
+  letter-spacing: .03em;
+}
+.model-page .me-rec-tag i { width: .45rem; height: .45rem; }
+.model-page .me-rec-name {
+  font: 700 1.5rem/1.5 var(--journal-font);
+  color: var(--me-ink);
+}
+.model-page .me-rec-meta {
+  color: var(--muted);
+  font: 1.16rem/1.55 var(--watch-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.model-page .me-plot { height: 430px; }
+.model-page .me-tip {
+  background: var(--journal-paper);
+  color: var(--me-ink);
+  border: 1px solid var(--journal-rule);
+  border-radius: 4px 6px 5px 4px;
+  padding: .9rem 1.2rem;
+  box-shadow: 0 8px 20px rgba(65, 46, 38, .16);
+  font: 1.2rem/1.6 var(--watch-sans);
+}
+.model-page .me-tip b { font: 700 1.38rem/1.5 var(--journal-font); margin-bottom: .25rem; }
+.model-page .me-tip .row { color: var(--me-ink-2); font: 1.13rem/1.6 var(--watch-sans); }
+.model-page .me-tip .tr { color: var(--journal-sage); font-size: 1.1rem; }
+
+.model-page .me-legend {
+  gap: 1.5rem;
+  padding: .8rem .2rem 0;
+  color: var(--muted);
+  font: 1.18rem/1.6 var(--watch-sans);
+  white-space: normal;
+}
+.model-page .me-legend i { width: .75rem; height: .75rem; margin-right: .45rem; }
+.model-page .me-legend .dash { width: 1.8rem; margin-right: .5rem; border-top: 1px dashed currentColor; }
+.model-page .me-legend .ft { max-width: 100%; color: var(--muted); font-size: 1.1rem; }
+
+.model-page .me-info {
+  min-height: 6.8rem;
+  margin-top: 1.2rem;
+  padding: 1rem 1.3rem;
+  gap: .8rem 1.4rem;
+  background: rgba(137, 160, 116, .07);
+  border: 1px dashed var(--journal-rule);
+  border-radius: 4px 6px 5px 4px;
+}
+.model-page .me-info .nm { font: 700 1.45rem/1.5 var(--journal-font); }
+.model-page .me-info .kvs { gap: 1.6rem; }
+.model-page .me-info .kv { color: var(--muted); font: 1.1rem/1.5 var(--watch-sans); }
+.model-page .me-info .kv b { margin-top: .1rem; color: var(--me-ink); font: 600 1.36rem/1.35 Georgia, serif; }
+.model-page .me-info .rk { color: var(--journal-rose); font: 1.14rem/1.6 var(--watch-sans); }
+.model-page .me-info .trs { gap: .45rem; margin: 0 0 .4rem; }
+.model-page .me-info .trs i {
+  padding: .1rem .65rem;
+  border-radius: .4rem;
+  background: var(--me-green-soft);
+  color: var(--journal-sage);
+  font: 1.12rem/1.55 var(--journal-font);
+}
+.model-page .me-info .dsc { color: var(--me-ink-2); font: 1.26rem/1.7 var(--watch-sans); }
+.model-page .me-info .buy {
+  padding: .35rem .95rem;
+  border-radius: 5px;
+  color: var(--journal-rose);
+  font: 600 1.2rem/1.5 var(--watch-sans);
+}
+.model-page .me-info .ph { color: var(--muted); font: 1.3rem/1.65 var(--journal-font); }
+
+/* 列表筛选：纸质虚线小标签，不在深底反白里另起一套视觉。 */
+.model-page .me-toolbar { margin: .4rem 0 1rem; }
+.model-page .me-chk {
+  min-height: 3.2rem;
+  gap: .55rem;
+  padding: .25rem .85rem;
+  border: 1px dashed var(--journal-rule);
+  border-radius: 5px;
+  color: var(--muted);
+  font: 1.25rem/1.5 var(--watch-sans);
+}
+.model-page .me-chk input { width: 1.25rem; height: 1.25rem; }
+.model-page .me-chk input:checked { background: var(--journal-sage); border-color: var(--journal-sage); }
+.model-page .me-chk input:checked::after { left: .33rem; top: .04rem; width: .3rem; height: .6rem; }
+.model-page .me-chips, .model-page .me-traits { gap: .6rem; margin-bottom: .75rem; }
+.model-page .me-chip {
+  padding: .4rem .95rem;
+  border: 1px dashed var(--journal-rule);
+  border-radius: 5px;
+  color: var(--muted);
+  font: 1.26rem/1.5 var(--watch-sans);
+}
+.model-page .me-chip:hover { color: var(--journal-rose); border-color: var(--journal-rose); }
+.model-page .me-chip.on {
+  color: var(--journal-rose);
+  background: var(--me-rose-soft);
+  border-color: var(--journal-rose);
+  border-style: solid;
+  font-weight: 600;
+}
+.model-page .me-tchip { color: var(--muted); font-family: var(--journal-font); }
+.model-page .me-tchip i { font: 1.08rem/1.6 var(--watch-sans); }
+.model-page .me-tchip.on {
+  color: var(--journal-sage);
+  background: var(--me-green-soft);
+  border-color: var(--journal-sage);
+}
+.model-page .me-tclear { color: var(--journal-rose); border-color: transparent; }
+
+/* 右侧模型列表沿用原版的紧凑数据表样式（字号、内边距、列宽、特点标签均读上方基础规则），
+   外层卡片、纸张底色和强调色则与 Research / Social 共用同一套手账变量。 */
+.model-page .me-empty-row td { padding: 3.2rem 1rem; text-align: center; color: var(--muted); }
+
+.model-page .me-note-btn {
+  gap: .45rem;
+  padding: .3rem .85rem;
+  border: 1px dashed var(--journal-rule);
+  border-radius: 5px;
+  color: var(--muted);
+  font: 1.2rem/1.5 var(--watch-sans);
+}
+.model-page .me-note-btn svg { width: 1.3rem; height: 1.3rem; }
+.model-page .me-note-btn[aria-expanded="true"] { background: var(--me-rose-soft); }
+.model-page .me-note-pop {
+  top: calc(100% + 1rem);
+  width: min(43rem, 78vw);
+  max-height: 40rem;
+  padding: 1.7rem 1.9rem;
+  border: 1px solid var(--journal-rule);
+  border-radius: 4px 7px 5px 4px;
+  background: var(--journal-paper);
+  color: var(--me-ink-2);
+  box-shadow: 0 12px 30px rgba(65, 46, 38, .15);
+  font: 1.35rem/1.8 var(--journal-font);
+}
+.model-page .me-note-pop p { margin-bottom: 1.3rem; }
+.model-page .me-note-pop b {
+  margin-bottom: .3rem;
+  color: var(--journal-rose);
+  font: 600 1.22rem/1.55 var(--watch-sans);
+  letter-spacing: .04em;
+}
+.model-page .me-note-pop a { border-bottom-style: dashed; }
+
+@media (max-width: 1100px) {
+  .model-page .me-main { gap: 2.4rem; }
+}
+@media (min-width: 1101px) {
+  /* 两栏共用一行：左卡决定行高；右卡高度归零再被 min-height 拉满同一行，
+     列表溢出部分只在自己的滚动区里滚动，不会反过来把整行撑长。 */
+  .model-page .me-main { align-items: stretch; }
+  .model-page .me-main > .me-card:last-child {
+    height: 0;
+    min-height: 100%;
+  }
+  .model-page .me-tbl-wrap { flex: 1 1 0; min-height: 0; }
+}
+@media (max-width: 600px) {
+  .model-page .me-card { padding: 1.6rem 1.4rem; }
+  .model-page .me-card-head { gap: .6rem; }
+  .model-page .me-card-head h2 { font-size: 1.8rem; }
+  .model-page .me-hint { font-size: 1.15rem; }
+  .model-page .me-seg button { min-height: 3.6rem; padding: .6rem .15rem; font-size: 1.35rem; }
+  .model-page .me-rec { min-height: 0; padding: .85rem .95rem; }
+  .model-page .me-rec-name { font-size: 1.4rem; }
+  .model-page .me-rec-meta { font-size: 1.08rem; }
+  .model-page .me-plot { height: auto; aspect-ratio: 1.18 / 1; min-height: 360px; }
+  .model-page .me-legend { gap: .6rem 1.2rem; font-size: 1.12rem; }
+  .model-page .me-legend > span { white-space: nowrap; }
+  .model-page .me-legend .ft { flex-basis: 100%; margin-left: 0; }
+  .model-page .me-chk { font-size: 1.25rem; min-height: 3.6rem; }
+  .model-page .me-chip { min-height: 3.4rem; padding: .45rem .85rem; font-size: 1.22rem; }
+  .model-page .me-seg button, .model-page .me-note-btn { min-height: 3.6rem; font-size: 1.25rem; }
+  .model-page .me-note-btn { min-height: 0; padding: .3rem .8rem; }
+  .model-page .me-note-pop { right: -1rem; width: min(43rem, calc(100vw - 4rem)); padding: 1.5rem; }
+}
+/* 窄栏中型号本身提供链接，特点移到第二行。容器查询让同一张表在
+   手机单栏、桌面右侧窄卡片下都自动切换，回到原版的紧凑行结构。 */
 @container (max-width: 475px) {
   .model-page .me-tbl :is(table, thead, tbody) { display: block; }
   .model-page .me-tbl thead { position: sticky; top: 0; z-index: 3; }

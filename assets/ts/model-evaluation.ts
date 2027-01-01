@@ -95,7 +95,7 @@ const PY = (v: number, m: Mode): number => {
   return G.B - ((v - c.min) / (c.max - c.min)) * (G.B - G.T);
 };
 const xTicks = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50];
-const ACC: Record<Mode, string> = { aa: "#c78d9b", arena: "#7ba78a" };
+const ACC: Record<Mode, string> = { aa: "var(--journal-rose)", arena: "var(--journal-sage)" };
 
 interface Pt { id: string; name: string; val: number; x: number; y: number; }
 
@@ -187,19 +187,20 @@ function drawChart(): void {
 
   c.ticks.forEach((t) => {
     const y = PY(t, mode);
-    s += `<line x1="${G.L}" y1="${y.toFixed(1)}" x2="${G.R}" y2="${y.toFixed(1)}" stroke="#00000010" stroke-width="1"/>`;
-    s += `<text x="${G.L - 14}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="monospace" fill="#9a9287">${t}</text>`;
+    s += `<line x1="${G.L}" y1="${y.toFixed(1)}" x2="${G.R}" y2="${y.toFixed(1)}" stroke="var(--me-grid)" stroke-width="1"/>`;
+    s += `<text x="${G.L - 14}" y="${(y + 3.6).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="monospace" fill="var(--me-axis)">${t}</text>`;
   });
-  const ticks = G.R - G.L < 350 ? [0.05, 0.1, 0.3, 1, 3, 10, 50] : xTicks;
+  const ticks = G.R - G.L < 270 ? [0.05, 0.5, 2, 10, 50]
+    : G.R - G.L < 350 ? [0.05, 0.2, 1, 5, 50] : xTicks;
   ticks.forEach((t) => {
     const x = PX(t);
-    s += `<line x1="${x.toFixed(1)}" y1="${G.T}" x2="${x.toFixed(1)}" y2="${G.B}" stroke="#00000008" stroke-width="1"/>`;
-    s += `<text x="${x.toFixed(1)}" y="${G.B + 19}" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#9a9287">$${t}</text>`;
+    s += `<line x1="${x.toFixed(1)}" y1="${G.T}" x2="${x.toFixed(1)}" y2="${G.B}" stroke="var(--me-grid-soft)" stroke-width="1"/>`;
+    s += `<text x="${x.toFixed(1)}" y="${G.B + 19}" text-anchor="middle" font-size="10.5" font-family="monospace" fill="var(--me-axis)">$${t}</text>`;
   });
-  s += `<line x1="${G.L}" y1="${G.B}" x2="${G.R}" y2="${G.B}" stroke="#a0907d55" stroke-width="1"/>`;
-  s += `<text x="${G.L}" y="${G.B + 39}" font-size="10" fill="#9a9287" letter-spacing=".06em">单任务成本 USD →</text>`;
-  s += `<text x="${G.R}" y="${G.B + 39}" text-anchor="end" font-size="10" fill="#b2a89c" font-family="monospace">log scale</text>`;
-  s += `<text x="8" y="11" font-size="10" fill="#9a9287" letter-spacing=".08em">${mode === "aa" ? "AA 指数" : "Arena 分"}</text>`;
+  s += `<line x1="${G.L}" y1="${G.B}" x2="${G.R}" y2="${G.B}" stroke="var(--journal-rule)" stroke-width="1"/>`;
+  s += `<text x="${G.L}" y="${G.B + 39}" font-size="10" fill="var(--me-axis)" letter-spacing=".06em">单任务成本 USD →</text>`;
+  s += `<text x="${G.R}" y="${G.B + 39}" text-anchor="end" font-size="10" fill="var(--me-axis-soft)" font-family="monospace">log scale</text>`;
+  s += `<text x="8" y="11" font-size="10" fill="var(--me-axis)" letter-spacing=".08em">${mode === "aa" ? "AA 指数" : "Arena 分"}</text>`;
 
   const front: Pt[] = [];
   let best = -Infinity;
@@ -218,7 +219,7 @@ function drawChart(): void {
      只是噪音，还让圆点看着一大一小 */
   pts.forEach((p) => {
     const x = PX(p.x).toFixed(1), y = PY(p.y, mode).toFixed(1);
-    const onF = front.includes(p), col = onF ? accent : "#b9b1a4";
+    const onF = front.includes(p), col = onF ? accent : "var(--me-dot-muted)";
     if (onF) s += `<circle cx="${x}" cy="${y}" r="16" fill="${accent}" opacity=".1"/>`;
     s += `<circle class="me-dot" data-id="${p.id}" cx="${x}" cy="${y}" r="${onF ? 7.4 : 5.8}"
            fill="${col}" stroke="var(--me-bg)" stroke-width="${onF ? 2.4 : 1.8}"/>`;
@@ -229,22 +230,22 @@ function drawChart(): void {
   placed.forEach(({ p, best: bp }) => {
     const { tx, ty, anchor, r } = bp;
     texts.push(`<text class="me-ln" x="${tx}" y="${ty + 11}" text-anchor="${anchor}" font-size="10.5" font-weight="600" fill="currentColor">${esc(p.name)}</text>`);
-    texts.push(`<text class="me-ls" x="${tx}" y="${ty + 22.5}" text-anchor="${anchor}" font-size="9.2" font-family="monospace" fill="#9a9287">${costText(p.x)} · ${p.val}</text>`);
+    texts.push(`<text class="me-ls" x="${tx}" y="${ty + 22.5}" text-anchor="${anchor}" font-size="9.2" font-family="monospace" fill="var(--me-axis)">${costText(p.x)} · ${p.val}</text>`);
     /* 引线端点推到文字框外 6px，避免贴着字头看着像压字 */
     const ex = Math.min(Math.max(p.sx, r.x - 6), r.x + r.w + 6);
     const ey = Math.min(Math.max(p.sy, r.y - 6), r.y + r.h + 6);
     if (Math.hypot(ex - p.sx, ey - p.sy) > 6) {
-      lines.push(`<path d="M${p.sx.toFixed(1)},${p.sy.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}" stroke="#b9b1a4" stroke-width="1" fill="none"/>`);
-      lines.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="1.7" fill="#b9b1a4"/>`);
+      lines.push(`<path d="M${p.sx.toFixed(1)},${p.sy.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}" stroke="var(--me-dot-muted)" stroke-width="1" fill="none"/>`);
+      lines.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="1.7" fill="var(--me-dot-muted)"/>`);
     }
   });
   if (!pts.length)
-    s += `<text x="${(G.L + G.R) / 2}" y="${(G.T + G.B) / 2}" text-anchor="middle" font-size="12" fill="#b2a89c">当前筛选下没有可画的模型（该榜无分或缺成本档案）</text>`;
+    s += `<text x="${(G.L + G.R) / 2}" y="${(G.T + G.B) / 2}" text-anchor="middle" font-size="12" fill="var(--me-axis-soft)">当前筛选下没有可画的模型（该榜无分或缺成本档案）</text>`;
   svg.innerHTML = s + lines.join("") + texts.join("");
 
   $("me-legend").innerHTML = `
     <span style="color:${accent}"><i style="background:${accent}"></i>帕累托前沿</span>
-    <span><i style="background:#b9b1a4"></i>被支配</span>
+    <span><i style="background:var(--me-dot-muted)"></i>被支配</span>
     <span class="ft">${pts.length} 个可画点${front.length ? " · " + front.map((p) => costText(p.x) + "/" + p.val).join(" → ") : ""}</span>`;
 
   renderRecs(mode);
@@ -262,9 +263,9 @@ function drawChart(): void {
 
 const REC_KIND: Record<string, { label: string; color: string; why: string }> = {
   best: { label: "最强性能", color: "", why: "当前指标下分数最高" },
-  value: { label: "性价比", color: "#7ba78a", why: "每美元换到的能力最多" },
-  sweet: { label: "均衡之选", color: "#b08948", why: "价格与能力都不极端的那个点" },
-  step: { label: "进阶之选", color: "#9a9287", why: "比最低价档贵一档，分数明显上台阶" },
+  value: { label: "性价比", color: "var(--journal-sage)", why: "每美元换到的能力最多" },
+  sweet: { label: "均衡之选", color: "var(--me-amber)", why: "价格与能力都不极端的那个点" },
+  step: { label: "进阶之选", color: "var(--me-dot-muted)", why: "比最低价档贵一档，分数明显上台阶" },
 };
 function renderRecs(mode: Mode): void {
   const box = $("me-recs");
@@ -379,7 +380,7 @@ function renderTable(list: Model[]): void {
       <td class="c">${scoreCell(m.arena, "ar")}</td>
       <td class="me-tcell">${traitTags(m)}</td>
       <td><a class="me-buy" href="${esc(m.buy)}" target="_blank" rel="noopener" title="查看 ${esc(m.vendor)} 相关链接">访问 ↗</a></td>
-    </tr>`).join("") || `<tr><td colspan="6" style="padding:22px;text-align:center;color:#9a9287">没有匹配的模型</td></tr>`;
+    </tr>`).join("") || `<tr><td colspan="6" class="me-empty-row">没有匹配的模型</td></tr>`;
 
   $("me-tbody").querySelectorAll("tr[data-id]").forEach((tr) => {
     const id = (tr as HTMLElement).dataset.id as string;
@@ -533,10 +534,5 @@ if (plotEl && typeof ResizeObserver !== "undefined") {
 }
 
 /* ---------- init ---------- */
-($("me-count-models") as HTMLElement).textContent = String(MODELS.length);
-($("me-count-aa") as HTMLElement).textContent = String(MODELS.filter((m) => m.aa !== null).length);
-($("me-count-arena") as HTMLElement).textContent = String(MODELS.filter((m) => m.arena !== null).length);
-$("me-count-cost").textContent =
-  costText(Math.min(...costs)) + "–" + Math.max(...costs).toFixed(2);
 renderChips(); renderTraits(); renderAll();
 $("me-info").innerHTML = `<div class="ph">点选圆点查看模型的评测档位和分数。前沿线连接的是相同预算下得分最高的模型。</div>`;

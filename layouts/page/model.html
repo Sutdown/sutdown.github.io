@@ -4,22 +4,18 @@
     独立页本体是数据看板，不带长文的目录/字数/阅读时长/CC/上一篇下一篇，
     因此不复用 single.html 的文章骨架，直接输出双栏应用。
     样式与脚本各自独立成文件，避免污染全站 custom.scss / custom.ts：
-      static/css/model-evaluation.css
+      assets/css/model-evaluation.css
       assets/ts/model-evaluation.ts
 */}}
 {{ define "body-class" }}article-page page-standalone model-page{{ end }}
 
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "css/model-evaluation.css" | relURL }}">
+{{- with resources.Get "css/model-evaluation.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
 <div class="watch-app">
   {{ partial "watch-header.html" . }}
   <div class="model-app">
-      <div class="me-stats">
-        <div class="me-stat"><b id="me-count-models">—</b><span>收录模型</span></div>
-        <div class="me-stat"><b id="me-count-aa">—</b><span>有 AA 分</span></div>
-        <div class="me-stat"><b id="me-count-arena">—</b><span>有 Arena 分</span></div>
-        <div class="me-stat"><b id="me-count-cost">—</b><span>单任务成本</span></div>
-      </div>
     <div class="me-main">
       <section class="me-card">
         <div class="me-card-head">
