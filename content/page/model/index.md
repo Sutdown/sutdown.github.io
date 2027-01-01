@@ -6,7 +6,7 @@ description: "对照 Artificial Analysis 的单任务成本、综合能力与 Ar
 toc: false
 menu:
     main:
-        name: Models
+        name: AI Watch
         weight: 2
         params:
             icon: model

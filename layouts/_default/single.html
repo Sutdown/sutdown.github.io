@@ -28,11 +28,23 @@
 {{ end }}
 
 {{ define "main" }}
+    {{ if or .Params.links (eq .RelPermalink "/about/") }}
+        <nav class="journal-sections" aria-label="关于">
+            <a href="{{ "about/" | relURL }}" {{ if not .Params.links }}aria-current="page"{{ end }}>About</a>
+            <a href="{{ "links/" | relURL }}" {{ if .Params.links }}aria-current="page"{{ end }}>Links</a>
+            <a class="journal-train" href="{{ "travelling/" | relURL }}">{{ partial "helper/icon" "train-subway" }}Travelling ↗</a>
+        </nav>
+    {{ end }}
     {{ if .Params.links }}
-        {{ partial "article/components/links" . }}
+        {{ partial "journal-heading.html" (dict "title" "友情链接" "subtitle" "常去的地方 · Friends" "art" "letters") }}
+    {{ else if eq .RelPermalink "/about/" }}
+        {{ partial "journal-heading.html" (dict "title" "见字如面" "subtitle" "欢迎光临 · About" "art" "cottage") }}
     {{ end }}
 
     {{ partial "article/article.html" . }}
+    {{ if .Params.links }}
+        {{ partial "article/components/links" . }}
+    {{ end }}
     {{ partial "article/components/related-content" . }}
 
     {{ partial "article/components/prev-next" . }}

@@ -1,43 +1,7 @@
 {{ define "body-class" }}article-page page-standalone ai-watch-page{{ end }}
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "css/ai-watch.css" | relURL }}">
 <div class="watch-app" id="ai-watch">
-  <header class="journal-heading">
-    <div class="journal-heading-copy">
-      <h1>{{ .Title }}</h1>
-      <p id="watch-caption">近 30 天的 AI 研究与技术发布</p>
-      {{ with .Site.Data.ai_watch.updated }}
-        <div class="watch-updates">
-          {{ partial "helper/icon" "clock" }}
-          <span>更新于 <time datetime="{{ . }}">{{ time.Format "2006-01-02 15:04 UTC" . }}</time></span>
-        </div>
-      {{ end }}
-    </div>
-    {{ partialCached "journal-art.html" "computer" "computer" }}
-  </header>
-
-  <div class="watch-controls">
-    <div class="watch-tabs" role="group" aria-label="选择内容">
-      <button type="button" data-tab="research" aria-pressed="true">
-        <span class="watch-book" aria-hidden="true"></span>研究报告 <span class="watch-count"></span>
-      </button>
-      <button type="button" data-tab="social" aria-pressed="false">
-        {{ partial "helper/icon" "messages" }}人物动态 <span class="watch-count"></span>
-      </button>
-    </div>
-    <label class="watch-search">
-      {{ partial "helper/icon" "search" }}
-      <input id="watch-search" type="search" aria-label="搜索标题、机构或人物" placeholder="搜索标题、机构或人物">
-    </label>
-    <details class="watch-filter" id="watch-source-filter">
-      <summary>
-        <span id="watch-source-current">全部来源</span>
-        {{ partial "helper/icon" "chevron-right" }}
-      </summary>
-      <div class="watch-filter-menu" role="group" aria-label="筛选来源"></div>
-    </details>
-  </div>
-
+  {{ partial "watch-header.html" . }}
   <div class="watch-list">
     {{ $weekdays := slice "周日" "周一" "周二" "周三" "周四" "周五" "周六" }}
     {{ range $key, $source := .Site.Data.ai_watch.sources }}

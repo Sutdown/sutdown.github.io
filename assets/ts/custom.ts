@@ -176,8 +176,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ========================================
-     Links 页 - 把结尾的「欢迎语 + 友链格式说明」收进一张卡片
-     正文模板里排在友链网格之后，裸文本飘着不好看。
+     Links 页 - 把友链网格上方的「欢迎语 + 友链格式说明」收进一张卡片
      同样纯客户端重排，Markdown 原文保持可读。
      ======================================== */
   var linksContent = document.querySelector('.page-links .article-content');
@@ -662,52 +661,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ========================================
      交互组件 - 移动端底部导航
-     首页 / 归档 / 搜索 / 返回顶部
+     移动端与侧栏共用主导航
      ======================================== */
-  var mobileNav = document.createElement('nav');
+  const mobileNav = document.createElement('nav');
   mobileNav.className = 'mobile-nav';
   mobileNav.setAttribute('aria-label', '移动端导航');
-  var currentPath = window.location.pathname;
-
-  var navItems = [
-    {
-      href: '/',
-      label: '首页',
-      icon: '<path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path>'
-    },
-    {
-      href: '/archives/',
-      label: '归档',
-      icon: '<circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline>'
-    },
-    {
-      href: '/search/',
-      label: '搜索',
-      icon: '<circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line>'
+  document.querySelectorAll('#main-menu [data-main-link]').forEach(link => {
+    const copy = link.cloneNode(true) as HTMLAnchorElement;
+    copy.className = 'mobile-nav-item';
+    if (link.closest('.current')) {
+      copy.classList.add('is-active');
+      copy.setAttribute('aria-current', 'true');
     }
-  ];
-
-  var navHtml = '';
-  navItems.forEach(function (item) {
-    var isActive =
-      currentPath === item.href ||
-      (item.href !== '/' && currentPath.indexOf(item.href) === 0);
-    navHtml +=
-      '<a class="mobile-nav-item' + (isActive ? ' is-active' : '') + '" href="' + item.href + '"' +
-        (isActive ? ' aria-current="page"' : '') + '>' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + item.icon + '</svg>' +
-        '<span>' + item.label + '</span>' +
-      '</a>';
+    mobileNav.appendChild(copy);
   });
-  navHtml +=
-    '<button class="mobile-nav-item mobile-nav-top" type="button" aria-label="返回顶部">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>' +
-      '<span>顶部</span>' +
-    '</button>';
-  mobileNav.innerHTML = navHtml;
   document.body.appendChild(mobileNav);
-
-  (mobileNav.querySelector('.mobile-nav-top') as HTMLElement).addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
 });

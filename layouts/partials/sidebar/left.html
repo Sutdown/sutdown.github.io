@@ -60,10 +60,12 @@
 
     <ol class="menu" id="main-menu">
         {{ $currentPage := . }}
+        {{ $groups := dict "/ai-watch/" "/model/" "/links/" "/about/" "/travelling/" "/about/" "/search/" "/archives/" "/categories/" "/archives/" "/tags/" "/archives/" }}
+        {{ $sectionURL := default .RelPermalink (index $groups .RelPermalink) }}
         {{ range .Site.Menus.main }}
-        {{ $active := or (eq $currentPage.RelPermalink .URL) (or ($currentPage.HasMenuCurrent "main" .) ($currentPage.IsMenuCurrent "main" .)) }}
+        {{ $active := or (eq $sectionURL .URL) (or ($currentPage.HasMenuCurrent "main" .) ($currentPage.IsMenuCurrent "main" .)) }}
         <li {{ if $active }} class='current' {{ end }}>
-            <a href='{{ .URL }}' {{ if eq .Params.newTab true }}target="_blank"{{ end }}>
+            <a data-main-link href='{{ .URL }}' {{ if eq .Params.newTab true }}target="_blank"{{ end }}>
                 {{ $icon := default .Pre .Params.Icon }}
                 {{ if .Pre }}
                     {{ warnf "Menu item [%s] is using [pre] field to set icon, please use [params.icon] instead.\nMore information: https://stack.jimmycai.com/config/menu" .URL }}
@@ -77,7 +79,7 @@
         {{ end }}
 
         {{/* 语言切换与明暗切换：直接作为主菜单末尾的普通 <li>，
-             紧跟最后一项（Travelling）之后，和菜单列表左对齐。
+             紧跟最后一项之后，和菜单列表左对齐。
              不放进 .menu-bottom-section —— 那个区块被 margin-top:auto 推到侧栏最底部，
              会脱离菜单流，看起来像贴在页面左下角的独立元素。 */}}
         {{- $currentLanguageCode := .Language.Lang -}}
@@ -98,11 +100,13 @@
             <li id="dark-mode-toggle">
                 {{ partial "helper/icon" "toggle-left" }}
                 {{ partial "helper/icon" "toggle-right" }}
-                <span>{{ T "darkMode" }}</span>
+                <span>Night</span>
             </li>
         {{ end }}
     </ol>
     <div class="sidebar-art">
-        <img class="home-botanical-art" src="{{ "img/home-botanical-left-tree.webp" | relURL }}" alt="" width="680" height="453" aria-hidden="true">
+        {{ with (resources.Get "images/journal-kitten.png").Resize "600x webp q88" }}
+        <img class="home-botanical-art" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" aria-hidden="true">
+        {{ end }}
     </div>
 </aside>

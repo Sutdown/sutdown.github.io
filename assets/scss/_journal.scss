@@ -351,6 +351,7 @@
       box-shadow: 0 -4px 16px rgba(90, 67, 49, .05);
     }
     .mobile-nav-item {
+      padding-inline: .5rem;
       min-width: 5.2rem;
       min-height: 4.4rem;
       justify-content: center;
@@ -612,8 +613,9 @@
 
 .page-about .main-article .article-content {
   padding-inline: 0;
+  margin-block: 0 1.2rem;
   > p, > ul:not(:first-of-type), > ol { max-width: 96rem; }
-  .journal-heading { margin-bottom: 2.6rem; }
+  > h3:first-child { margin-top: 0; }
   > h3 {
     padding: 0;
     font-size: 2rem;
@@ -718,4 +720,32 @@
     .timeline-title { font-size: 1.75rem; }
   }
   .template-moments .moment-item .moment-card { padding: 1.3rem; }
+}
+
+.journal-sections {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.4rem, 3vw, 3rem);
+  border-bottom: 1px solid var(--journal-rule);
+  font: 600 1.65rem/1.5 var(--journal-font);
+
+  a {
+    color: var(--card-text-color-secondary);
+    padding: .9rem 0;
+    border-bottom: 2px solid transparent;
+    &:hover, &[aria-current] { color: var(--journal-rose); }
+    &[aria-current] { border-color: currentColor; }
+  }
+  .journal-train {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1.4rem;
+    color: var(--journal-sage);
+    svg { width: 2rem; height: 2rem; }
+  }
+}
+@media (max-width: 600px) {
+  .journal-sections { font-size: 1.5rem; justify-content: space-around; }
 }

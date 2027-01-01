@@ -5,12 +5,11 @@ slug: "about"
 toc: false
 menu:
     main:
+        name: "Connect"
         weight: 5
         params: 
             icon: user
 ---
-
-{{< banner title="见字如面" sub="About · 欢迎光临" >}}
 
 ###  简单的个人信息
 - 📌 **GitHub 用户名**：Sutdown 

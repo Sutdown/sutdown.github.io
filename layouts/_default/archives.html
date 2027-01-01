@@ -6,9 +6,14 @@
     {{ $years := $filtered.GroupByDate "2006" }}
     {{ partial "journal-heading.html" (dict "title" "文章归档" "subtitle" (printf "%s · %d 篇文章" .Title (len $filtered)) "art" "books") }}
 
+    <form class="search-form" action="{{ "search/" | relURL }}" role="search">
+        <p><label for="archive-search">站内搜索</label><input id="archive-search" name="keyword" type="search" placeholder="搜索文章" required></p>
+        <button aria-label="搜索">{{ partial "helper/icon" "search" }}</button>
+    </form>
     <section class="archive-index journal-paper">
         <nav aria-label="按年份查看">
             {{ range $years }}<a href="#{{ .Key }}">{{ .Key }}</a>{{ end }}
+            <a href="{{ "tags/" | relURL }}">全部标签</a>
         </nav>
         {{- $taxonomy := $.Site.GetPage "taxonomyTerm" "categories" -}}
         {{- $terms := $taxonomy.Pages -}}

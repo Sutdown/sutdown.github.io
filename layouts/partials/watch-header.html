@@ -1,0 +1,47 @@
+{{ $models := eq .Layout "model" }}
+{{ $updated := cond $models .Site.Data.model_scores.updated .Site.Data.ai_watch.updated }}
+{{ $search := cond $models "搜索模型或厂商" "搜索标题、机构或人物" }}
+<link rel="stylesheet" href="{{ "css/ai-watch.css" | relURL }}">
+
+  <header class="journal-heading">
+    <div class="journal-heading-copy">
+      <h1>AI Watch</h1>
+      <p id="watch-caption">{{ if $models }}模型能力与单任务成本{{ else }}近 30 天研究报告{{ end }}</p>
+      {{ with $updated }}
+        <div class="watch-updates">
+          {{ partial "helper/icon" "clock" }}
+          <span>更新于 <time datetime="{{ . }}">{{ time.Format "2006-01-02 15:04 UTC" . }}</time></span>
+        </div>
+      {{ end }}
+    </div>
+    {{ partialCached "journal-art.html" "computer" "computer" }}
+  </header>
+
+  <div class="watch-controls">
+    <nav class="watch-tabs" aria-label="AI Watch">
+      <a href="{{ "model/" | relURL }}" {{ if $models }}aria-current="page"{{ end }}>{{ partial "helper/icon" "model" }}Models</a>
+      <a href="{{ "ai-watch/" | relURL }}#research" data-tab="research" {{ if not $models }}aria-current="page"{{ end }}><span class="watch-book" aria-hidden="true"></span>Research</a>
+      <a href="{{ "ai-watch/" | relURL }}#social" data-tab="social">{{ partial "helper/icon" "messages" }}Social</a>
+    </nav>
+    <label class="watch-search">
+      {{ partial "helper/icon" "search" }}
+      <input id="{{ if $models }}me-q{{ else }}watch-search{{ end }}" type="search" aria-label="{{ $search }}" placeholder="{{ $search }}">
+    </label>
+    {{ if $models }}
+          <select id="me-sort" aria-label="排序">
+            <option value="costAsc">价格 ↑</option>
+            <option value="costDesc">价格 ↓</option>
+            <option value="aaDesc">AA ↓</option>
+            <option value="arenaDesc">Arena ↓</option>
+            <option value="nameAsc">名称 A→Z</option>
+          </select>
+    {{ else }}
+    <details class="watch-filter" id="watch-source-filter">
+      <summary>
+        <span id="watch-source-current">全部来源</span>
+        {{ partial "helper/icon" "chevron-right" }}
+      </summary>
+      <div class="watch-filter-menu" role="group" aria-label="筛选来源"></div>
+    </details>
+    {{ end }}
+  </div>

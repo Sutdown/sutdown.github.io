@@ -28,14 +28,6 @@
   --me-amber: #d0ae72;
 }
 
-.model-page .main-article {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-  max-width: none;
-}
-
 .model-page .model-app {
   color: var(--me-ink);
   font-size: 13px;
@@ -48,74 +40,21 @@
 .model-page .model-app input,
 .model-page .model-app select { font: inherit; }
 
-/* ---------- header ---------- */
-.model-page .me-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 24px;
-  align-items: center;
-  margin-bottom: 24px;
-}
-.model-page .me-top .journal-art {
-  width: clamp(160px, 15vw, 225px);
-}
-.model-page .me-top .me-sub {
-  font-size: 14px;
-}
-.model-page .me-fresh {
-  margin: 8px 0 0;
-  line-height: 1.7;
-  font-size: 11px;
-  color: var(--me-ink-2);
-}
 .model-page .me-stats {
   display: grid;
-  grid-template-columns: auto auto;
-  gap: 16px 24px;
-  padding-left: 24px;
-  border-left: 1px dashed var(--journal-rule);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+  text-align: center;
 }
+.model-page .me-stat + .me-stat { border-left: 1px dashed var(--journal-rule); }
 .model-page .me-stat b {
   display: block;
-  font: 600 16px/1.2 var(--me-mono);
+  font: 600 16px/1.5 var(--me-mono);
   color: var(--journal-rose);
 }
-.model-page .me-stat span { font-size: 12px; color: var(--me-ink-2); }
-@media (max-width: 1200px) {
-  .model-page .me-top {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 16px;
-  }
-  .model-page .me-stats {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    padding: 12px 0 0;
-    border: none;
-    border-top: 1px dashed var(--journal-rule);
-    gap: 8px;
-  }
-}
-@media (max-width: 600px) {
-  .model-page .me-top { display: block; position: relative; }
-  .model-page .me-top .journal-art {
-    position: absolute;
-    width: 105px;
-    top: 0;
-    right: 0;
-  }
-  .model-page .journal-heading-copy .me-title {
-    display: flex;
-    align-items: center;
-    min-height: 70px;
-    margin-right: 110px;
-  }
-  .model-page .me-stats { margin-top: 14px; }
-  .model-page .me-stat b { font-size: 13px; }
-  .model-page .me-stat span { font-size: 11px; }
-}
-
+.model-page .me-stat span { font: 1.4rem var(--journal-font); color: var(--me-ink-2); }
+.model-page .me-card-head h2 { color: var(--journal-sage); }
 /* ---------- layout ---------- */
 .model-page .me-main {
   display: grid;
@@ -303,35 +242,6 @@
 
 /* ---------- right panel ---------- */
 .model-page .me-toolbar { display: flex; gap: 7px; align-items: center; margin: 10px 0 8px; }
-.model-page .me-search { position: relative; flex: 1; min-width: 0; }
-.model-page .me-search input {
-  width: 100%; font-size: 11.5px;
-  padding: 6px 9px 6px 27px;
-  border: 1px solid var(--me-line);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--me-ink);
-  outline: none;
-}
-.model-page .me-search input::placeholder { color: var(--me-ink-3); }
-.model-page .me-search input:focus { border-color: var(--me-rose); }
-.model-page .me-search svg { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; stroke: var(--me-ink-3); }
-.model-page .me-toolbar select {
-  font-size: 11px; padding: 6px;
-  border: 1px solid var(--me-line); border-radius: 8px;
-  /* 透明：不铺白底，和搜索框、卡片一起落在纸纹上 */
-  background: transparent; color: var(--me-ink-2);
-  outline: none; cursor: pointer; max-width: 104px;
-  -webkit-appearance: none; appearance: none;
-  padding-right: 20px;
-  background-image: linear-gradient(45deg, transparent 50%, var(--me-ink-3) 50%),
-                    linear-gradient(135deg, var(--me-ink-3) 50%, transparent 50%);
-  background-position: calc(100% - 11px) calc(50% + 1px), calc(100% - 7px) calc(50% + 1px);
-  background-size: 4px 4px, 4px 4px;
-  background-repeat: no-repeat;
-}
-.model-page .me-toolbar select:focus { border-color: var(--me-rose); }
-.model-page .me-toolbar select option { background: var(--me-panel); color: var(--me-ink); }
 .model-page .me-chk { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--me-ink-2); white-space: nowrap; cursor: pointer; }
 .model-page .me-chk input { accent-color: var(--me-rose); width: 12px; height: 12px; cursor: pointer; background: transparent; border: 1px solid var(--me-line); border-radius: 3px; -webkit-appearance: none; appearance: none; position: relative; flex: none; }
 .model-page .me-chk input:checked { background: var(--me-rose); border-color: var(--me-rose); }
@@ -451,12 +361,11 @@
 @media (max-width: 600px) {
   .model-page .me-card { padding: 14px 12px; }
   .model-page .me-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .model-page .me-stat:nth-child(3) { border: 0; }
   .model-page .me-stat b { font-size: 15px; }
   .model-page .me-stat span { font-size: 12px; }
   .model-page .me-toolbar { flex-wrap: wrap; justify-content: space-between; }
-  .model-page .me-search { flex: 1 0 100%; }
-  .model-page .me-search input { font-size: 16px; min-height: 40px; }
-  .model-page .me-toolbar select, .model-page .me-chk { font-size: 13px; min-height: 36px; }
+  .model-page .me-chk { font-size: 13px; min-height: 36px; }
   .model-page .me-seg button, .model-page .me-chip, .model-page .me-note-btn {
     min-height: 32px;
     font-size: 12px;

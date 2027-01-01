@@ -6,15 +6,13 @@
   --gutter: 12.5rem;
   --rail: 9.5rem;
   width: 100%;
-  max-width: 110rem;
-  margin: 0 auto;
   padding-bottom: 3rem;
   color: var(--ink);
   font: 1.6rem/1.6 var(--journal-font);
 }
 
 .watch-app [hidden] { display: none; }
-.watch-app button {
+.ai-watch-page .watch-app button {
   background: none;
   border: 0;
   font: inherit;
@@ -58,7 +56,7 @@
   margin-right: clamp(.6rem, 3vw, 4rem);
 }
 
-.watch-tabs button {
+.watch-tabs a {
   position: relative;
   display: flex;
   align-items: center;
@@ -70,10 +68,10 @@
   white-space: nowrap;
 }
 
-.watch-tabs button:hover,
-.watch-tabs [aria-pressed="true"] { color: var(--journal-rose); }
+.watch-tabs a:hover,
+.watch-tabs [aria-current] { color: var(--journal-rose); }
 
-.watch-tabs [aria-pressed="true"]::after {
+.watch-tabs [aria-current]::after {
   content: "";
   position: absolute;
   inset: auto 0 -.15rem;
@@ -95,14 +93,6 @@
   transform: skewY(10deg);
 }
 .watch-book::after { transform: skewY(-10deg); margin-left: -1px; }
-
-.watch-count {
-  padding: .1rem .65rem;
-  background: rgba(149, 139, 119, .12);
-  border-radius: 1rem;
-  font: 600 1.2rem/1.5 var(--watch-sans);
-}
-[aria-pressed="true"] .watch-count { background: var(--rose-wash); }
 
 .watch-search, .watch-filter summary {
   display: flex;
@@ -322,7 +312,7 @@
 @media (max-width: 1024px) {
   .watch-app { --gutter: 10rem; --rail: 8rem; }
   .watch-tabs { gap: 1.6rem; }
-  .watch-tabs button { font-size: 1.55rem; gap: .5rem; }
+  .watch-tabs a { font-size: 1.55rem; gap: .5rem; }
   .watch-filter summary { min-width: 11rem; }
   .watch-date small { font-size: 1.15rem; }
   .watch-day-start .watch-date { width: 6.2rem; font-size: 2.2rem; }
@@ -332,7 +322,7 @@
 @media (max-width: 960px) {
   .watch-controls { flex-wrap: wrap; gap: .4rem; padding: 0 1.2rem .4rem; margin: 1rem 0 1.8rem; }
   .watch-tabs { width: 100%; gap: 2.4rem; margin: 0; border-bottom: 1px dashed var(--journal-rule); }
-  .watch-tabs button { padding: 1rem 0; }
+  .watch-tabs a { padding: 1rem 0; }
   .watch-controls .watch-search { padding-left: 0; border: 0; height: 4rem; }
   .watch-controls .watch-filter summary { height: 4rem; padding-right: 0; }
   .watch-filter { max-width: 42%; }
@@ -372,4 +362,35 @@
   .watch-item a span { right: 1.6rem; top: 1.5rem; }
   .watch-item h2 { font-size: 1.75rem; }
   .watch-summary { font-size: 1.45rem; }
+}
+
+.watch-tabs a { text-decoration: none; }
+@media (max-width: 1150px) {
+  .watch-tabs .watch-book, .watch-tabs svg { display: none; }
+  .watch-tabs { gap: 1.4rem; margin-right: 0; }
+}
+@media (max-width: 640px) {
+  .watch-tabs { gap: .4rem; }
+  .watch-tabs a { font-size: 1.45rem; }
+}
+
+.watch-tabs a { font-family: var(--watch-sans); }
+.watch-tabs svg { width: 1.8rem; height: 1.8rem; }
+.watch-controls #me-sort {
+  background: transparent;
+  border: none;
+  border-left: 1px dashed var(--journal-rule);
+  color: var(--ink);
+  font: 1.45rem var(--journal-font);
+  width: 13.6rem;
+  height: 2.8rem;
+  padding-left: 1rem;
+  cursor: pointer;
+}
+.watch-controls #me-sort option { background: var(--journal-paper); }
+@media (max-width: 960px) {
+  .watch-controls #me-sort { width: 9rem; height: 4rem; }
+}
+@media (max-width: 640px) {
+  .watch-app .journal-heading-copy { min-height: 11rem; }
 }

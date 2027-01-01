@@ -173,10 +173,8 @@ body {
     display: none;
   }
 
-  /* 正文（欢迎语 + 说明）排在卡片区下方，作为一个收尾小节 */
-  > .main-article > .article-content {
-    margin-top: 2rem;
-  }
+  .main-article > .article-content { margin-block: 0 1.2rem; }
+  .main-article > .article-footer { margin: 0; }
 }
 
 .links {
@@ -316,11 +314,11 @@ body {
   color: var(--accent-color);
 }
 
-/* 结尾说明小节：视觉语言与上方友链卡完全一致
+/* 友链说明小节：视觉语言与下方友链卡完全一致
    —— 同样的暖白底、wobbly 圆角、藕粉描边，
    只是内部排版换成「段落 + 列表 + 代码块」。 */
 .links-note {
-  /* 与上方友链网格同宽：网格渲染在 .article-content 之外（占满整栏），
+  /* 与下方友链网格同宽：网格渲染在 .article-content 之外（占满整栏），
      而说明卡在 .article-content 内，被主题的 padding: 0 var(--card-padding) 收窄了一圈。
      用等量负 margin 把卡片拉回整栏宽，两个大框的左右边缘才对得齐。 */
   margin-top: 2rem;
@@ -1460,10 +1458,12 @@ body {
   }
 }
 
-/* 移动端改用底部导航的「顶部」按钮，隐藏悬浮进度环避免冗余 */
 @media (max-width: 768px) {
   .back-to-top {
-    display: none;
+    right: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    width: 38px;
+    height: 38px;
   }
 }
 
@@ -1694,10 +1694,10 @@ body {
     position: absolute;
     inset: 0;
     margin: auto 0;
-    width: 100%;
-    max-width: 170px;
-    height: 90%;
-    transform: translate(-12px, 5%);
+    width: 132%;
+    max-width: 228px;
+    height: 94%;
+    transform: translate(-44px, 2%);
     object-fit: contain;
     object-position: left calc(50% + 16px);
   }
@@ -1728,15 +1728,6 @@ body {
      再顶一个主题的 About 大标题 + 阅读时长/字数，语义重复且喧宾夺主。 */
   .article-details {
     display: none;
-  }
-
-  /* 标语区不再有底色，不需要负 margin 顶到满宽；
-     保持与正文同左边界即可（原来那两条 calc 会把它顶出 --card-padding，
-     文字反倒比正文左移一截）。 */
-
-  /* 正文第一个 h3 不要顶着 banner 贴太近 */
-  > .main-article > .article-content > h3:first-child {
-    margin-top: 1.1rem;
   }
 
   /* 小节标题保持手写体 + 左侧藕粉短线，但没有卡片框。

@@ -1,10 +1,3 @@
-{{/* 友链列表区
-     页面结构（自上而下）：
-       1. .spring-banner   带标题的标语卡「友情链接 / 常去的地方 · Friends」
-       2. 友链卡片网格
-     正文里的「关于这里 / 想交换友链」说明排在卡片之后，
-     由 custom.ts 收进 .links-note 卡片并补一道同款标语卡，见 assets/ts/custom.ts。 */}}
-
 {{/* 从 website 提取域名：优先用参数里显式写的 domain，其次从 URL 解析。
      放在模板最前面，避免夹在 HTML 中间产生多余空白节点。 */}}
 {{ $items := slice }}
@@ -20,8 +13,6 @@
     {{ end }}
     {{ $items = $items | append (merge . (dict "domain" $domain)) }}
 {{ end }}
-
-{{ partial "journal-heading.html" (dict "title" "友情链接" "subtitle" "常去的地方 · Friends" "art" "letters") }}
 
 <div class="article-list--compact links">
     {{ range $items }}

@@ -35,11 +35,6 @@ links:
     description: 关于阅读、写作和生活感悟的个人博客，分享技术心得、学习笔记和成长思考。
     website: https://miles-ya.github.io/
     image: /img/avatars/miles-ya.png
-menu:
-    main: 
-        weight: 6
-        params:
-            icon: link
 
 # 关掉右侧目录栏：本页主体是友链卡片，和 Home / Archives / Moments 一样不需要 TOC
 toc: false

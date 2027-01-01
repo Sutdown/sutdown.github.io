@@ -11,26 +11,15 @@
 
 {{ define "main" }}
 <link rel="stylesheet" href="{{ "css/model-evaluation.css" | relURL }}">
-<article class="main-article model-article">
+<div class="watch-app">
+  {{ partial "watch-header.html" . }}
   <div class="model-app">
-
-    <header class="me-top journal-heading">
-      <div class="journal-heading-copy">
-        <h1 class="me-title">模型评测</h1>
-        <p class="me-sub">模型能力与单任务成本 · AA 与 Arena 文本榜</p>
-        {{ with .Site.Data.model_scores }}
-        <p class="me-fresh">更新于 {{ time.Format "2006-01-02 15:04 UTC" .updated }} · Arena 快照 {{ .arenaDate }}</p>
-        {{ end }}
-      </div>
-      {{ partialCached "journal-art.html" "computer" "computer" }}
       <div class="me-stats">
         <div class="me-stat"><b id="me-count-models">—</b><span>收录模型</span></div>
         <div class="me-stat"><b id="me-count-aa">—</b><span>有 AA 分</span></div>
         <div class="me-stat"><b id="me-count-arena">—</b><span>有 Arena 分</span></div>
         <div class="me-stat"><b id="me-count-cost">—</b><span>单任务成本</span></div>
       </div>
-    </header>
-
     <div class="me-main">
       <section class="me-card">
         <div class="me-card-head">
@@ -66,24 +55,13 @@
             <div class="me-note-pop" id="me-note-pop" hidden>
               <p><b>收录范围</b>收录两个榜单前十及本站跟踪的代表型号。将鼠标停在厂商名上可查看名次。</p>
               <p><b>能力与成本</b><a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a> 按发布型号选取综合指数最高的推理档，以原始分数排序。成本为该档位的单任务美元成本。</p>
-              <p><b>对话偏好</b><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">Arena 官方数据集</a>采用文本榜风格控制后的总榜，共 {{ .Site.Data.model_scores.arenaCount }} 条记录。同一型号取排名最高的档位，可能与 AA 档位不同。</p>
+              <p><b>对话偏好</b><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">Arena 官方数据集</a>（{{ .Site.Data.model_scores.arenaDate }}）采用文本榜风格控制后的总榜，共 {{ .Site.Data.model_scores.arenaCount }} 条记录。同一型号取排名最高的档位，可能与 AA 档位不同。</p>
               <p><b>读图</b>缺少对应数据的单元格显示“—”。散点图只绘制同时具备成本及当前评分的型号。特点标签由本站整理，支持多选。<a href="{{ "/p/模型评测/" | relLangURL }}">阅读评测方法</a></p>
             </div>
           </div>
         </div>
 
         <div class="me-toolbar">
-          <div class="me-search">
-            <svg viewBox="0 0 16 16" fill="none" stroke-width="1.6"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
-            <input type="search" id="me-q" placeholder="搜索模型 / 厂商">
-          </div>
-          <select id="me-sort" aria-label="排序">
-            <option value="costAsc">价格 ↑</option>
-            <option value="costDesc">价格 ↓</option>
-            <option value="aaDesc">AA ↓</option>
-            <option value="arenaDesc">Arena ↓</option>
-            <option value="nameAsc">名称 A→Z</option>
-          </select>
           <label class="me-chk"><input type="checkbox" id="me-only" title="只显示在 Arena 榜上有评分的型号">有 Arena</label>
         </div>
 
@@ -105,7 +83,7 @@
       </section>
     </div>
   </div>
-</article>
+</div>
 {{ partialCached "footer/footer" . }}
 {{ end }}
 
