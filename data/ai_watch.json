@@ -4,7 +4,7 @@
       "name": "OpenAI",
       "kind": "research",
       "url": "https://openai.com/zh-Hans-CN/news/rss.xml",
-      "updated": "2027-01-01T14:59:15.420776+00:00",
+      "updated": "2027-01-01T23:40:40.645145+00:00",
       "items": [
         {
           "title": "让世界动起来",
@@ -199,8 +199,75 @@
       "name": "ProdClub AI 雷达",
       "kind": "social",
       "url": "https://prodclub.ai/radar/feed.xml",
-      "updated": "2027-01-01T14:59:15.420776+00:00",
+      "updated": "2027-01-01T23:40:40.645145+00:00",
       "items": [
+        {
+          "title": "Varun Mohan 宣布重置 Antigravity 上所有 Gemini 配额",
+          "url": "https://prodclub.ai/radar/news#rnw_c4eiutalrxlxxanmqx3o",
+          "date": "2027-01-01T22:48:43+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Varun Mohan 宣布新年重置 Antigravity 上所有 Gemini 配额，并预告 2027 年更新将更密集。",
+          "person": "Varun Mohan（Google · Antigravity 负责人）",
+          "tags": [
+            "Gemini",
+            "Antigravity",
+            "配额重置"
+          ]
+        },
+        {
+          "title": "Ado Kukic 假期用 Claude 为家庭打造“全能应用”：26 个互通应用、消耗 100 亿 token",
+          "url": "https://prodclub.ai/radar/news#rnw_h5acuud3y4zbcma4jcme",
+          "date": "2027-01-01T21:38:57+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Anthropic 的 Claude 开发者关系负责人 Ado Kukic 假期里为自家做了个“全能应用”，26 个应用互通，消耗 100 亿 token。",
+          "person": "Ado Kukic（Anthropic · Claude 开发者关系）",
+          "tags": [
+            "Claude",
+            "个人项目",
+            "AI应用"
+          ]
+        },
+        {
+          "title": "Thibault Sottiaux 发文感慨：2027 年已至，尚无新模型发布",
+          "url": "https://prodclub.ai/radar/news#rnw_6vuv6tcxvyjg4shc7p4z",
+          "date": "2027-01-01T20:20:56+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Codex 工程负责人 Thibault Sottiaux 新年发文，感慨尚无新模型发布，并期待充满机会的一年。",
+          "person": "Thibault Sottiaux（OpenAI · Codex 工程负责人）",
+          "tags": [
+            "OpenAI",
+            "Codex",
+            "新年寄语"
+          ]
+        },
+        {
+          "title": "Grok Build 推出后量子密码迁移项目模板并提供迁移积分",
+          "url": "https://prodclub.ai/radar/news#rnw_nreqhfmhy5jw2tknlvpr",
+          "date": "2027-01-01T18:25:00+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Grok Build 更新后量子密码迁移项目模板，可扫描代码库并自动提交修复 PR，符合 NSA 指引，并为合资格团队提供 $1,000 积分。",
+          "person": "Grok Build（SpaceXSI / Grok · Grok Build 官方（原 Cursor））",
+          "tags": [
+            "Grok",
+            "Grok Build",
+            "Post-Quantum Cryptograph",
+            "Security",
+            "Project"
+          ]
+        },
+        {
+          "title": "Ado Kukic 发推祝新年快乐",
+          "url": "https://prodclub.ai/radar/news#rnw_s2qecdonv6zrimaimenh",
+          "date": "2027-01-01T17:14:24+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Ado Kukic 发推祝大家新年快乐。",
+          "person": "Ado Kukic（Anthropic · Claude 开发者关系）",
+          "tags": [
+            "Claude",
+            "Anthropic",
+            "新年"
+          ]
+        },
         {
           "title": "Varun Mohan 发推祝新年快乐，称未来值得期待",
           "url": "https://prodclub.ai/radar/news#rnw_gnlim45cwmsa7jv5hqcx",
@@ -612,7 +679,7 @@
       "name": "Google DeepMind",
       "kind": "research",
       "url": "https://deepmind.google/blog/rss.xml",
-      "updated": "2027-01-01T14:59:15.420776+00:00",
+      "updated": "2027-01-01T23:40:40.645145+00:00",
       "items": [
         {
           "title": "为 Gemini 打造专属密码分析防护机制",
@@ -953,7 +1020,7 @@
       "name": "Qwen",
       "kind": "research",
       "url": "https://qwen.ai/research/rss?language=zh-CN",
-      "updated": "2027-01-01T14:59:15.420776+00:00",
+      "updated": "2027-01-01T23:40:40.645145+00:00",
       "items": [
         {
           "title": "Qwen-Image-3.5 正式发布：生编一体，百轮如初",
@@ -988,7 +1055,7 @@
       "name": "Anthropic",
       "kind": "research",
       "url": "https://www.anthropic.com/research",
-      "updated": "2027-01-01T14:59:15.420776+00:00",
+      "updated": "2027-01-01T23:40:40.645145+00:00",
       "items": [
         {
           "title": "为整个数学领域构建“黄金文库”的工具",
@@ -1194,7 +1261,7 @@
       "name": "Microsoft Research",
       "kind": "research",
       "url": "https://www.microsoft.com/en-us/research/blog/feed/",
-      "updated": "2027-01-01T14:59:15.420776+00:00",
+      "updated": "2027-01-01T23:40:40.645145+00:00",
       "items": [
         {
           "title": "小幅修改模型即可消除 AI 拒答行为，但基于训练的防御仍然有效",
@@ -1312,7 +1379,7 @@
       "name": "DeepSeek",
       "kind": "research",
       "url": "https://api-docs.deepseek.com/zh-cn/updates/",
-      "updated": "2027-01-01T14:59:15.420776+00:00",
+      "updated": "2027-01-01T23:40:40.645145+00:00",
       "items": [
         {
           "title": "Search API 支持图片搜索｜2026-12-25",
@@ -1361,5 +1428,5 @@
       ]
     }
   },
-  "updated": "2027-01-01T14:59:15.420776+00:00"
+  "updated": "2027-01-01T23:40:40.645145+00:00"
 }
