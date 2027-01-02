@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Computer Use 能力对比（OSWorld 基准）</title>
+  <desc>Anthropic 72.5%、OpenAI Operator 38%、Google Gemini 32% 的 OSWorld 通过率柱状对比。</desc>
+
+  <text x="40" y="36" font-size="15" font-weight="500" fill="#2C2C2A">Computer Use 能力对比（OSWorld 通过率）</text>
+
+  <line x1="60" y1="250" x2="640" y2="250" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="40" y="254" font-size="12" fill="#5F5E5A">0</text>
+  <text x="40" y="178" font-size="12" fill="#5F5E5A">40</text>
+  <text x="40" y="106" font-size="12" fill="#5F5E5A">80</text>
+
+  <g>
+    <rect x="110" y="104" width="110" height="146" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+    <text x="165" y="92" text-anchor="middle" font-size="14" font-weight="500" fill="#04342C">72.5%</text>
+    <text x="165" y="270" text-anchor="middle" font-size="13" fill="#2C2C2A">Anthropic</text>
+    <text x="165" y="288" text-anchor="middle" font-size="12" fill="#5F5E5A">全桌面 · 本机</text>
+  </g>
+
+  <g>
+    <rect x="285" y="174" width="110" height="76" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+    <text x="340" y="162" text-anchor="middle" font-size="14" font-weight="500" fill="#042C53">38%</text>
+    <text x="340" y="270" text-anchor="middle" font-size="13" fill="#2C2C2A">OpenAI</text>
+    <text x="340" y="288" text-anchor="middle" font-size="12" fill="#5F5E5A">网页 · 虚拟机</text>
+  </g>
+
+  <g>
+    <rect x="460" y="186" width="110" height="64" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+    <text x="515" y="174" text-anchor="middle" font-size="14" font-weight="500" fill="#412402">32%</text>
+    <text x="515" y="270" text-anchor="middle" font-size="13" fill="#2C2C2A">Google</text>
+    <text x="515" y="288" text-anchor="middle" font-size="12" fill="#5F5E5A">内嵌 IDE</text>
+  </g>
+</svg>
