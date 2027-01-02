@@ -4,7 +4,7 @@
       "name": "OpenAI",
       "kind": "research",
       "url": "https://openai.com/zh-Hans-CN/news/rss.xml",
-      "updated": "2027-01-01T23:40:40.645145+00:00",
+      "updated": "2027-01-02T18:26:18.115177+00:00",
       "items": [
         {
           "title": "让世界动起来",
@@ -199,8 +199,155 @@
       "name": "ProdClub AI 雷达",
       "kind": "social",
       "url": "https://prodclub.ai/radar/feed.xml",
-      "updated": "2027-01-01T23:40:40.645145+00:00",
+      "updated": "2027-01-02T18:26:18.115177+00:00",
       "items": [
+        {
+          "title": "Sebastian Raschka 发布 2027 年 AI 预测",
+          "url": "https://prodclub.ai/radar/news#rnw_sbo54mwp5vsjy7775zlg",
+          "date": "2027-01-02T16:14:19+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "大模型研究员 Sebastian Raschka 分享其 2027 年 AI 预测，涵盖 LLM 架构到 AI 疲劳。",
+          "person": "Sebastian Raschka（Ahead of AI · 大模型研究员、作者）",
+          "tags": [
+            "其他",
+            "AI预测",
+            "LLM"
+          ]
+        },
+        {
+          "title": "Lauren Tan 发推：一切皆代码",
+          "url": "https://prodclub.ai/radar/news#rnw_urrnilk35zfl5nsj3clt",
+          "date": "2027-01-02T09:20:10+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Lauren Tan 发推称“everything is code”，并附有配图。",
+          "person": "Lauren Tan（SpaceXSI / Grok · Grok Bot 核心工程师）",
+          "tags": [
+            "Grok",
+            "AI Coding"
+          ]
+        },
+        {
+          "title": "Thibault Sottiaux 征集用户一月希望 Codex 修复或上线的内容",
+          "url": "https://prodclub.ai/radar/news#rnw_lx6p2ekqh6xqtke7pcme",
+          "date": "2027-01-02T07:10:19+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "OpenAI Codex 工程负责人 Thibault Sottiaux 向用户征集一月修复与上线清单。",
+          "person": "Thibault Sottiaux（OpenAI · Codex 工程负责人）",
+          "tags": [
+            "OpenAI",
+            "Codex"
+          ]
+        },
+        {
+          "title": "Simon Willison 周末苦思年度预测，自嘲去年一条都押不中",
+          "url": "https://prodclub.ai/radar/news#rnw_la7e7hplminxdadceczj",
+          "date": "2027-01-02T06:28:36+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Simon Willison 表示这个周末都在憋靠谱的预测，并自嘲若 12 月 1 日让押 30 天大概一分都拿不到。",
+          "person": "Simon Willison（Datasette · 开源项目创建者）",
+          "tags": [
+            "其他",
+            "预测",
+            "播客",
+            "AI 社区"
+          ]
+        },
+        {
+          "title": "Simon Willison：文学期刊与评奖委员会需建立对 AI 写作的",
+          "url": "https://prodclub.ai/radar/news#rnw_q34z4vbihjhptp5vifdn",
+          "date": "2027-01-02T05:55:53+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Simon Willison 转发 Ethan Mollick 对 AI 虚构写作的分析，称文学期刊与评奖委员会因刻意回避 AI 工具，完全缺乏对 AI 写作的免疫力。",
+          "person": "Simon Willison（Datasette · 开源项目创建者）",
+          "tags": [
+            "其他",
+            "AI写作",
+            "文学期刊",
+            "AI slop"
+          ]
+        },
+        {
+          "title": "Simon Willison 发现 Richard Scarry《What Do People Do All Day?》首版于 1968 年",
+          "url": "https://prodclub.ai/radar/news#rnw_d4t7xs7jfxum6verm5qp",
+          "date": "2027-01-02T04:57:50+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Simon Willison 感叹自己喜爱的儿童绘本《What Do People Do All Day?》最早出版于 1968 年。",
+          "person": "Simon Willison（Datasette · 开源项目创建者）",
+          "tags": [
+            "其他",
+            "TIL",
+            "书籍"
+          ]
+        },
+        {
+          "title": "Ado Kukic 吐槽 Gmail 分屏视图体验很不对劲",
+          "url": "https://prodclub.ai/radar/news#rnw_c66tqqikdndzevmsy4yx",
+          "date": "2027-01-02T02:46:15+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Anthropic 的 Ado Kukic 发推称 Gmail 分屏视图用起来很不对劲，并问是否只有他这么觉得。",
+          "person": "Ado Kukic（Anthropic · Claude 开发者关系）",
+          "tags": [
+            "Claude",
+            "Gmail",
+            "UI",
+            "产品体验"
+          ]
+        },
+        {
+          "title": "Simon Willison 发布 2026 年 LLM 年度总结：“循环中的工具之年”",
+          "url": "https://prodclub.ai/radar/news#rnw_jwk6pa73vjwgf3x73rnr",
+          "date": "2027-01-02T01:16:42+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Simon Willison 每年都会总结过去 12 个月的 LLM 发展，并发布了 2026 年的回顾文章。",
+          "person": "Simon Willison（Datasette · 开源项目创建者）",
+          "tags": [
+            "其他",
+            "LLM",
+            "年度总结",
+            "Simon Willison"
+          ]
+        },
+        {
+          "title": "xAI 澄清 Grok 5 使用条款：可用于构建自有模型与产品，蒸馏与竞争用途仍受限",
+          "url": "https://prodclub.ai/radar/news#rnw_5kizebzamyqzwbwelkox",
+          "date": "2027-01-02T01:01:02+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "xAI 澄清 Grok 5 条款：可在 Grok app、Grok Build 和 API 中用于构建自有 AI 模型与产品，但禁止蒸馏，且不得用于开发竞争产品。",
+          "person": "SpaceX Super Intelligence（SpaceXSI / Grok · 官方账号）",
+          "tags": [
+            "Grok",
+            "Grok 5",
+            "Grok Build",
+            "条款"
+          ]
+        },
+        {
+          "title": "OpenAI 工程师 Thariq 新年寄语：智能将丰沛、对齐且人人可及",
+          "url": "https://prodclub.ai/radar/news#rnw_i4csmwpwzvislizkb27x",
+          "date": "2027-01-02T00:27:09+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Thariq 发表新年寄语：智能将丰沛、对齐，并且人人可及。",
+          "person": "Thariq（OpenAI · OpenAI 工程师）",
+          "tags": [
+            "OpenAI",
+            "New Year",
+            "AGI"
+          ]
+        },
+        {
+          "title": "Lauren Tan 分享自己最爱的 Grok 5 性能提示词",
+          "url": "https://prodclub.ai/radar/news#rnw_fh4hcdmn4hzryhrgwk6f",
+          "date": "2027-01-01T23:33:24+00:00",
+          "source": "ProdClub AI 雷达",
+          "summary": "Grok 工程师分享两条性能提示词：杜绝拐杖式修复，把性能推到物理极限。",
+          "person": "Lauren Tan（SpaceXSI / Grok · Grok Bot 核心工程师）",
+          "tags": [
+            "Grok",
+            "Grok 5",
+            "prompting",
+            "性能工程"
+          ]
+        },
         {
           "title": "Varun Mohan 宣布重置 Antigravity 上所有 Gemini 配额",
           "url": "https://prodclub.ai/radar/news#rnw_c4eiutalrxlxxanmqx3o",
@@ -679,7 +826,7 @@
       "name": "Google DeepMind",
       "kind": "research",
       "url": "https://deepmind.google/blog/rss.xml",
-      "updated": "2027-01-01T23:40:40.645145+00:00",
+      "updated": "2027-01-02T18:26:18.115177+00:00",
       "items": [
         {
           "title": "为 Gemini 打造专属密码分析防护机制",
@@ -1020,7 +1167,7 @@
       "name": "Qwen",
       "kind": "research",
       "url": "https://qwen.ai/research/rss?language=zh-CN",
-      "updated": "2027-01-01T23:40:40.645145+00:00",
+      "updated": "2027-01-02T18:26:18.115177+00:00",
       "items": [
         {
           "title": "Qwen-Image-3.5 正式发布：生编一体，百轮如初",
@@ -1055,7 +1202,7 @@
       "name": "Anthropic",
       "kind": "research",
       "url": "https://www.anthropic.com/research",
-      "updated": "2027-01-01T23:40:40.645145+00:00",
+      "updated": "2027-01-02T18:26:18.115177+00:00",
       "items": [
         {
           "title": "为整个数学领域构建“黄金文库”的工具",
@@ -1261,7 +1408,7 @@
       "name": "Microsoft Research",
       "kind": "research",
       "url": "https://www.microsoft.com/en-us/research/blog/feed/",
-      "updated": "2027-01-01T23:40:40.645145+00:00",
+      "updated": "2027-01-02T18:26:18.115177+00:00",
       "items": [
         {
           "title": "小幅修改模型即可消除 AI 拒答行为，但基于训练的防御仍然有效",
@@ -1379,7 +1526,7 @@
       "name": "DeepSeek",
       "kind": "research",
       "url": "https://api-docs.deepseek.com/zh-cn/updates/",
-      "updated": "2027-01-01T23:40:40.645145+00:00",
+      "updated": "2027-01-02T18:26:18.115177+00:00",
       "items": [
         {
           "title": "Search API 支持图片搜索｜2026-12-25",
@@ -1428,5 +1575,5 @@
       ]
     }
   },
-  "updated": "2027-01-01T23:40:40.645145+00:00"
+  "updated": "2027-01-02T18:26:18.115177+00:00"
 }
